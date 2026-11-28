@@ -13,6 +13,10 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.4.1.2] – 2026-11-28
+Kiadatlan.
+- **Térkép, 4–5 jegyű utak:** az összekötő utak, bekötőutak és állomáshoz vezető utak már a Z10 nagyítástól látszanak (eddig kb. Z11-től), az útszámtáblájuk a Z12-től (eddig kb. Z12,6-tól). A nagyítás a méretarányon látható szám szerint értendő. A csomóponti ágak, kerékpárutak és pihenőhelyi utak a korábbi nagyítástól látszanak, mint eddig. A térképi koppintás és mérési pont is a Z10-től illeszkedik a 4–5 jegyű utakra, mert csak a látható utakat veszi figyelembe.
+
 ## [1.4.1.1] – 2026-11-28
 Kiadatlan.
 - **Android alkalmazás külső könyvtár nélkül, kisebb APK:** az alkalmazás eddig egyetlen könyvtárat használt (`androidx.webkit`), abból is csak egy osztályt, amely az alkalmazás saját oldalát adja át a megjelenítőnek. Ezt mostantól néhány sornyi saját kód végzi (`MainActivity.assetResponse`), a könyvtár kikerült. Az APK-ban így nincs külső kód, nincs mit frissíteni, és a fájl kisebb, mint az 1.4.0-ban volt (az 1.4.1.0 könyvtárfrissítése kb. 0,6 MB-tal megnövelte volna). A működés változatlan.
