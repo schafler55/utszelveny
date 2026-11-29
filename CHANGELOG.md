@@ -13,6 +13,15 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.4.1.6] – 2026-11-29
+Kiadatlan.
+- **Fotó bélyegzője, új elrendezés:** minden elem kb. 10%-kal kisebb, így a csík a fotónak kisebb részét takarja, és álló képen is több fér ki az útnévből.
+- **Részletek sora:** kimaradt az út kategóriája (az útnév már tartalmazza, pl. „elsőrendű főút”, „autópálya”) és az „osztatlan pálya”. Lakott területen a település neve félkövér („**Velence** belterület”), lakott területen kívül „külterület” áll.
+- **Jobb és bal pálya:** a szelvény mellett az alkalmazásból ismert JOBB / BAL címke áll, függőlegesen a km+m számok közepéhez igazítva (a részletek sorából kikerült a „jobb pálya” / „bal pálya”).
+- **Tájolás:** az égtáj mellett fokban is (pl. „NYDNY 252°”), előtte egy kis zöld nyíl a nézés irányába fordítva.
+- **Dátum és idő:** a dátum kisebb lett, továbbra is félkövér, alatta az időpont.
+- **Az „ÚtSzelvény” felirat** zöld és félkövér, mellette kisebb betűvel a verziószám.
+
 ## [1.4.1.5] – 2026-11-29
 Kiadatlan.
 - **Fotó bélyegzője, jobb felső sarok:** felül félkövéren a dátum, alatta normál betűvel az időpont (eddig fordítva).
