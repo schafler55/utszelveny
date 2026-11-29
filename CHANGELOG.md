@@ -13,6 +13,11 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.4.2.7] – 2026-11-29
+Kiadatlan.
+- **Kezelőfelület mérete, automatikus alapérték:** amíg a csúszkát nem állítod, kis kijelzőn (álló helyzetben 380 px-nél keskenyebb képernyő, pl. nagy Android „Megjelenítési méret” mellett) vagy nagy rendszer-betűméretnél (legalább 125%) 90%, egyébként 100%. A csúszka elmozdítása után a választott méret marad. A V1.4.2.5–V1.4.2.6 alatt beállított méret egyszer visszaáll az automatikusra.
+- **Nincs véletlen nagyítás:** az oldal két ujjal már nem nagyítható (a térkép csípéses nagyítása ugyanúgy működik); a nagyobb kezelőfelülethez a Kezelőfelület mérete csúszka való.
+
 ## [1.4.2.6] – 2026-11-29
 Kiadatlan.
 - **Frissítés és Támogatás ablak:** a piros „Később” és „Most nem” gomb a bal alsó sarokba került, távolabb a zöld gombtól.
