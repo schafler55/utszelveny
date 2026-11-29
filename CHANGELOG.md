@@ -13,6 +13,10 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [desktop ág] – 2026-11-26 · teszt ág, még nincs a `main` ágon
+A beolvasztáskor a következő szabad verziószámot kapja.
+- **Asztali böngésző (új):** széles ablakban, egérrel az alkalmazás asztali elrendezésben indul. A térkép az alapoldal, kitölti az ablakot. Bal oldalt egy oszlop lebeg fölötte: felül a fejléc, alatta az oldalválasztó (Keresés / Mérés – a telefon alsó menüje), alatta a választott oldal panelje, amely mindig nyitva van; a Szakasz adatai ugyanitt nyílik, a Beállítások középen, párbeszédablakként. A térképi buborék a kattintott pont vagy a kiválasztott keresés / mérés címkéje mellett jelenik meg (× vagy Esc zárja), a folyamatban lévő térképi mérés kártyája a térkép alján középen. Az egérmutató alatti út és km+m a térkép bal alsó sarkában és a mutató mellett látszik; jobb kattintásra menü: Szakasz adatai, Mentés keresésként, Mérés innen, Utcakép, WGS84 / EOV koordináta másolása. Jobb fent mindig látszik a „© 2026 Szászi Dániel” felirat. Asztali gépen nincs GNSS, ezért a Pozíció, a Fotó, a HUD, a GNSS mérés és a csak a GNSS-hez tartozó beállítások kimaradnak; a térkép ott nyílik meg, ahol legutóbb hagytad (először az egész ország látszik). Telefonon és az Android alkalmazásban minden változatlan.
+
 ## [1.4.2.3] – 2026-11-29
 Kiadatlan.
 - **Keresések: Mérnökség a Megye helyett:** a mentett és az aktuális keresés részleteiben a „Megye” sor helyett a „Kezelő” alatt a mérnökség áll (szakasznál az összes érintett mérnökség, „Mérnökségek”). A CSV-exportban a megye oszlop megmarad.

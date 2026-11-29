@@ -7,7 +7,8 @@
 Drives the app the way a user does (taps and typing) in headless Chrome, with a fake GNSS position on road 7 and a
 fake camera, and fails on any JavaScript error or missing text. It also checks things that broke before: taps on
 the running-measurement buttons, the map without CanvasRenderingContext2D.roundRect (older phones), "GNSS off"
-surviving a restart, the Firefox note's "Megértettem" button and a tap right after a flick (real touch events). Requests to other servers (map tiles, GitHub) are
+surviving a restart, the Firefox note's "Megértettem" button, a tap right after a flick (real touch events) and
+the desktop layout (wide window with a mouse: map page, pointer readout, right-click menu). Requests to other servers (map tiles, GitHub) are
 blocked, so the test never loads OpenStreetMap tiles.
 """
 import asyncio
@@ -322,6 +323,38 @@ async def texts_editor(b, url):
     await ctx.close()
 
 
+async def desktop(b, url):
+    """Desktop browser (wide window, mouse): the map is the base page, no GNSS; pointer readout, click bubble,
+    right-click menu, the Keresés / Mérés panel that is always open."""
+    ctx, pg = await new_page(b, url)
+    await pg.set_viewport_size({"width": 1440, "height": 900})
+
+    async def flow():
+        await boot(pg, url)
+        await expect(await pg.evaluate("DESK&&mapOn&&watchId===null&&document.documentElement.dataset.view==='srch'"),
+                     "not the desktop layout with the map and the Keresés panel (or GNSS was started)")
+        # road 7 at 46+275 in the middle of the map
+        await pg.evaluate("(()=>{const h=srchPoint(roadFind('7'),460275,0).hits[0],m=toM(h.lat,h.lon);mX=m.x;mY=m.y;mS=zToS(15);drawMap()})()")
+        await pg.mouse.move(700, 450)
+        await pg.mouse.move(720, 450)
+        await wait_js(pg, "document.getElementById('deskStat').classList.contains('on')&&/46\\+2/.test(document.getElementById('deskStat').textContent)")
+        await pg.mouse.click(720, 450)
+        await wait_js(pg, "!!document.querySelector('#mapInfo .tapi')&&!document.getElementById('mapInfo').classList.contains('idle')")
+        await pg.mouse.click(720, 450, button="right")
+        await pg.wait_for_selector("#deskMenu.on")
+        await pg.click('#deskMenu button[data-a="info"]')
+        await pg.wait_for_selector("#infoPage.on")
+        await pg.keyboard.press("Escape")
+        await pg.click("#nMeas")
+        await expect(await pg.evaluate("document.documentElement.dataset.view==='meas'&&mapOn"), "Mérés did not open in the panel")
+        await pg.evaluate("showView('map')")
+        await expect(await pg.evaluate("document.documentElement.dataset.view==='meas'"), "the panel did not stay open")
+        await pg.click("#nSrch")
+        await expect(await pg.evaluate("document.documentElement.dataset.view==='srch'"), "Keresés did not open in the panel")
+    await step("desktop: map page, pointer readout, click, right-click menu, panel", flow())
+    await ctx.close()
+
+
 async def main():
     url = serve()
     async with async_playwright() as p:
@@ -332,6 +365,7 @@ async def main():
         await old_browser_map(b, url)
         await tap_after_flick(b, url)
         await texts_editor(b, url)
+        await desktop(b, url)
         await b.close()
     for e in ERRORS:
         print("ERROR ", e)
