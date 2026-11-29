@@ -13,6 +13,10 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.4.1.5] – 2026-11-29
+Kiadatlan.
+- **Fotó bélyegzője, jobb felső sarok:** felül félkövéren a dátum, alatta normál betűvel az időpont (eddig fordítva).
+
 ## [1.4.1.4] – 2026-11-29
 Kiadatlan.
 - **Fotó bélyegzője:** az „ÚtSzelvény” felirat után kisebb betűvel az alkalmazás verziószáma is rákerül a fotóra (pl. „ÚtSzelvény V1.4.1.4”), így a képről is látszik, melyik változat készítette.
