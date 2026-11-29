@@ -13,6 +13,10 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.4.2.6] – 2026-11-29
+Kiadatlan.
+- **Frissítés és Támogatás ablak:** a piros „Később” és „Most nem” gomb a bal alsó sarokba került, távolabb a zöld gombtól.
+
 ## [1.4.2.5] – 2026-11-29
 Kiadatlan.
 - **Kezelőfelület mérete:** új csúszka a Beállítások → Általános → Megjelenés csoportban: 90% / 100% / 110%. A gombok, szövegek, kártyák, menük és ablakok mérete változik vele; a térkép rajza és a HUD nem. Az új méret a csúszka elengedésekor lép életbe, és megmarad. Alapérték: 100% (a meglévő felhasználóknál semmi nem változik).
