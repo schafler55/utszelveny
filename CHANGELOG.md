@@ -13,6 +13,11 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.4.2.8] – 2026-11-29
+Kiadatlan.
+- **Kezelőfelület mérete: 80%:** a csúszkán új, negyedik lépés (80% / 90% / 100% / 110%). Az automatikus alapérték nem változott (90% vagy 100%).
+- **Alsó menü és háromgombos sorok a méret szerint:** a „mindig férjen ki” ellenőrzés (szűkebb térköz, csak ikonok) a beállított mérettel számol. 110%-nál a menü gombjai már nem lóghatnak ki a menü széléből, 80–90%-nál pedig kis kijelzőn is visszajönnek a feliratok és az ikonok.
+
 ## [1.4.2.7] – 2026-11-29
 Kiadatlan.
 - **Kezelőfelület mérete, automatikus alapérték:** amíg a csúszkát nem állítod, kis kijelzőn (álló helyzetben 380 px-nél keskenyebb képernyő, pl. nagy Android „Megjelenítési méret” mellett) vagy nagy rendszer-betűméretnél (legalább 125%) 90%, egyébként 100%. A csúszka elmozdítása után a választott méret marad. A V1.4.2.5–V1.4.2.6 alatt beállított méret egyszer visszaáll az automatikusra.
