@@ -13,6 +13,14 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.4.2.0] – 2026-11-29
+Kiadatlan.
+- **Belső rendrakás, a működés változatlan:** az alkalmazás fájlja (`web/index.html`) áttekinthetőbb lett. A fájl elején „térkép” mutatja, mi hol található benne (szövegek, megjelenés, oldal, útadatok, program), a részek számozott címkét kaptak (pl. `[CSS 3]`, `[JS 11]`), amelyre rá lehet keresni, és a program függvényei fölött megjegyzés áll arról, mire valók.
+- **A beállítások alapértékei egy táblázatban:** minden beállítás külön sorban áll az alapértékével és a Beállításokban látható nevével.
+- **Ismétlődő kódrészek összevonva:** a választógombok, a térképi rétegek kapcsolói, a csúszkák, a mentett adatok beolvasása és a távolságok kiírása egy-egy közös segédfüggvényt használ.
+- **Használaton kívüli részek törölve:** mintegy 35 sornyi megszűnt stílusszabály, hét nem használt színváltozó és a régi térképbeállítási panel két üres kerete.
+- **Ellenőrzés:** a régi és az új változat 101 képernyőállapotban (sötét és világos téma, keskeny telefon, széles kijelző) és 3000 véletlenszerű útponton ugyanazt az eredményt adja.
+
 ## [1.4.1.6] – 2026-11-29
 Kiadatlan.
 - **Fotó bélyegzője, új elrendezés:** minden elem kb. 10%-kal kisebb, így a csík a fotónak kisebb részét takarja, és álló képen is több fér ki az útnévből.
