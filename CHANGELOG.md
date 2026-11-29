@@ -13,6 +13,12 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.4.2.2] – 2026-11-29
+Kiadatlan.
+- **Koordináták a Keresés és a Mérés oldalon:** mindig mindkét rendszer látszik (WGS84 és EOV), kisebb betűvel, egy sorban egymás mellett (pl. „47.13285 19.41772 · EOV 678089 198812”); a listákban a sor a címke alatt, a kártya teljes szélességében áll, így keskeny telefonon is elfér. Hosszú nyomással továbbra is mindkettő külön másolható.
+- **Beállítások → Mérés:** a „Koordináták a mérésekben” választó megszűnt (nincs rá szükség, mindig mindkettő látszik).
+- **Beállítások → Térkép, rövidebb feliratok:** „Hidak megjelenítése”, „Kilométerszelvények megjelenítése”, „Buszmegállók megjelenítése”, „Átkelési szakaszok megjelenítése”, „Kerékpárutak megjelenítése”, „nullás szelvények elrejtése”.
+
 ## [1.4.2.1] – 2026-11-29
 Kiadatlan.
 - **Névjegy, Támogatás gomb:** a felirat „Támogatás (Revoluttal)” lett; a zárójeles rész kisebb, nem félkövér betűvel áll.
