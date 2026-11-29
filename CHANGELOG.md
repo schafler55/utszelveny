@@ -13,6 +13,14 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.4.1.3] – 2026-11-29
+Kiadatlan.
+- **Ikon minden feliratos gombon:** az eddig csak szöveges gombok is ikont kaptak a felirat elé (pl. Térképen, Átnevezés, Törlés, Elrejtés, Részletek, Másolás és Letöltés (CSV), GNSS indítása, Kamera indítása, Megosztás, Tükrözés, Ellenőrzés, Támogatás, Lekérdezés, Elfogadom, Frissítés), ugyanabban a vonalstílusban, mint az alsó menü ikonjai. Egy jelentés, egy ikon: minden törlés gombján kuka, a keresésként vagy mérésként mentés gombján könyvjelző, a „Mentve” gombon pipa.
+- **Írásjelek helyett rajzolt ikonok:** a „▶ Mérés indítása”, „＋ Pont rögzítése”, „■ Leállítás”, „↶ Vissza” és „Mentve ✓” jelei és a fotónézegető ‹ › nyilai helyett rajzolt ikonok állnak, amelyek minden telefonon egyformán néznek ki. A szövegek blokkjából kikerültek a jelek.
+- **Később és Most nem:** a frissítési és a támogatási ablak halasztó gombja pirosas színű, és ikont kapott (óra, illetve X).
+- **Háromgombos sorok keskeny kijelzőn:** a háromgombos sorok (térképi koppintás, térképi buborék, mérés a térképen, mentett elem, fotónézegető, HUD) keskeny kijelzőn (pl. 360 px) vagy nagy Android-betűméretnél mind egyszerre elhagyják az ikonjukat, csak a felirat marad.
+- **Fotónézegető:** a mentett fotó „Eltávolítás” gombján X (a fotó csak a listából kerül ki, a telefonon megmarad), a még nem mentett fotó „Elvetés” gombján kuka.
+
 ## [1.4.1.2] – 2026-11-28
 Kiadatlan.
 - **Térkép, 4–5 jegyű utak:** az összekötő utak, bekötőutak és állomáshoz vezető utak már a Z10 nagyítástól látszanak (eddig kb. Z11-től), az útszámtáblájuk a Z12-től (eddig kb. Z12,6-tól). A nagyítás a méretarányon látható szám szerint értendő. A csomóponti ágak, kerékpárutak és pihenőhelyi utak a korábbi nagyítástól látszanak, mint eddig. A térképi koppintás és mérési pont is a Z10-től illeszkedik a 4–5 jegyű utakra, mert csak a látható utakat veszi figyelembe.
