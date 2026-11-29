@@ -13,6 +13,10 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.4.2.5] – 2026-11-29
+Kiadatlan.
+- **Kezelőfelület mérete:** új csúszka a Beállítások → Általános → Megjelenés csoportban: 90% / 100% / 110%. A gombok, szövegek, kártyák, menük és ablakok mérete változik vele; a térkép rajza és a HUD nem. Az új méret a csúszka elengedésekor lép életbe, és megmarad. Alapérték: 100% (a meglévő felhasználóknál semmi nem változik).
+
 ## [1.4.2.4] – 2026-11-29
 Kiadatlan.
 - **Kezdőlap (utszelveny.hu), képek:** új képernyőképek a V1.4.2.3-ból. Felül a térkép navigációs nézete (11-es főút, Szentendre, 21+487, menetirány szerint forgatva), a Pozíció oldal (42-es főút, Báránd, 13+002, 55 km/h-nál narancs sebességkártya) és a futó GNSS mérés két mentett méréssel (egy térképi és egy GNSS mérés); lent a műholdas térkép az M0 és az M5 csomópontjánál (M0 30+763). A link-előnézet képe (og.jpg) és a képek leírása is frissült. Az alkalmazás nem változott.
