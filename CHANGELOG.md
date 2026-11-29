@@ -13,6 +13,10 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.4.1.4] – 2026-11-29
+Kiadatlan.
+- **Fotó bélyegzője:** az „ÚtSzelvény” felirat után kisebb betűvel az alkalmazás verziószáma is rákerül a fotóra (pl. „ÚtSzelvény V1.4.1.4”), így a képről is látszik, melyik változat készítette.
+
 ## [1.4.1.3] – 2026-11-29
 Kiadatlan.
 - **Ikon minden feliratos gombon:** az eddig csak szöveges gombok is ikont kaptak a felirat elé (pl. Térképen, Átnevezés, Törlés, Elrejtés, Részletek, Másolás és Letöltés (CSV), GNSS indítása, Kamera indítása, Megosztás, Tükrözés, Ellenőrzés, Támogatás, Lekérdezés, Elfogadom, Frissítés), ugyanabban a vonalstílusban, mint az alsó menü ikonjai. Egy jelentés, egy ikon: minden törlés gombján kuka, a keresésként vagy mérésként mentés gombján könyvjelző, a „Mentve” gombon pipa.
