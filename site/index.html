@@ -61,7 +61,7 @@
       "image": "https://utszelveny.hu/icon-512.png",
       "screenshot": "https://utszelveny.hu/kepek/og.jpg",
       "author": { "@type": "Person", "name": "Szászi Dániel" },
-      "sameAs": ["https://github.com/schafler55/utszelveny"],
+      "sameAs": ["https://github.com/schafler55/utszelveny", "https://www.facebook.com/utszelveny/"],
       "isPartOf": { "@id": "https://utszelveny.hu/#website" }
     }
   ]
@@ -99,7 +99,13 @@
   header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 20px; }
   .brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 500; color: var(--on); text-decoration: none; }
   .brand img { width: 34px; height: 34px; }
-  .toplink { font-size: 15px; color: var(--onv); text-decoration: none; }
+  /* header: round GitHub and Facebook icons */
+  .social { display: flex; align-items: center; gap: 10px; }
+  .social a { width: 40px; height: 40px; border-radius: 999px; background: var(--card); box-shadow: var(--tile-shadow); display: flex; align-items: center; justify-content: center; color: var(--on); transition: transform .15s; }
+  .social a:hover { transform: translateY(-1px); color: var(--on); }
+  .social a:focus-visible { outline: 3px solid #12452B; outline-offset: 3px; }
+  .social svg { width: 22px; height: 22px; }
+  .social a.fb, .follow .fbic { color: #0866FF; }
 
   .hero { max-width: 900px; margin: 0 auto; padding: 32px 24px 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; }
   .title { display: flex; align-items: center; justify-content: center; gap: clamp(12px, 2.6vw, 22px); }
@@ -169,6 +175,16 @@
   .btn.pc { background: var(--pri-c); color: var(--on-pri-c); }
   .btn.pc:hover { background: #95DDAB; color: var(--on-pri-c); }
 
+  /* "follow us on Facebook" strip between the three steps and the open-source card */
+  .follow { background: var(--card); box-shadow: var(--tile-shadow); border-radius: 28px; padding: 32px 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px 28px; }
+  .follow .fbic { width: 72px; height: 72px; border-radius: 22px; background: var(--bg); display: flex; align-items: center; justify-content: center; flex: none; }
+  .follow .fbic svg { width: 40px; height: 40px; }
+  .follow .txt { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .follow h2 { font-size: 26px; line-height: 1.25; }
+  .follow p { margin: 0; font-size: 17px; color: var(--onv); }
+  .btn.pri { background: var(--pri); color: #FFFFFF; font-size: 17px; padding: 15px 26px; flex: none; }
+  .btn.pri:hover { background: #12452B; color: #FFFFFF; }
+
   footer.wrap { padding-top: 40px; padding-bottom: 44px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; font-size: 14px; color: var(--dim); }
 
   @media (max-width: 900px) {
@@ -187,6 +203,8 @@
     section.block { padding-top: 64px; }
     h2 { font-size: 30px; }
     .oss { padding: 32px 22px; }
+    .follow { padding: 28px 22px; justify-content: center; text-align: center; }
+    .follow .btn.pri { width: 100%; justify-content: center; }
   }
 </style>
 </head>
@@ -196,7 +214,10 @@
 
   <header class="top wrap">
     <a class="brand" href="./"><img src="icon-192.png" alt="" width="34" height="34">ÚtSzelvény</a>
-    <a class="toplink" href="https://github.com/schafler55/utszelveny">GitHub</a>
+    <nav class="social" aria-label="Közösségi oldalak">
+      <a href="https://github.com/schafler55/utszelveny" aria-label="ÚtSzelvény a GitHubon" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.82-.26.82-.57v-2.04c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg></a>
+      <a class="fb" href="https://www.facebook.com/utszelveny/" aria-label="ÚtSzelvény a Facebookon" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg></a>
+    </nav>
   </header>
 
   <main>
@@ -283,6 +304,20 @@
           <img class="p" src="kepek/terkep-muhold.webp" alt="Térkép műholdképpel: az M0 és az M5 csomópontja, a koppintott pont szelvénye" width="540" height="1170" loading="lazy">
           <img class="f" src="kepek/foto.webp" alt="Valódi fotó a 4-es főúton, 165+989 szelvénybélyegzővel" width="700" height="933" loading="lazy">
         </div>
+      </div>
+    </section>
+
+    <section class="block wrap">
+      <div class="follow">
+        <div class="fbic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg></div>
+        <div class="txt">
+          <h2>Kövesd az ÚtSzelvényt a Facebookon</h2>
+          <p>Új verziók, újdonságok és tippek elsőként – és itt is jelezheted, mit látnál szívesen az alkalmazásban.</p>
+        </div>
+        <a class="btn pri" href="https://www.facebook.com/utszelveny/">
+          Facebook-oldal megnyitása
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
       </div>
     </section>
 

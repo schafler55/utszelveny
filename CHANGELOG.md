@@ -13,6 +13,10 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.4.2.9] – 2026-11-29
+Kiadatlan.
+- **Kezdőlap (utszelveny.hu), Facebook-oldal:** a fejlécben a „GitHub” felirat helyett két kerek ikon, GitHub és Facebook. A „Három lépés” és a „Ingyenes és nyílt forráskódú” kártya közé új kártya került: „Kövesd az ÚtSzelvényt a Facebookon”, „Facebook-oldal megnyitása” gombbal (https://www.facebook.com/utszelveny/).
+
 ## [1.4.2.8] – 2026-11-29
 Kiadatlan.
 - **Kezelőfelület mérete: 80%:** a csúszkán új, negyedik lépés (80% / 90% / 100% / 110%). Az automatikus alapérték nem változott (90% vagy 100%).
