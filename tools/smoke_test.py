@@ -310,6 +310,18 @@ async def tap_after_flick(b, url):
     await ctx.close()
 
 
+async def texts_editor(b, url):
+    # the texts overview page reads index.html next to it: a slip in either file leaves it at "Loading index.html…"
+    ctx, pg = await new_page(b, url)
+
+    async def flow():
+        await pg.goto(url.replace("index.html", "szovegek.html"))
+        await wait_js(pg, "document.querySelectorAll('.it').length>500", 20000)
+        await expect(" texts" in await pg.inner_text("#sub"), "the texts editor did not finish loading")
+    await step("texts editor (szovegek.html) loads and lists the texts", flow())
+    await ctx.close()
+
+
 async def main():
     url = serve()
     async with async_playwright() as p:
@@ -319,6 +331,7 @@ async def main():
         await narrow_menu(b, url)
         await old_browser_map(b, url)
         await tap_after_flick(b, url)
+        await texts_editor(b, url)
         await b.close()
     for e in ERRORS:
         print("ERROR ", e)

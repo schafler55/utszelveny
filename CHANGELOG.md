@@ -13,6 +13,11 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.4.2.1] – 2026-11-29
+Kiadatlan.
+- **Névjegy, Támogatás gomb:** a felirat „Támogatás (Revoluttal)” lett; a zárójeles rész kisebb, nem félkövér betűvel áll.
+- **Szövegek áttekintő oldala (szovegek.html) javítva:** a V1.3.1.5 óta egy elírt idézőjel miatt az oldalon csak a „Loading index.html…” felirat látszott, a szövegek nem töltődtek be. Az automatikus ellenőrzés mostantól ezt az oldalt is megnyitja, így egy ilyen hiba azonnal kiderül.
+
 ## [1.4.2.0] – 2026-11-29
 Kiadatlan.
 - **Belső rendrakás, a működés változatlan:** az alkalmazás fájlja (`web/index.html`) áttekinthetőbb lett. A fájl elején „térkép” mutatja, mi hol található benne (szövegek, megjelenés, oldal, útadatok, program), a részek számozott címkét kaptak (pl. `[CSS 3]`, `[JS 11]`), amelyre rá lehet keresni, és a program függvényei fölött megjegyzés áll arról, mire valók.
