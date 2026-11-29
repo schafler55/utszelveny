@@ -13,6 +13,12 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.4.2.3] – 2026-11-29
+Kiadatlan.
+- **Keresések: Mérnökség a Megye helyett:** a mentett és az aktuális keresés részleteiben a „Megye” sor helyett a „Kezelő” alatt a mérnökség áll (szakasznál az összes érintett mérnökség, „Mérnökségek”). A CSV-exportban a megye oszlop megmarad.
+- **CSV-export a Beállításokban:** a Másolás (CSV) és Letöltés (CSV) gomb a Keresés és a Mérés oldalról átkerült a Beállítások → Keresés, illetve → Mérés fülre („Exportálás CSV-be”, a mentett elemek csoportjában; csak akkor látszik, ha van mentett elem). A „CSV-gombok a mentett kereséseknél / méréseknél” kapcsoló megszűnt.
+- **Frissítések keresése mindig bekapcsolva:** a Beállítások → Általános → Frissítések kapcsoló megszűnt; az alkalmazás minden indításkor megnézi, van-e új verzió (kézzel továbbra is: Névjegy → Frissítések → Ellenőrzés). Az adatvédelmi szöveg és a README ennek megfelelően frissült.
+
 ## [1.4.2.2] – 2026-11-29
 Kiadatlan.
 - **Koordináták a Keresés és a Mérés oldalon:** mindig mindkét rendszer látszik (WGS84 és EOV), kisebb betűvel, egy sorban egymás mellett (pl. „47.13285 19.41772 · EOV 678089 198812”); a listákban a sor a címke alatt, a kártya teljes szélességében áll, így keskeny telefonon is elfér. Hosszú nyomással továbbra is mindkettő külön másolható.
