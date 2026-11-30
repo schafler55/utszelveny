@@ -14,7 +14,7 @@ Fotóidra ráírja a helyet és az időt, a méréseidet pedig elnevezheted és 
 Böngészőben és Android-alkalmazásként is fut. Az úthálózati adatok a készüléken vannak, így a szelvényezés internet
 nélkül is működik. Csak a térkép alapréteghez kell internetkapcsolat.
 
-**Verzió:** V1.4.3.0 · [Változásnapló](CHANGELOG.md) · © 2026 Szászi Dániel · Licenc: GPL-3.0
+**Verzió:** V1.4.3.1 · [Változásnapló](CHANGELOG.md) · © 2026 Szászi Dániel · Licenc: GPL-3.0
 
 ## Funkciók
 
@@ -22,6 +22,7 @@ nélkül is működik. Csak a térkép alapréteghez kell internetkapcsolat.
 Útszám az útjelző tábla formájában, kilométerszelvény (km+m), szelvényirány, az út neve és kategóriája.
 Alatta az érvényes sebességkorlát (belterület / külterület), átkelési szakaszon a település nevével, a következő 3 km hídjai és út feletti akadályai,
 a tehergépjármű- és súlykorlátozások, a GNSS adatok, valamint a kezelő, a megyei igazgatóság és a mérnökség. Párhuzamos utaknál a közeli út egy koppintással választható.
+A „Link másolása” gomb a vágólapra másolja a helyet (útszám, szelvény) egy ÚtSzelvény- és egy Google Térkép-linkkel együtt, például segítséghíváskor.
 Az Android alkalmazás a használt és látható műholdakat is mutatja rendszerenként (GPS, Galileo, GLONASS, BeiDou…).
 Budapest belterületén jelzi, hogy a fővárosi és kerületi utak nem részei az országos közúthálózatnak.
 
@@ -29,7 +30,7 @@ Budapest belterületén jelzi, hogy a fővárosi és kerületi utak nem részei 
 
 ### Térkép
 Országos közúthálózat útszám-táblákkal (autópálya, autóút kék, főút zöld), alaprétegként OpenStreetMap (világos vagy sötét)
-vagy műholdkép. Északkal felfelé vagy menetirány szerint forgatva. Koppintásra megmutatja a pont útját és szelvényét; onnan a pont elmenthető keresésként, az Utcakép gomb megnyitja a Google Utcaképet (Google Térkép alkalmazásban vagy új böngészőlapon) a menetirány felé nézve, az Adatok pedig a szakasz minden adatát mutatja (kezelő vállalat, megyei igazgatóság, mérnökség, sávok, burkolat, forgalom, sebességkorlát, terület, híd, tehergépjármű-korlátozás). A kilométerszelvények pontként és az út mellé mutató vonalkával látszanak (osztott pályán kifelé), a hidak nagyobb nagyításnál (mindkettő kikapcsolható, a nagyítási szint állítható); az átkelési szakaszok (ahol az út lakott területen halad át) bekapcsolható halvány piros sávval jelölhetők; ahol egy országos út egy másik felett halad át, a magasságkorlát az alatta haladó úton jelenik meg.
+vagy műholdkép. Északkal felfelé vagy menetirány szerint forgatva. Koppintásra megmutatja a pont útját és szelvényét; onnan a pont elmenthető keresésként, az Utcakép gomb megnyitja a Google Utcaképet (Google Térkép alkalmazásban vagy új böngészőlapon) a menetirány felé nézve, az Adatok pedig a szakasz minden adatát mutatja (kezelő vállalat, megyei igazgatóság, mérnökség, sávok, burkolat, forgalom, sebességkorlát, terület, híd, tehergépjármű-korlátozás). A kilométerszelvények pontként és az út mellé mutató vonalkával látszanak (osztott pályán kifelé), a hidak nagyobb nagyításnál (mindkettő kikapcsolható, a nagyítási szint állítható); az átkelési szakaszok (ahol az út lakott területen halad át) bekapcsolható halvány piros sávval jelölhetők; az egyirányú szakaszokon bekapcsolható kis nyilak mutatják a forgalom irányát (az osztott pályás utak nyilai alapból rejtve); ahol egy országos út egy másik felett halad át, a magasságkorlát az alatta haladó úton jelenik meg.
 
 ![Térkép oldal](screenshots/terkep.png)
 
@@ -39,11 +40,13 @@ a teljes útszakaszt (úton mért és szelvény szerinti hosszal, megyével, kez
 Koordináta módban WGS84 vagy EOV koordinátát (beírva vagy beillesztve, a saját GNSS-pozíció egy gombbal) a legközelebbi országos út szelvényéhez köt – pontként vagy két ponttal szakaszként; ezek a keresések limezöld színűek.
 A keresések elmenthetők és elnevezhetők, egyenként kapcsolóval jeleníthetők meg a térképen. Az alkalmazás minden koordinátája hosszú nyomással vágólapra másolható.
 
+**Megosztható link:** egy pont keresésénél, a Szakasz adatai oldalon és a Pozíció főcsempéjén a „Link másolása” gomb egy ilyen linket ad: `https://utszelveny.hu/app/?pos=M5;1;18;109` (útszám; pálya: 0 osztatlan, 1 jobb, 2 bal; km; m). Megnyitva az ÚtSzelvény a térképen mutatja a helyet, ahonnan keresésként elmenthető. Mellé egy Google Térkép-link is kerül, ugyanerre a pontra.
+
 ![Keresés](screenshots/kereses.png)
 
 ### Mérés
 - **GNSS mérés:** indítás és leállítás között méri a megtett utat és a szelvény szerinti hosszt; több úton át szakaszokra bont, közbenső pontokat rögzít.
-- **Mérés a térképen:** lerakott pontok között légvonal, úton mért (legrövidebb útvonal az országos hálózaton) és szelvény szerinti távolság.
+- **Mérés a térképen:** lerakott pontok között légvonal, úton mért (legrövidebb útvonal az országos hálózaton) és szelvény szerinti távolság. A Beállításokban bekapcsolható, hogy az útvonal az egyirányú szakaszokon és az osztott pályákon csak a forgalom irányában haladjon.
 - **Mentett mérések:** elnevezhetők, térképen megjeleníthetők, CSV-be exportálhatók a Beállításokból (a kezelő vállalattal, megyei igazgatósággal és mérnökséggel együtt).
 
 ![Mérés oldal](screenshots/meres.png)
@@ -170,7 +173,7 @@ Ha olyan hibát találsz, ami itt nem szerepel, jelezd [issue-ként](https://git
 - **Statikus adatok:** útlezárás, útépítés, ideiglenes vagy változtatható jelzésképű táblák nincsenek benne. Az adatok a kiadáskori NAP-állapotot mutatják, új adat az alkalmazás frissítésével érkezik.
 - **Sebességkorlát:** a NAP-ban rögzített korlátozás, ennek hiányában a KRESZ személygépkocsira vonatkozó alapértéke (50 / 90 / 110 / 130 km/h). A tehergépkocsikra, autóbuszokra és utánfutós járművekre vonatkozó alacsonyabb általános korlátokat az alkalmazás nem számolja.
 - **Mérnökség, megyei igazgatóság:** a NAP útszakaszonként adja meg őket. Néhány szakaszon (jelenleg 9) két mérnökség osztozik, és az adat nem tartalmazza, hol a határ: ott mindkettő neve megjelenik. A koncessziós társaságoknál nincs megyei igazgatóság. A nevek a NAP írásmódját követik (pl. „Apm.” = autópálya-mérnökség).
-- **Egyirányú utak:** osztatlan úton, ha a NAP nem jelöl egyirányú szakaszt, az alkalmazás kétirányúnak veszi.
+- **Egyirányú utak:** osztatlan úton, ha a NAP nem jelöl egyirányú szakaszt, az alkalmazás kétirányúnak veszi (a térkép nyilai és az irányt figyelő mérés is).
 - **Autóbusz-megállók:** a NAP-ban a megállóhelyek több mint felének nincs neve („Név nélküli megállóhely”).
 - **Forgalmi adatok:** a legutóbbi számlálás éves átlagai (2025), nem élő forgalom.
 
@@ -214,7 +217,6 @@ Időpont nélkül:
 - **Android Auto:** Google Play kiadás nélkül nem megoldható.
 - **Google Play kiadás:** talán egy későbbi főverzióban.
 - **Településrészek nevei a helységnévtáblák szerint** (pl. Antalszállás).
-- **Az egyirányú szakaszok nyilai a térképen.**
 
 ## Közreműködés
 
