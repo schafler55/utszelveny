@@ -13,6 +13,12 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.4.3.7] – 2026-11-30
+Kiadatlan (teszt ág: `egyiranyu`). Az 1.4.3.6 teszt kiadás visszavonva (más kártya-elrendezés, megosztás szakaszra és mérésre, Google Térkép-útvonal), ez arra a változatra épül, ami előtte volt.
+- **Mentett keresések és mérések kártyái:** kinyitott kártyán a Térképen / Átnevezés / Törlés gombok az elválasztó vonal alatt, a részletek fölött vannak. Átnevezéskor a szövegmező és a Mentés gomb az első sorban van, a kapcsoló alatta.
+- **Megosztás a mentett pont keresésnél:** kis kerek megosztás gomb a térkép-kapcsoló mellett (csak pont keresésnél); a kinyitott kártya részletei közül lekerült a széles Megosztás gomb. A Keresés oldal eredménykártyáján marad a széles gomb.
+- **Megosztás a térképen:** kerek megosztás gomb az alsó buborék jobb felső sarkában, ha egy útra koppintasz, vagy egy pont keresés (mentett vagy nem mentett) van kiválasztva.
+
 ## [1.4.3.5] – 2026-11-30
 Kiadatlan (teszt ág: `egyiranyu`).
 - **Megosztás ikon (Szakasz adatai):** kerek gombháttér, ugyanolyan színnel, mint a többi gomb.
