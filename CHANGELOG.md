@@ -13,6 +13,44 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.4.4.0] – 2026-11-30
+Kiadatlan. Az `egyiranyu` ág (1.4.3.1–1.4.3.8: egyirányú nyilak a térképen, forgalmi irány szerinti térképi mérés, megosztható `?pos=` link, Megosztás gomb) bekerült a `main` ágba; a harmadik szám a felhasználó döntésére nőtt.
+- **A koppintás jelölője:** ha a térképen egy mentett elem chipjére koppintasz (vagy keresés után megjelenik egy pont), a korábbi koppintás jelölője eltűnik, mert az alsó buborék már a kiválasztott elemet mutatja.
+- **Adatok (i) gomb a pont kereséseknél:** kerek „i” gomb a megosztás gomb bal oldalán a mentett pont keresések kártyáján és a térkép alsó buborékában (mentett és nem mentett pontnál); a pont Szakasz adatai oldalát nyitja meg.
+
+## [1.4.3.8] – 2026-11-30
+Kiadatlan (az `egyiranyu` ágon készült).
+- **Megosztás szövege:** csak a hely (útszám, szelvény, pálya, pl. „M5 · 18+109 J”) és az ÚtSzelvény-link; a Google Térkép-link lekerült.
+- **Térkép alsó buborék:** körben egyforma (14 px) a távolság a széltől; a megosztás gomb a jobb felső sarokban ugyanilyen messze van a széltől, mint az alsó gombok.
+
+## [1.4.3.7] – 2026-11-30
+Kiadatlan (az `egyiranyu` ágon készült). Az 1.4.3.6 teszt kiadás visszavonva (más kártya-elrendezés, megosztás szakaszra és mérésre, Google Térkép-útvonal), ez arra a változatra épül, ami előtte volt.
+- **Mentett keresések és mérések kártyái:** kinyitott kártyán a Térképen / Átnevezés / Törlés gombok az elválasztó vonal alatt, a részletek fölött vannak. Átnevezéskor a szövegmező és a Mentés gomb az első sorban van, a kapcsoló alatta.
+- **Megosztás a mentett pont keresésnél:** kis kerek megosztás gomb a térkép-kapcsoló mellett (csak pont keresésnél); a kinyitott kártya részletei közül lekerült a széles Megosztás gomb. A Keresés oldal eredménykártyáján marad a széles gomb.
+- **Megosztás a térképen:** kerek megosztás gomb az alsó buborék jobb felső sarkában, ha egy útra koppintasz, vagy egy pont keresés (mentett vagy nem mentett) van kiválasztva.
+
+## [1.4.3.5] – 2026-11-30
+Kiadatlan (az `egyiranyu` ágon készült).
+- **Megosztás ikon (Szakasz adatai):** kerek gombháttér, ugyanolyan színnel, mint a többi gomb.
+
+## [1.4.3.4] – 2026-11-30
+Kiadatlan (az `egyiranyu` ágon készült).
+- **Megosztás:** a Pozíció főcsempéjéről lekerült a Megosztás gomb. A Szakasz adatai oldalon a széles gomb helyett egy kis megosztás ikon van a cím sorának (útszám, szelvény) jobb szélén. A pont keresés eredményénél a „Megosztás” gomb marad.
+
+## [1.4.3.3] – 2026-11-30
+Kiadatlan (az `egyiranyu` ágon készült).
+- **A címsor követi a kiválasztott helyet (böngésző):** ha a térképen egy útra koppintasz, vagy kiválasztasz egy pont keresést (a chipjére vagy a buborékára koppintva, keresés után, mentés után), a böngésző címsorában megjelenik a hely `?pos=` linkje (pl. `…/app/?pos=M5;1;18;109`), így a cím közvetlenül kimásolható vagy újratölthető. Ha nincs kiválasztott pont (bezárt buborék, szakasz keresés, mérés), a `?pos=` eltűnik. Nem kerül új bejegyzés a böngésző előzményeibe. Az Android alkalmazásban nincs címsor, ott nem változik semmi.
+
+## [1.4.3.2] – 2026-11-30
+Kiadatlan (az `egyiranyu` ágon készült).
+- **Megosztás gomb:** a „Link másolása” helyett „Megosztás”. Telefonon a megosztás menü nyílik meg ugyanazzal a szöveggel (hely, ÚtSzelvény-link, Google Térkép-link), így közvetlenül küldhető Messengeren, SMS-ben, e-mailben stb.: az Android alkalmazásban a rendszer megosztás menüje, böngészőben a Web Share funkció (Chrome, Samsung Internet, iPhone Safari). Számítógépen és ahol nincs megosztás menü (pl. egyes alkalmazásokba épített böngészők), a szöveg a vágólapra kerül, mint eddig. A menü bezárása nem csinál semmit.
+
+## [1.4.3.1] – 2026-11-30
+Kiadatlan (az `egyiranyu` ágon készült).
+- **Egyirányú szakaszok a térképen:** új kapcsoló a Beállítások → Térkép → Rétegek csoportban („Egyirányú szakaszok megjelenítése”, alapból ki). Bekapcsolva kis nyilak mutatják az út vonalán a forgalom irányát a NAP egyirányú útpályáin, a csúszkán állítható nagyítástól (alapból Z16). Az osztott pályás utak (autópályák stb.) nyilai alapból rejtve vannak, mert ott minden pálya egyirányú; ezt a kapcsoló alatti „osztott pályák nyilainak elrejtése” kapcsolóval lehet megváltoztatni.
+- **Térképi mérés a forgalmi irány szerint:** új kapcsoló a Beállítások → Mérés → Mérés a térképen csoportban („Forgalmi irány figyelembevétele”, alapból ki). Bekapcsolva az úton mért útvonal az egyirányú szakaszokon és az osztott pályákon csak a forgalom irányában halad (pl. autópályán a pálya menetiránya szerint, a csomópontokon át fordulva). Ha adathiány miatt így nincs útvonal, a kétirányú útvonal látszik, és a mérés ezt jelzi. A légvonal és a szelvény szerinti hossz nem változik; a Keresés koordinátás szakaszai változatlanul működnek.
+- **Megosztható link:** a „Link másolása” (1.4.3.2-től „Megosztás”) gomb (pont keresés eredménye és mentett pontja, Szakasz adatai, Pozíció főcsempe) a vágólapra másolja a helyet: az útszámot és szelvényt, egy ÚtSzelvény-linket (`https://utszelveny.hu/app/?pos=M5;1;18;109`: útszám;pálya;km;m) és egy Google Térkép-linket. A linket megnyitva az ÚtSzelvény a térképen mutatja a helyet nem mentett pontként (Törlés / Mentés); első indításkor a nyilatkozat elfogadása után. Hibás link vagy ismeretlen útszám esetén üzenet jelenik meg. A link a stabil webalkalmazásra mutat, ezért ott a következő stabil kiadástól működik; az Android alkalmazás egyelőre nem nyitja meg (a böngésző nyitja meg).
+
 ## [1.4.3.0] – 2026-11-30
 Kiadatlan.
 - **Kezdőlap, Facebook-kártya:** új szöveg („Új verziók, újdonságok, tippek, érdekességek.”), és kisebb a távolság a Facebook-kártya és az alatta lévő „Ingyenes és nyílt forráskódú” kártya között.
