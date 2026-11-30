@@ -13,6 +13,12 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.4.4.1] – 2026-11-30
+Kiadatlan.
+- **Link paraméterek magyarul:** a megosztott pont linkje `?pont=` (pl. `https://utszelveny.hu/app/?pont=M5;1;18;109`), a korábbi `?pos=` helyett; a régi `?pos=` teszt linkek is megnyílnak.
+- **Szakasz link:** `?szakasz=útszám;pálya;km;m;km;m` (pl. `https://utszelveny.hu/app/?szakasz=M7;1;20;0;24;500`). Megnyitva a térképen a szakasz látszik nem mentett keresésként (Törlés / Mentés); a kezdet és a vég sorrendje mindegy.
+- **Szakasz megosztása:** a szakasz keresés eredménykártyáján „Megosztás” gomb, a mentett szakasz kártyáján és a térkép buborékában kerek megosztás gomb. A szöveg: „M7 · 20+000 – 24+500 J (4,498 km)” és a link. A címsor kiválasztott szakasznál is követi a kijelölést.
+
 ## [1.4.4.0] – 2026-11-30
 Kiadatlan. Az `egyiranyu` ág (1.4.3.1–1.4.3.8: egyirányú nyilak a térképen, forgalmi irány szerinti térképi mérés, megosztható `?pos=` link, Megosztás gomb) bekerült a `main` ágba; a harmadik szám a felhasználó döntésére nőtt.
 - **A koppintás jelölője:** ha a térképen egy mentett elem chipjére koppintasz (vagy keresés után megjelenik egy pont), a korábbi koppintás jelölője eltűnik, mert az alsó buborék már a kiválasztott elemet mutatja.
