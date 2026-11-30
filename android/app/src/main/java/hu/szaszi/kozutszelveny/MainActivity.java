@@ -523,6 +523,23 @@ public class MainActivity extends Activity {
             });
         }
 
+        /**
+         * "Megosztás" of a road place: the system share sheet with plain text (the place, an ÚtSzelvény link and a
+         * Google Maps link); title = the share sheet's title. No subject: some apps would put it in front of the text.
+         */
+        @JavascriptInterface
+        public void shareText(final String text, final String title) {
+            runOnUiThread(() -> {
+                try {
+                    Intent send = new Intent(Intent.ACTION_SEND);
+                    send.setType("text/plain");
+                    send.putExtra(Intent.EXTRA_TEXT, text);
+                    startActivity(Intent.createChooser(send, title == null || title.isEmpty() ? null : title));
+                } catch (Exception ignored) {
+                }
+            });
+        }
+
         /** The page switched between the dark and light theme ("dark" / "light"). */
         @JavascriptInterface
         public void setTheme(final String theme) {

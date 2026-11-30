@@ -13,11 +13,15 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.4.3.2] – 2026-11-30
+Kiadatlan (teszt ág: `egyiranyu`).
+- **Megosztás gomb:** a „Link másolása” helyett „Megosztás”. Telefonon a megosztás menü nyílik meg ugyanazzal a szöveggel (hely, ÚtSzelvény-link, Google Térkép-link), így közvetlenül küldhető Messengeren, SMS-ben, e-mailben stb.: az Android alkalmazásban a rendszer megosztás menüje, böngészőben a Web Share funkció (Chrome, Samsung Internet, iPhone Safari). Számítógépen és ahol nincs megosztás menü (pl. egyes alkalmazásokba épített böngészők), a szöveg a vágólapra kerül, mint eddig. A menü bezárása nem csinál semmit.
+
 ## [1.4.3.1] – 2026-11-30
 Kiadatlan (teszt ág: `egyiranyu`).
 - **Egyirányú szakaszok a térképen:** új kapcsoló a Beállítások → Térkép → Rétegek csoportban („Egyirányú szakaszok megjelenítése”, alapból ki). Bekapcsolva kis nyilak mutatják az út vonalán a forgalom irányát a NAP egyirányú útpályáin, a csúszkán állítható nagyítástól (alapból Z16). Az osztott pályás utak (autópályák stb.) nyilai alapból rejtve vannak, mert ott minden pálya egyirányú; ezt a kapcsoló alatti „osztott pályák nyilainak elrejtése” kapcsolóval lehet megváltoztatni.
 - **Térképi mérés a forgalmi irány szerint:** új kapcsoló a Beállítások → Mérés → Mérés a térképen csoportban („Forgalmi irány figyelembevétele”, alapból ki). Bekapcsolva az úton mért útvonal az egyirányú szakaszokon és az osztott pályákon csak a forgalom irányában halad (pl. autópályán a pálya menetiránya szerint, a csomópontokon át fordulva). Ha adathiány miatt így nincs útvonal, a kétirányú útvonal látszik, és a mérés ezt jelzi. A légvonal és a szelvény szerinti hossz nem változik; a Keresés koordinátás szakaszai változatlanul működnek.
-- **Megosztható link:** a „Link másolása” gomb (pont keresés eredménye és mentett pontja, Szakasz adatai, Pozíció főcsempe) a vágólapra másolja a helyet: az útszámot és szelvényt, egy ÚtSzelvény-linket (`https://utszelveny.hu/app/?pos=M5;1;18;109`: útszám;pálya;km;m) és egy Google Térkép-linket. A linket megnyitva az ÚtSzelvény a térképen mutatja a helyet nem mentett pontként (Törlés / Mentés); első indításkor a nyilatkozat elfogadása után. Hibás link vagy ismeretlen útszám esetén üzenet jelenik meg. A link a stabil webalkalmazásra mutat, ezért ott a következő stabil kiadástól működik; az Android alkalmazás egyelőre nem nyitja meg (a böngésző nyitja meg).
+- **Megosztható link:** a „Link másolása” (1.4.3.2-től „Megosztás”) gomb (pont keresés eredménye és mentett pontja, Szakasz adatai, Pozíció főcsempe) a vágólapra másolja a helyet: az útszámot és szelvényt, egy ÚtSzelvény-linket (`https://utszelveny.hu/app/?pos=M5;1;18;109`: útszám;pálya;km;m) és egy Google Térkép-linket. A linket megnyitva az ÚtSzelvény a térképen mutatja a helyet nem mentett pontként (Törlés / Mentés); első indításkor a nyilatkozat elfogadása után. Hibás link vagy ismeretlen útszám esetén üzenet jelenik meg. A link a stabil webalkalmazásra mutat, ezért ott a következő stabil kiadástól működik; az Android alkalmazás egyelőre nem nyitja meg (a böngésző nyitja meg).
 
 ## [1.4.3.0] – 2026-11-30
 Kiadatlan.
