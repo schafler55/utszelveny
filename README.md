@@ -14,7 +14,7 @@ Fotóidra ráírja a helyet és az időt, a méréseidet pedig elnevezheted és 
 Böngészőben és Android-alkalmazásként is fut. Az úthálózati adatok a készüléken vannak, így a szelvényezés internet
 nélkül is működik. Csak a térkép alapréteghez kell internetkapcsolat.
 
-**Verzió:** V1.4.3.7 · [Változásnapló](CHANGELOG.md) · © 2026 Szászi Dániel · Licenc: GPL-3.0
+**Verzió:** V1.4.3.8 · [Változásnapló](CHANGELOG.md) · © 2026 Szászi Dániel · Licenc: GPL-3.0
 
 ## Funkciók
 
@@ -39,7 +39,7 @@ a teljes útszakaszt (úton mért és szelvény szerinti hosszal, megyével, kez
 Koordináta módban WGS84 vagy EOV koordinátát (beírva vagy beillesztve, a saját GNSS-pozíció egy gombbal) a legközelebbi országos út szelvényéhez köt – pontként vagy két ponttal szakaszként; ezek a keresések limezöld színűek.
 A keresések elmenthetők és elnevezhetők, egyenként kapcsolóval jeleníthetők meg a térképen. Az alkalmazás minden koordinátája hosszú nyomással vágólapra másolható.
 
-**Megosztható link:** a pont keresés eredményénél a „Megosztás” gomb, a Szakasz adatai oldalon a cím sorában, a mentett pont kereséseknél a térkép-kapcsoló mellett, a térképen pedig az alsó buborék jobb felső sarkában (útra koppintva vagy pont keresést kiválasztva) lévő kerek megosztás gomb egy ilyen linket ad: `https://utszelveny.hu/app/?pos=M5;1;18;109` (útszám; pálya: 0 osztatlan, 1 jobb, 2 bal; km; m). Megnyitva az ÚtSzelvény a térképen mutatja a helyet, ahonnan keresésként elmenthető. Böngészőben a címsor is követi a térképen kiválasztott helyet (koppintás egy útra, egy pont keresés kiválasztása), így a cím is kimásolható. Mellé egy Google Térkép-link is kerül, ugyanerre a pontra. Telefonon (Android alkalmazás, Chrome, Samsung Internet, iPhone Safari) a megosztás menü nyílik meg, számítógépen és ahol nincs megosztás menü, a szöveg a vágólapra kerül.
+**Megosztható link:** a pont keresés eredményénél a „Megosztás” gomb, a Szakasz adatai oldalon a cím sorában, a mentett pont kereséseknél a térkép-kapcsoló mellett, a térképen pedig az alsó buborék jobb felső sarkában (útra koppintva vagy pont keresést kiválasztva) lévő kerek megosztás gomb egy ilyen linket ad: `https://utszelveny.hu/app/?pos=M5;1;18;109` (útszám; pálya: 0 osztatlan, 1 jobb, 2 bal; km; m). Megnyitva az ÚtSzelvény a térképen mutatja a helyet, ahonnan keresésként elmenthető. Böngészőben a címsor is követi a térképen kiválasztott helyet (koppintás egy útra, egy pont keresés kiválasztása), így a cím is kimásolható. Telefonon (Android alkalmazás, Chrome, Samsung Internet, iPhone Safari) a megosztás menü nyílik meg, számítógépen és ahol nincs megosztás menü, a szöveg a vágólapra kerül.
 
 ![Keresés](screenshots/kereses.png)
 
