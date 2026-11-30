@@ -13,6 +13,10 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.4.3.5] – 2026-11-30
+Kiadatlan (teszt ág: `egyiranyu`).
+- **Megosztás ikon (Szakasz adatai):** kerek gombháttér, ugyanolyan színnel, mint a többi gomb.
+
 ## [1.4.3.4] – 2026-11-30
 Kiadatlan (teszt ág: `egyiranyu`).
 - **Megosztás:** a Pozíció főcsempéjéről lekerült a Megosztás gomb. A Szakasz adatai oldalon a széles gomb helyett egy kis megosztás ikon van a cím sorának (útszám, szelvény) jobb szélén. A pont keresés eredményénél a „Megosztás” gomb marad.
