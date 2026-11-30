@@ -13,6 +13,10 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.4.3.3] – 2026-11-30
+Kiadatlan (teszt ág: `egyiranyu`).
+- **A címsor követi a kiválasztott helyet (böngésző):** ha a térképen egy útra koppintasz, vagy kiválasztasz egy pont keresést (a chipjére vagy a buborékára koppintva, keresés után, mentés után), a böngésző címsorában megjelenik a hely `?pos=` linkje (pl. `…/app/?pos=M5;1;18;109`), így a cím közvetlenül kimásolható vagy újratölthető. Ha nincs kiválasztott pont (bezárt buborék, szakasz keresés, mérés), a `?pos=` eltűnik. Nem kerül új bejegyzés a böngésző előzményeibe. Az Android alkalmazásban nincs címsor, ott nem változik semmi.
+
 ## [1.4.3.2] – 2026-11-30
 Kiadatlan (teszt ág: `egyiranyu`).
 - **Megosztás gomb:** a „Link másolása” helyett „Megosztás”. Telefonon a megosztás menü nyílik meg ugyanazzal a szöveggel (hely, ÚtSzelvény-link, Google Térkép-link), így közvetlenül küldhető Messengeren, SMS-ben, e-mailben stb.: az Android alkalmazásban a rendszer megosztás menüje, böngészőben a Web Share funkció (Chrome, Samsung Internet, iPhone Safari). Számítógépen és ahol nincs megosztás menü (pl. egyes alkalmazásokba épített böngészők), a szöveg a vágólapra kerül, mint eddig. A menü bezárása nem csinál semmit.
