@@ -14,7 +14,7 @@ Fotóidra ráírja a helyet és az időt, a méréseidet pedig elnevezheted és 
 Böngészőben és Android-alkalmazásként is fut. Az úthálózati adatok a készüléken vannak, így a szelvényezés internet
 nélkül is működik. Csak a térkép alapréteghez kell internetkapcsolat.
 
-**Verzió:** V1.4.3.3 · [Változásnapló](CHANGELOG.md) · © 2026 Szászi Dániel · Licenc: GPL-3.0
+**Verzió:** V1.4.3.4 · [Változásnapló](CHANGELOG.md) · © 2026 Szászi Dániel · Licenc: GPL-3.0
 
 ## Funkciók
 
@@ -22,7 +22,6 @@ nélkül is működik. Csak a térkép alapréteghez kell internetkapcsolat.
 Útszám az útjelző tábla formájában, kilométerszelvény (km+m), szelvényirány, az út neve és kategóriája.
 Alatta az érvényes sebességkorlát (belterület / külterület), átkelési szakaszon a település nevével, a következő 3 km hídjai és út feletti akadályai,
 a tehergépjármű- és súlykorlátozások, a GNSS adatok, valamint a kezelő, a megyei igazgatóság és a mérnökség. Párhuzamos utaknál a közeli út egy koppintással választható.
-A „Megosztás” gomb a telefon megosztás menüjével (Messenger, SMS, e-mail …) küldi el a helyet (útszám, szelvény) egy ÚtSzelvény- és egy Google Térkép-linkkel együtt, például segítséghíváskor.
 Az Android alkalmazás a használt és látható műholdakat is mutatja rendszerenként (GPS, Galileo, GLONASS, BeiDou…).
 Budapest belterületén jelzi, hogy a fővárosi és kerületi utak nem részei az országos közúthálózatnak.
 
@@ -40,7 +39,7 @@ a teljes útszakaszt (úton mért és szelvény szerinti hosszal, megyével, kez
 Koordináta módban WGS84 vagy EOV koordinátát (beírva vagy beillesztve, a saját GNSS-pozíció egy gombbal) a legközelebbi országos út szelvényéhez köt – pontként vagy két ponttal szakaszként; ezek a keresések limezöld színűek.
 A keresések elmenthetők és elnevezhetők, egyenként kapcsolóval jeleníthetők meg a térképen. Az alkalmazás minden koordinátája hosszú nyomással vágólapra másolható.
 
-**Megosztható link:** egy pont keresésénél, a Szakasz adatai oldalon és a Pozíció főcsempéjén a „Megosztás” gomb egy ilyen linket ad: `https://utszelveny.hu/app/?pos=M5;1;18;109` (útszám; pálya: 0 osztatlan, 1 jobb, 2 bal; km; m). Megnyitva az ÚtSzelvény a térképen mutatja a helyet, ahonnan keresésként elmenthető. Böngészőben a címsor is követi a térképen kiválasztott helyet (koppintás egy útra, egy pont keresés kiválasztása), így a cím is kimásolható. Mellé egy Google Térkép-link is kerül, ugyanerre a pontra. Telefonon (Android alkalmazás, Chrome, Samsung Internet, iPhone Safari) a megosztás menü nyílik meg, számítógépen és ahol nincs megosztás menü, a szöveg a vágólapra kerül.
+**Megosztható link:** egy pont keresésénél a „Megosztás” gomb, a Szakasz adatai oldalon a cím sorának jobb szélén lévő megosztás ikon egy ilyen linket ad: `https://utszelveny.hu/app/?pos=M5;1;18;109` (útszám; pálya: 0 osztatlan, 1 jobb, 2 bal; km; m). Megnyitva az ÚtSzelvény a térképen mutatja a helyet, ahonnan keresésként elmenthető. Böngészőben a címsor is követi a térképen kiválasztott helyet (koppintás egy útra, egy pont keresés kiválasztása), így a cím is kimásolható. Mellé egy Google Térkép-link is kerül, ugyanerre a pontra. Telefonon (Android alkalmazás, Chrome, Samsung Internet, iPhone Safari) a megosztás menü nyílik meg, számítógépen és ahol nincs megosztás menü, a szöveg a vágólapra kerül.
 
 ![Keresés](screenshots/kereses.png)
 

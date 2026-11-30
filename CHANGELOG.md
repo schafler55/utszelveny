@@ -13,6 +13,10 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.4.3.4] – 2026-11-30
+Kiadatlan (teszt ág: `egyiranyu`).
+- **Megosztás:** a Pozíció főcsempéjéről lekerült a Megosztás gomb. A Szakasz adatai oldalon a széles gomb helyett egy kis megosztás ikon van a cím sorának (útszám, szelvény) jobb szélén. A pont keresés eredményénél a „Megosztás” gomb marad.
+
 ## [1.4.3.3] – 2026-11-30
 Kiadatlan (teszt ág: `egyiranyu`).
 - **A címsor követi a kiválasztott helyet (böngésző):** ha a térképen egy útra koppintasz, vagy kiválasztasz egy pont keresést (a chipjére vagy a buborékára koppintva, keresés után, mentés után), a böngésző címsorában megjelenik a hely `?pos=` linkje (pl. `…/app/?pos=M5;1;18;109`), így a cím közvetlenül kimásolható vagy újratölthető. Ha nincs kiválasztott pont (bezárt buborék, szakasz keresés, mérés), a `?pos=` eltűnik. Nem kerül új bejegyzés a böngésző előzményeibe. Az Android alkalmazásban nincs címsor, ott nem változik semmi.
