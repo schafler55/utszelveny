@@ -13,6 +13,10 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.4.4.2] – 2026-12-01
+Kiadatlan.
+- **Követés kikapcsolása koppintásra:** ha a térkép a saját pozíciót követi, és a térképre koppintva jelölőt teszel le, a követés kikapcsol, így a térkép a jelölőnél marad (a követés gombbal visszakapcsolható).
+
 ## [1.4.4.1] – 2026-11-30
 Kiadatlan.
 - **Link paraméterek magyarul:** a megosztott pont linkje `?pont=` (pl. `https://utszelveny.hu/app/?pont=M5;1;18;109`), a korábbi `?pos=` helyett; a régi `?pos=` teszt linkek is megnyílnak.
