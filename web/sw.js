@@ -1,4 +1,4 @@
-const C="utszelveny-v1.4.4.3";
+const C="utszelveny-v1.4.4.4";
 const FILES=["./manifest.webmanifest","./icon-192.png","./icon-512.png","./icon-maskable-512.png"];
 // A new version installs in the background and then waits: the app asks the user, and "Frissítés" sends "skip".
 // Otherwise it takes over once every ÚtSzelvény tab is closed. Saved data (localStorage) is not part of this cache,
