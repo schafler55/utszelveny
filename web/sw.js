@@ -1,9 +1,22 @@
-const C="utszelveny-v1.4.4.2";
-const FILES=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./icon-maskable-512.png"];
-// A new version installs in the background (cache:"reload" = from the server, not the browser's HTTP cache) and then
-// waits: the app asks the user, and "Frissítés" sends "skip". Otherwise it takes over once every ÚtSzelvény tab is closed.
-// Saved data (localStorage) is not part of this cache, so an update never touches it.
-self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"reload"})))))});
+const C="utszelveny-v1.4.4.3";
+const FILES=["./manifest.webmanifest","./icon-192.png","./icon-512.png","./icon-maskable-512.png"];
+// A new version installs in the background and then waits: the app asks the user, and "Frissítés" sends "skip".
+// Otherwise it takes over once every ÚtSzelvény tab is closed. Saved data (localStorage) is not part of this cache,
+// so an update never touches it.
+// The page (8–9 MB, about 3.3 MB compressed) is downloaded once and stored under both addresses the app opens at
+// ("./" and "./index.html"). An update comes from the server (cache:"reload"), so the browser's short-term copy
+// can't install the old version again. The very first install takes the copy the browser has just loaded (the
+// address of the open tab, e.g. ./?pont=…), so a first visit downloads the page only once (user, 2026-12-01).
+self.addEventListener("install",e=>{e.waitUntil((async()=>{
+  const first=!(await caches.keys()).some(k=>k.startsWith("utszelveny-")),mode=first?"default":"reload";
+  let url="./";
+  if(first){const w=(await self.clients.matchAll({type:"window",includeUncontrolled:true}))[0];if(w)url=w.url}
+  const r=await fetch(new Request(url,{cache:mode}));
+  if(!r.ok)throw new Error("index.html: "+r.status);
+  const c=await caches.open(C);
+  await c.put("./index.html",r.clone());await c.put("./",r);
+  await c.addAll(FILES.map(f=>new Request(f,{cache:mode})));
+})())});
 self.addEventListener("message",e=>{if(e.data==="skip")self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
 // only the app's own files are served from the cache; map tiles go straight to the network (browser HTTP cache)

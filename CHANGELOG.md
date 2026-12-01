@@ -13,6 +13,10 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.4.4.3] – 2026-12-01
+Kiadatlan.
+- **Kevesebb letöltés a webalkalmazásnál:** az offline tároló (service worker) eddig az oldalt kétszer is letöltötte (`./` és `./index.html` címen külön), első látogatáskor a betöltéssel együtt háromszor. Most egyszer tölti le, és mindkét címen eltárolja; első látogatáskor a böngésző által éppen betöltött példányt használja. Első látogatás kb. 10 MB helyett kb. 3,4 MB, egy frissítés kb. 6,6 MB helyett kb. 3,3 MB (privát böngészésben az első látogatás kb. 6,7 MB, mert ott a böngésző nem tartja meg ilyen nagy fájl másolatát). Frissítéskor továbbra is mindig a szerverről jön az új változat.
+
 ## [1.4.4.2] – 2026-12-01
 Kiadatlan.
 - **Követés kikapcsolása koppintásra:** ha a térkép a saját pozíciót követi, és a térképre koppintva jelölőt teszel le, a követés kikapcsol, így a térkép a jelölőnél marad (a követés gombbal visszakapcsolható).
