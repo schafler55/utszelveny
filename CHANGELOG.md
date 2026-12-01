@@ -13,6 +13,10 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.4.4.5] – 2026-12-01
+Kiadatlan.
+- **Új útvonal ikon:** az útvonal gomb ikonja teli, kivágott nyilas útirány-tábla, kicsit nagyobb (a kerek gombokban 22 px, a Szakasz adatai oldalon 24 px), hogy a vonalas ikonok mellett ugyanakkorának hasson.
+
 ## [1.4.4.4] – 2026-12-01
 Kiadatlan.
 - **Útvonal a Google Térképen:** kerek útvonal gomb a térkép alsó buborékában (útra koppintva: az útvonal és a megosztás gomb; pont keresésnél: „i”, útvonal, megosztás) és a Szakasz adatai oldal cím sorában. A Google Térképet nyitja meg az autós útvonallal a jelenlegi helyedről a pontig (először az útvonal látszik, a navigációt ott lehet indítani); az Android alkalmazásból a Google Térkép alkalmazás nyílik meg.
