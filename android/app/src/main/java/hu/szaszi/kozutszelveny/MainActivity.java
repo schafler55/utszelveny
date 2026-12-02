@@ -283,11 +283,45 @@ public class MainActivity extends Activity {
             }
         });
 
-        if (savedInstanceState != null) {
+        // opened by a shared link: the page starts with its place (?pont=… – read by posLinkOpen like on the web)
+        String link = linkQuery(getIntent());
+        if (savedInstanceState != null && link == null) {
             web.restoreState(savedInstanceState);
         } else {
-            web.loadUrl(START_URL);
+            web.loadUrl(START_URL + (link != null ? link : ""));
         }
+    }
+
+    /**
+     * A shared link that opened the app (Android App Links): https://utszelveny.hu/app/?pont=road;pálya;km;m or
+     * ?szakasz=… (the old test form ?pos= too). Only that one parameter goes on, as "?pont=…", and only with the
+     * characters such a value has; the page checks the value itself. Anything else (the launcher, another link) →
+     * null: the app just starts / stays as it is.
+     */
+    private static String linkQuery(Intent in) {
+        if (in == null || !Intent.ACTION_VIEW.equals(in.getAction())) return null;
+        Uri u = in.getData();
+        if (u == null || !"https".equals(u.getScheme()) || !"utszelveny.hu".equals(u.getHost())) return null;
+        for (String k : new String[]{"pont", "szakasz", "pos"}) {
+            String v;
+            try {
+                v = u.getQueryParameter(k);
+            } catch (Exception e) {
+                return null;
+            }
+            if (v != null && v.length() <= 80 && v.matches("[0-9A-Za-z;,+. -]*")) return "?" + k + "=" + Uri.encode(v, ";,+");
+        }
+        return null;
+    }
+
+    /** A link while the app is already running (singleTask): the page shows the place (posLinkOpen with the link). */
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        String link = linkQuery(intent);
+        if (link != null && web != null)
+            web.evaluateJavascript("window.posLinkOpen&&posLinkOpen(" + JSONObject.quote(link) + ")", null);
     }
 
     /**

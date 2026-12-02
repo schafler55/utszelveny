@@ -35,6 +35,21 @@ jobs:
       - name: Version numbers
         run: python3 tools/verzio.py
 
+      # Android App Links: site/.well-known/assetlinks.json must name both apps with the certificates their APKs are
+      # really signed with (EXPECT_CERT in android.yml: release key for the real app, dev key for ÚtSzelvény DEV)
+      - name: App Links file
+        run: |
+          python3 - <<'PY'
+          import json, re
+          a = {s["target"]["package_name"]: s["target"]["sha256_cert_fingerprints"] for s in json.load(open("site/.well-known/assetlinks.json"))}
+          y = open(".github/workflows/android.yml").read()
+          cert = lambda job: re.search(r"\n  " + job + r":\n.*?EXPECT_CERT: ([0-9a-f]{64})", y, re.S).group(1)
+          fp = lambda h: ":".join(h[i:i + 2] for i in range(0, 64, 2)).upper()
+          want = {"hu.szaszi.kozutszelveny": [fp(cert("sign-release"))], "hu.szaszi.kozutszelveny.dev": [fp(cert("sign-dev"))]}
+          assert a == want, f"assetlinks.json {a} != {want}"
+          print("App Links file: both apps, fingerprints match android.yml")
+          PY
+
       # only the Playwright Python package (no browser download): the runner's own Google Chrome is used
       - name: Browser smoke test
         run: |

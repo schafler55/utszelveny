@@ -1,0 +1,18 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "hu.szaszi.kozutszelveny",
+      "sha256_cert_fingerprints": ["26:06:3C:1D:3C:66:59:8D:EA:90:E4:85:37:56:E4:AD:7E:F6:51:4D:D6:EB:DB:D6:F0:3E:34:41:3D:0B:76:E0"]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "hu.szaszi.kozutszelveny.dev",
+      "sha256_cert_fingerprints": ["AB:D3:FD:7F:83:E9:F2:72:6A:FA:4C:C6:44:A5:15:99:7C:3F:35:31:12:22:C4:2A:12:90:51:9C:9C:4C:4A:88"]
+    }
+  }
+]

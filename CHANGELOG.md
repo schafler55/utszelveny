@@ -13,6 +13,11 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.4.4.8] – 2026-12-02
+Kiadatlan.
+- **A megosztott link az Android alkalmazást nyitja meg:** ha a telefonon telepítve van az ÚtSzelvény, a `utszelveny.hu/app/?pont=…` és `?szakasz=…` linkek az alkalmazásban nyílnak meg a böngésző helyett (Android App Links); az ÚtSzelvény DEV a `utszelveny.hu/dev/` linkeket nyitja meg. Ha az alkalmazás már fut, a link a futó alkalmazásban jelenik meg (a nyitott beállítások, adatlap, fotó vagy HUD bezárul); az első indítás nyilatkozata alatt érkező link az Elfogadom után nyílik meg.
+- **Weboldal:** új `/.well-known/assetlinks.json` fájl a két alkalmazás aláíró tanúsítványának ujjlenyomatával; ebből ellenőrzi az Android telepítéskor, hogy az alkalmazás megnyithatja-e a linkeket. A Checks munkafolyamat összeveti az ujjlenyomatokat az APK aláírásakor ellenőrzöttekkel.
+
 ## [1.4.4.7] – 2026-12-02
 Kiadatlan.
 - **A térkép gombjai egy helyen maradnak:** a jobb oldali gombok egy szokásos buborék (útra koppintás, mentett pont) fölött állnak, így nem ugrálnak, ha a buborék változik; csak a magasabb buborék (hosszú mérés, nagy betűméret) tolja feljebb őket, rövid csúszással. A hely a kijelző szélességéhez, a kezelőfelület méretéhez és a betűmérethez igazodik.

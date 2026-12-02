@@ -22,10 +22,21 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:launchMode="singleTask"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Shared links open the app (Android App Links, V1.4.4.8): https://utszelveny.hu/app/?pont=… (the DEV app:
+                 /dev/…, linkPath in build.gradle). Android checks at install / update that the site allows it:
+                 https://utszelveny.hu/.well-known/assetlinks.json (site/.well-known/) lists both apps' signing certificates.
+                 singleTask: a link reaches the running app (onNewIntent) instead of starting a second copy. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="utszelveny.hu" android:pathPrefix="${linkPath}" />
             </intent-filter>
         </activity>
     </application>

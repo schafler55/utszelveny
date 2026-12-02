@@ -14,9 +14,11 @@ android {
         targetSdk 36
         // two digits per version part: V1.3.0.1 → 1030001, V1.3.1.0 → 1030100, V1.4.0 → 1040000
         // (each part must stay below 100; up to V1.3.0 it was one digit per part, V1.3.0 = 1300); set by tools/verzio.py
-        versionCode 1040407
-        versionName "1.4.4.7"
+        versionCode 1040408
+        versionName "1.4.4.8"
         resValue 'string', 'app_name', 'ÚtSzelvény'
+        // the links this app opens (AndroidManifest.xml, App Links): the real app's address; DEV builds: /dev
+        manifestPlaceholders = [linkPath: '/app']
     }
 
     // Signing is not done here: GitHub Actions builds an unsigned APK and a separate job signs it
@@ -32,6 +34,7 @@ android {
             if (devBuild) {
                 applicationIdSuffix '.dev'
                 resValue 'string', 'app_name', 'ÚtSzelvény DEV'
+                manifestPlaceholders = [linkPath: '/dev']
             }
         }
     }

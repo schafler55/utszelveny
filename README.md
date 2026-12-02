@@ -14,7 +14,7 @@ Fotóidra ráírja a helyet és az időt, a méréseidet pedig elnevezheted és 
 Böngészőben és Android-alkalmazásként is fut. Az úthálózati adatok a készüléken vannak, így a szelvényezés internet
 nélkül is működik. Csak a térkép alapréteghez kell internetkapcsolat.
 
-**Verzió:** V1.4.4.7 · [Változásnapló](CHANGELOG.md) · © 2026 Szászi Dániel · Licenc: GPL-3.0
+**Verzió:** V1.4.4.8 · [Változásnapló](CHANGELOG.md) · © 2026 Szászi Dániel · Licenc: GPL-3.0
 
 ## Funkciók
 
@@ -39,7 +39,7 @@ a teljes útszakaszt (úton mért és szelvény szerinti hosszal, megyével, kez
 Koordináta módban WGS84 vagy EOV koordinátát (beírva vagy beillesztve, a saját GNSS-pozíció egy gombbal) a legközelebbi országos út szelvényéhez köt – pontként vagy két ponttal szakaszként; ezek a keresések limezöld színűek.
 A keresések elmenthetők és elnevezhetők, egyenként kapcsolóval jeleníthetők meg a térképen. Az alkalmazás minden koordinátája hosszú nyomással vágólapra másolható.
 
-**Megosztható link:** a keresés eredményénél a „Megosztás” gomb, a Szelvény adatai oldalon a cím sorában, a mentett pont és szakasz kereséseknél a térkép-kapcsoló mellett, a Pozíció főcsempe jobb alsó sarkában, a térképen pedig az alsó buborék jobb felső sarkában (útra koppintva vagy keresést kiválasztva) lévő kerek megosztás gomb egy ilyen linket ad: pont `https://utszelveny.hu/app/?pont=M5;1;18;109` (útszám; pálya: 0 osztatlan, 1 jobb, 2 bal; km; m), szakasz `https://utszelveny.hu/app/?szakasz=M7;1;20;0;24;500` (útszám; pálya; kezdet km; m; vég km; m). A szakasz megosztott szövegében a hossza is benne van. Megnyitva az ÚtSzelvény a térképen mutatja a helyet vagy a szakaszt, ahonnan keresésként elmenthető. A mentett pont kereséseknél és a térkép buborékában a megosztás gomb mellett egy kerek „i” gomb a pont Szelvény adatai oldalát nyitja meg. Az útra koppintás buborékában, a pont keresés buborékában és a Szelvény adatai oldalon egy kerek útvonal gomb a Google Térképet nyitja meg az odavezető autós útvonallal (a megnyitó helyéről). Böngészőben a címsor is követi a térképen kiválasztott helyet (koppintás egy útra, egy pont vagy szakasz keresés kiválasztása), így a cím is kimásolható. Telefonon (Android alkalmazás, Chrome, Samsung Internet, iPhone Safari) a megosztás menü nyílik meg, számítógépen és ahol nincs megosztás menü, a szöveg a vágólapra kerül.
+**Megosztható link:** a keresés eredményénél a „Megosztás” gomb, a Szelvény adatai oldalon a cím sorában, a mentett pont és szakasz kereséseknél a térkép-kapcsoló mellett, a Pozíció főcsempe jobb alsó sarkában, a térképen pedig az alsó buborék jobb felső sarkában (útra koppintva vagy keresést kiválasztva) lévő kerek megosztás gomb egy ilyen linket ad: pont `https://utszelveny.hu/app/?pont=M5;1;18;109` (útszám; pálya: 0 osztatlan, 1 jobb, 2 bal; km; m), szakasz `https://utszelveny.hu/app/?szakasz=M7;1;20;0;24;500` (útszám; pálya; kezdet km; m; vég km; m). A szakasz megosztott szövegében a hossza is benne van. Megnyitva az ÚtSzelvény a térképen mutatja a helyet vagy a szakaszt, ahonnan keresésként elmenthető. A mentett pont kereséseknél és a térkép buborékában a megosztás gomb mellett egy kerek „i” gomb a pont Szelvény adatai oldalát nyitja meg. Az útra koppintás buborékában, a pont keresés buborékában és a Szelvény adatai oldalon egy kerek útvonal gomb a Google Térképet nyitja meg az odavezető autós útvonallal (a megnyitó helyéről). Böngészőben a címsor is követi a térképen kiválasztott helyet (koppintás egy útra, egy pont vagy szakasz keresés kiválasztása), így a cím is kimásolható. Telefonon (Android alkalmazás, Chrome, Samsung Internet, iPhone Safari) a megosztás menü nyílik meg, számítógépen és ahol nincs megosztás menü, a szöveg a vágólapra kerül. Ha a telefonon telepítve van az Android alkalmazás, a megosztott link azt nyitja meg (Android App Links; az ÚtSzelvény a `utszelveny.hu/app/`, az ÚtSzelvény DEV a `utszelveny.hu/dev/` linkeket), egyébként a böngészőben a webalkalmazás indul.
 
 ![Keresés](screenshots/kereses.png)
 
@@ -100,7 +100,7 @@ A térkép északkal felfelé vagy menetirány szerint elforgatva is használhat
 
 | Fájl / mappa | Tartalom |
 |---|---|
-| `site/` | A kezdőlap (`index.html`, a háttér `hatter.svg`, képek a `kepek/` mappában); a `main` ágé a https://utszelveny.hu/ címre kerül |
+| `site/` | A kezdőlap (`index.html`, a háttér `hatter.svg`, képek a `kepek/` mappában); a `main` ágé a https://utszelveny.hu/ címre kerül. A `.well-known/assetlinks.json` engedi, hogy a két Android alkalmazás (stabil és DEV) megnyissa a utszelveny.hu linkeket (a tanúsítványok ujjlenyomatát a Checks munkafolyamat összeveti az `android.yml`-ben rögzítettekkel) |
 | `web/` | A webalkalmazás; a legutóbbi stabil kiadásé a https://utszelveny.hu/app/, a `main` ágé a https://utszelveny.hu/dev/ címre kerül |
 | `web/index.html` | A teljes alkalmazás (kód + beépített úthálózati adatok), egyetlen fájl; a fejlécben lévő Content Security Policy sorolja fel, mely szerverekhez fordulhat (új térképréteg vagy szolgáltatás esetén bővíteni kell) |
 | `web/sw.js`, `web/manifest.webmanifest`, `web/icon-*.png` | Telepíthető webalkalmazás (PWA) offline gyorsítótárral |
@@ -192,6 +192,7 @@ Ha olyan hibát találsz, ami itt nem szerepel, jelezd [issue-ként](https://git
 - **Firefox Androidon nem támogatott:** egy-két helyadat után nem frissíti a pozíciót. Chrome ajánlott. (A figyelmeztetés a „Megértettem” gombbal bezárható.)
 - **Hozzávetőleges helyadat (Android 12-től):** ha az Android alkalmazás csak a hozzávetőleges helyet kapja meg, nem tudja megállapítani az utat; ilyenkor a Pozíció oldal tetején figyelmeztetés jelenik meg „Pontos hely engedélyezése” gombbal.
 - **Alkalmazásokba épített böngészők** (Facebook, Messenger stb.): gyakran nem adják át a helyadatot, ezért érdemes az oldalt Chrome-ban megnyitni.
+- **Linkek az Android alkalmazásban:** néhány alkalmazás (pl. Facebook, Messenger) a saját böngészőjében nyitja meg a megosztott linket, ilyenkor a webalkalmazás indul. Az Android a telepítéskor ellenőrzi, hogy az alkalmazás megnyithatja-e a utszelveny.hu linkeket; ha ez egy telefonon nem sikerült, az alkalmazás Android beállításaiban (alapértelmezett megnyitás, támogatott linkek) kézzel is bekapcsolható.
 - **iPhone:** kevésbé tesztelt. A Safari alsó sávja eltakarja a térkép alját; a főképernyőre tett webalkalmazásban nincs böngészősáv.
 - **Csak az Android alkalmazásban:** a műholdak listája, az exponálás a hangerőgombokkal, a maximális fényerő HUD módban és a fotók mappájának választása.
 - **Internet:** csak a térkép alapréteghez kell, az utak és minden adat internet nélkül is működik.
