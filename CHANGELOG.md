@@ -13,6 +13,10 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.4.4.9] – 2026-12-02
+Kiadatlan.
+- **Térképi koppintás buboréka keskeny kijelzőn:** ahol a JOBB / BAL címke nem fér el a szelvény mellett a kerek gombok előtt (keskeny telefon, nagy betűméret vagy kezelőfelület-méret), a címke a szelvény alá kerül; eddig a gombok alá csúszott. Széles kijelzőn minden egy sorban marad.
+
 ## [1.4.4.8] – 2026-12-02
 Kiadatlan.
 - **A megosztott link az Android alkalmazást nyitja meg:** ha a telefonon telepítve van az ÚtSzelvény, a `utszelveny.hu/app/?pont=…` és `?szakasz=…` linkek az alkalmazásban nyílnak meg a böngésző helyett (Android App Links); az ÚtSzelvény DEV a `utszelveny.hu/dev/` linkeket nyitja meg. Ha az alkalmazás már fut, a link a futó alkalmazásban jelenik meg (a nyitott beállítások, adatlap, fotó vagy HUD bezárul); az első indítás nyilatkozata alatt érkező link az Elfogadom után nyílik meg.
