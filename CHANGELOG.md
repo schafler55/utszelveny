@@ -13,6 +13,11 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.4.4.7] – 2026-12-02
+Kiadatlan.
+- **A térkép gombjai egy helyen maradnak:** a jobb oldali gombok egy szokásos buborék (útra koppintás, mentett pont) fölött állnak, így nem ugrálnak, ha a buborék változik; csak a magasabb buborék (hosszú mérés, nagy betűméret) tolja feljebb őket, rövid csúszással. A hely a kijelző szélességéhez, a kezelőfelület méretéhez és a betűmérethez igazodik.
+- **Kis kijelzőn két oszlopban:** ha a hat gomb nem fér el egy oszlopban, két oszlopba rendeződnek (balra iránytű, mérés, alaptérkép; jobbra nagyítás, kicsinyítés, követés), és nem csúsznak a térkép teteje fölé (eddig kis kijelzőn, nagy buborékkal az iránytű kicsúszhatott a képernyőről).
+
 ## [1.4.4.6] – 2026-12-02
 Kiadatlan.
 - **Szelvény adatai:** a térképi koppintás adatlapjának új neve (eddig Szakasz adatai).
