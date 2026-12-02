@@ -13,6 +13,12 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.4.4.6] – 2026-12-02
+Kiadatlan.
+- **Szelvény adatai:** a térképi koppintás adatlapjának új neve (eddig Szakasz adatai).
+- **Részletek ikon:** a mentett keresések és mérések térképi buborékában a Részletek gomb ikonja könyvjelző (a mentett elem), így nem keverhető az Adatok „i” ikonjával.
+- **Szövegek:** rövidebb kézi pozíció és kerékpárút megjegyzések, a támogatási szövegek egységesek, „Osztott pályák nyilainak elrejtése” nagybetűvel.
+
 ## [1.4.4.5] – 2026-12-01
 Kiadatlan.
 - **Új útvonal ikon:** az útvonal gomb ikonja teli, kivágott nyilas útirány-tábla, kicsit nagyobb (a kerek gombokban 22 px, a Szakasz adatai oldalon 24 px), hogy a vonalas ikonok mellett ugyanakkorának hasson.
