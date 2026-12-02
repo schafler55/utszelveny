@@ -17,7 +17,7 @@ A stabil kiadások APK fájljait (https://github.com/schafler55/utszelveny/relea
 
 `26063c1d3c66598dea90e4853756e4ad7ef6514dd6ebdbd6f03e34413d0b76e0`
 
-Ellenőrzés számítógépen, az Android SDK `apksigner` eszközével: `apksigner verify --print-certs UtSzelveny-V1.4.0.apk` – a „certificate SHA-256 digest” sorban ennek az értéknek kell állnia. Ha más áll ott, az APK nem tőlem származik: ne telepítsd, és jelezd a fenti címen. A már telepített alkalmazást az Android is védi: más kulccsal aláírt APK-t nem enged rátelepíteni.
+Ellenőrzés számítógépen, az Android SDK `apksigner` eszközével: `apksigner verify --print-certs UtSzelveny-V1.5.0.apk` – a „certificate SHA-256 digest” sorban ennek az értéknek kell állnia. Ha más áll ott, az APK nem tőlem származik: ne telepítsd, és jelezd a fenti címen. A már telepített alkalmazást az Android is védi: más kulccsal aláírt APK-t nem enged rátelepíteni.
 
 Az „ÚtSzelvény DEV” változatok (az `apk-latest` és a teszt APK-k) külön fejlesztői kulccsal készülnek; ujjlenyomatuk: `abd3fd7f83e9f2726afa4cc644a515997c3f35311222c42a1290519c9c4c4a88`.
 
@@ -38,6 +38,6 @@ The APK files of the stable releases (https://github.com/schafler55/utszelveny/r
 
 `26063c1d3c66598dea90e4853756e4ad7ef6514dd6ebdbd6f03e34413d0b76e0`
 
-To check it on a computer with `apksigner` from the Android SDK: `apksigner verify --print-certs UtSzelveny-V1.4.0.apk` – the "certificate SHA-256 digest" line must show this value. If it shows anything else, the APK is not from me: do not install it, and please report it at the address above. Android protects an installed app as well: it refuses an update signed with a different key.
+To check it on a computer with `apksigner` from the Android SDK: `apksigner verify --print-certs UtSzelveny-V1.5.0.apk` – the "certificate SHA-256 digest" line must show this value. If it shows anything else, the APK is not from me: do not install it, and please report it at the address above. Android protects an installed app as well: it refuses an update signed with a different key.
 
 "ÚtSzelvény DEV" builds (`apk-latest` and the test APKs) are signed with a separate development key; its fingerprint: `abd3fd7f83e9f2726afa4cc644a515997c3f35311222c42a1290519c9c4c4a88`.
