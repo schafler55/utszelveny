@@ -13,6 +13,10 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.5.0.2] – 2026-12-02
+Kiadatlan.
+- **Új koppintási jelölő a térképen:** a koppintott pontot vastagabb, kétszínű gyűrű jelöli halvány kitöltéssel és narancssárga középponttal (sötét és műholdas térképen fehér gyűrű sötét szegéllyel, világos szürke térképen sötét gyűrű fehér szegéllyel), így minden alaprétegen és kicsinyítve is jól látszik. A narancssárgát a térképen más (út, keresés, mérés) nem használja.
+
 ## [1.5.0.1] – 2026-12-02
 Kiadatlan.
 - **Egérrel a térképen (számítógépes böngésző):** az egérmutató mellett kis címke mutatja az alatta lévő út számát és szelvényét (pálya szerint JOBB / BAL címkével), a koppintással azonos módon (a pont illesztése is ugyanúgy).
