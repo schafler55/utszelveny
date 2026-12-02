@@ -7,7 +7,8 @@
 Drives the app the way a user does (taps and typing) in headless Chrome, with a fake GNSS position on road 7 and a
 fake camera, and fails on any JavaScript error or missing text. It also checks things that broke before: taps on
 the running-measurement buttons, the map without CanvasRenderingContext2D.roundRect (older phones), "GNSS off"
-surviving a restart, the Firefox note's "Megértettem" button and a tap right after a flick (real touch events). Requests to other servers (map tiles, GitHub) are
+surviving a restart, the Firefox note's "Megértettem" button, a tap right after a flick (real touch events), and the
+mouse-only map tag and right-click menu (computer browsers). Requests to other servers (map tiles, GitHub) are
 blocked, so the test never loads OpenStreetMap tiles.
 """
 import asyncio
@@ -322,6 +323,52 @@ async def texts_editor(b, url):
     await ctx.close()
 
 
+async def mouse_map(b, url):
+    """Computer browser with a mouse: the tag beside the pointer and the right-click menu on the map; a touch
+    phone gets neither."""
+    ctx, pg = await new_page(b, url)
+    await pg.set_viewport_size({"width": 1280, "height": 800})
+
+    async def flow():
+        await boot(pg, url)
+        await pg.click("#nMap")
+        # road 7 at 46+275 in the middle of the map
+        await pg.evaluate("(()=>{const h=srchPoint(roadFind('7'),460275,0).hits[0],m=toM(h.lat,h.lon);setFollow(false);mX=m.x;mY=m.y;mS=zToS(15);drawMap()})()")
+        x, y = await pg.evaluate("(()=>{const r=cv.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()")
+        await pg.mouse.move(x - 20, y)
+        await pg.mouse.move(x, y)
+        await wait_js(pg, "!!document.querySelector('.mtag.on')&&/46\\+2/.test(document.querySelector('.mtag').textContent)")
+        await pg.mouse.click(x, y, button="right")
+        await pg.wait_for_selector(".ctxmenu.on")
+        await expect(await pg.evaluate("tapPt===null&&!document.querySelector('.mtag.on')"), "the right button also tapped the map, or the tag stayed")
+        await expect(await pg.evaluate("document.querySelectorAll('.ctxmenu button').length===8"), "the menu on a road should have 8 items")
+        await pg.click('.ctxmenu button[data-a="info"]')
+        await pg.wait_for_selector("#infoPage.on")
+        await pg.keyboard.press("Escape")
+        await wait_js(pg, "!document.getElementById('infoPage').classList.contains('on')")
+        await pg.mouse.click(x, y, button="right")
+        await pg.wait_for_selector(".ctxmenu.on")
+        await pg.keyboard.press("Escape")
+        await wait_js(pg, "!document.querySelector('.ctxmenu.on')")
+        await pg.mouse.click(x, y, button="right")
+        await pg.click('.ctxmenu button[data-a="meas"]')
+        await wait_js(pg, "mmOn&&mmPts.length===1&&!mmPts[0].res.off")
+        await pg.mouse.click(x + 120, y + 40, button="right")
+        await expect("Pont hozzáadása" in await pg.inner_text(".ctxmenu"), "while measuring the menu should add a point")
+        await pg.click('.ctxmenu button[data-a="meas"]')
+        await wait_js(pg, "mmPts.length===2")
+    await step("mouse: tag beside the pointer, right-click menu, Mérés innen", flow())
+    await ctx.close()
+
+    ctx, pg = await new_page(b, url, has_touch=True, is_mobile=True)
+
+    async def touch():
+        await boot(pg, url)
+        await expect(not await pg.evaluate("MOUSE.matches"), "a touch phone counts as a mouse device")
+    await step("mouse: not on a touch phone", touch())
+    await ctx.close()
+
+
 async def main():
     url = serve()
     async with async_playwright() as p:
@@ -332,6 +379,7 @@ async def main():
         await old_browser_map(b, url)
         await tap_after_flick(b, url)
         await texts_editor(b, url)
+        await mouse_map(b, url)
         await b.close()
     for e in ERRORS:
         print("ERROR ", e)

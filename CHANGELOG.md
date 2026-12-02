@@ -13,6 +13,12 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.5.0.1] – 2026-12-02
+Kiadatlan.
+- **Egérrel a térképen (számítógépes böngésző):** az egérmutató mellett kis címke mutatja az alatta lévő út számát és szelvényét (pálya szerint JOBB / BAL címkével), a koppintással azonos módon (a pont illesztése is ugyanúgy).
+- **Jobb gombos menü a térképen:** a pont útja és szelvénye, alatta Szelvény adatai, Mentés keresésként, Mérés innen (futó mérésnél: Pont hozzáadása a méréshez), Útvonal a Google Térképen, Megosztás (számítógépen a linket a vágólapra másolja), Utcakép, valamint a WGS84 és EOV koordináta másolása. Úthálózaton kívül csak a mérés és a koordináták. Esc vagy kattintás máshova bezárja.
+- Mindkettő csak egérrel működik: az Android alkalmazásban, telefonon és tableten minden marad a régiben. A térképet egérrel csak a bal gomb mozgatja és kattintja.
+
 ## [1.5.0] – 2026-12-02
 Stabil kiadás; az 1.4.0 óta a `main` ágra került változások együtt (a `main` ágon V1.4.0.1–V1.4.4.9 néven; saját ágon készült: [#27](https://github.com/schafler55/utszelveny/pull/27) kezelőfelület mérete, [#28](https://github.com/schafler55/utszelveny/pull/28) egyirányú nyilak, forgalmi irány szerinti mérés, megosztható link).
 - **Térképi koppintás buboréka keskeny kijelzőn:** ahol a JOBB / BAL címke nem fér el a szelvény mellett a kerek gombok előtt (keskeny telefon, nagy betűméret vagy kezelőfelület-méret), a címke a szelvény alá kerül; eddig a gombok alá csúszott. Széles kijelzőn minden egy sorban marad.
