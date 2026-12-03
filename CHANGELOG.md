@@ -13,6 +13,10 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.5.0.4] – 2026-12-03
+Kiadatlan.
+- **Térképgombok két oszlopban (alacsony térkép, kis kijelző):** a két oszlop egyforma magas. Az összekapcsolt nagyítás (+ / −) gomb pontosan olyan magas, mint mellette az iránytű és a mérés gomb együtt, a követés gomb pedig egy vonalban van az alapréteg gombbal. Egy oszlopban minden marad a régiben.
+
 ## [1.5.0.3] – 2026-12-03
 Kiadatlan.
 - **Sebességkorlát- és helységnévtábla a térképen (vezetés közben):** ismét közvetlenül az alsó buborék fölött áll, a buborékkal együtt mozog, és nem a jobb oldali térképgombokhoz igazodik. Ahol a gombok két oszlopban állnak, a tábla keskenyebb, hogy ne érjen alájuk.
