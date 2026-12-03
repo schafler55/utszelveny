@@ -13,6 +13,10 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.5.0.3] – 2026-12-03
+Kiadatlan.
+- **Sebességkorlát- és helységnévtábla a térképen (vezetés közben):** ismét közvetlenül az alsó buborék fölött áll, a buborékkal együtt mozog, és nem a jobb oldali térképgombokhoz igazodik. Ahol a gombok két oszlopban állnak, a tábla keskenyebb, hogy ne érjen alájuk.
+
 ## [1.5.0.2] – 2026-12-02
 Kiadatlan.
 - **Új koppintási jelölő a térképen:** a koppintott pontot vastagabb, kétszínű gyűrű jelöli halvány kitöltéssel és narancssárga középponttal (sötét és műholdas térképen fehér gyűrű sötét szegéllyel, világos szürke térképen sötét gyűrű fehér szegéllyel), így minden alaprétegen és kicsinyítve is jól látszik. A narancssárgát a térképen más (út, keresés, mérés) nem használja.
