@@ -341,7 +341,8 @@ async def mouse_map(b, url):
         await pg.mouse.click(x, y, button="right")
         await pg.wait_for_selector(".ctxmenu.on")
         await expect(await pg.evaluate("tapPt===null&&!document.querySelector('.mtag.on')"), "the right button also tapped the map, or the tag stayed")
-        await expect(await pg.evaluate("document.querySelectorAll('.ctxmenu button').length===8"), "the menu on a road should have 8 items")
+        await expect(await pg.evaluate("[...document.querySelectorAll('.ctxmenu button')].map(b=>b.dataset.a).join()==='info,save,meas,sv,route,share,w,e'"),
+                     "the menu on a road: wrong items or order")
         await pg.click('.ctxmenu button[data-a="info"]')
         await pg.wait_for_selector("#infoPage.on")
         await pg.keyboard.press("Escape")
