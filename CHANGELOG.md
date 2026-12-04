@@ -13,6 +13,10 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.5.0.6] – 2026-12-04
+Kiadatlan.
+- **Számítógépes böngészőben a Térkép oldallal indul:** egérrel használt böngészőben (nem az Android alkalmazásban, nem telefonon vagy tableten) az ÚtSzelvény a Pozíció helyett a Térkép oldalon nyílik meg, kicsinyítve úgy, hogy az egész ország látszódjon (legfeljebb 8-as nagyítás; kisebb ablakban annyival kisebb, hogy elférjen). A térkép ilyenkor nem követi a saját pozíciót, amíg a követés gombot meg nem nyomod. Megosztott link (`?pont=`, `?szakasz=`) továbbra is a linkben lévő helyet nyitja meg.
+
 ## [1.5.0.5] – 2026-12-04
 Kiadatlan.
 - **Jobb gombos menü a térképen (számítógépes böngésző):** az Utcakép a Mérés innen alá került, az Útvonal a Google Térképen fölé. A sorrend: Szelvény adatai, Mentés keresésként, Mérés innen, Utcakép, Útvonal a Google Térképen, Megosztás, majd a koordináták másolása.

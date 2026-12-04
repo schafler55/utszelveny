@@ -8,7 +8,7 @@ Drives the app the way a user does (taps and typing) in headless Chrome, with a 
 fake camera, and fails on any JavaScript error or missing text. It also checks things that broke before: taps on
 the running-measurement buttons, the map without CanvasRenderingContext2D.roundRect (older phones), "GNSS off"
 surviving a restart, the Firefox note's "Megértettem" button, a tap right after a flick (real touch events), and the
-mouse-only map tag and right-click menu (computer browsers). Requests to other servers (map tiles, GitHub) are
+computer browser parts (start on Térkép, the mouse tag and the right-click menu on the map). Requests to other servers (map tiles, GitHub) are
 blocked, so the test never loads OpenStreetMap tiles.
 """
 import asyncio
@@ -40,7 +40,8 @@ def serve():
 
 
 async def new_page(b, url, **ctx_opts):
-    ctx = await b.new_context(viewport={"width": 412, "height": 915}, **ctx_opts)
+    # a phone (touch screen) unless the caller says otherwise: a computer browser with a mouse starts on Térkép
+    ctx = await b.new_context(**{"viewport": {"width": 412, "height": 915}, "has_touch": True, "is_mobile": True, **ctx_opts})
     host = url.split("/web/")[0]
     await ctx.route("**/*", lambda r: r.continue_() if r.request.url.startswith(host) or r.request.url.startswith("data:")
                     or r.request.url.startswith("blob:") else r.abort())
@@ -326,12 +327,12 @@ async def texts_editor(b, url):
 async def mouse_map(b, url):
     """Computer browser with a mouse: the tag beside the pointer and the right-click menu on the map; a touch
     phone gets neither."""
-    ctx, pg = await new_page(b, url)
-    await pg.set_viewport_size({"width": 1280, "height": 800})
+    ctx, pg = await new_page(b, url, has_touch=False, is_mobile=False, viewport={"width": 1280, "height": 800})
 
     async def flow():
         await boot(pg, url)
-        await pg.click("#nMap")
+        # a computer browser opens on Térkép with the whole country (zoom 8 at most), not following the position
+        await wait_js(pg, "mapOn&&!follow&&mS<=zToS(8)+1e-9&&mS>=zToS(6.5)")
         # road 7 at 46+275 in the middle of the map
         await pg.evaluate("(()=>{const h=srchPoint(roadFind('7'),460275,0).hits[0],m=toM(h.lat,h.lon);setFollow(false);mX=m.x;mY=m.y;mS=zToS(15);drawMap()})()")
         x, y = await pg.evaluate("(()=>{const r=cv.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()")
@@ -358,15 +359,16 @@ async def mouse_map(b, url):
         await expect("Pont hozzáadása" in await pg.inner_text(".ctxmenu"), "while measuring the menu should add a point")
         await pg.click('.ctxmenu button[data-a="meas"]')
         await wait_js(pg, "mmPts.length===2")
-    await step("mouse: tag beside the pointer, right-click menu, Mérés innen", flow())
+    await step("mouse: starts on Térkép with the country, tag beside the pointer, right-click menu, Mérés innen", flow())
     await ctx.close()
 
     ctx, pg = await new_page(b, url, has_touch=True, is_mobile=True)
 
     async def touch():
         await boot(pg, url)
-        await expect(not await pg.evaluate("MOUSE.matches"), "a touch phone counts as a mouse device")
-    await step("mouse: not on a touch phone", touch())
+        await expect(not await pg.evaluate("deskOn()"), "a touch phone counts as a computer browser")
+        await expect(await pg.evaluate("document.getElementById('posView').classList.contains('on')&&!mapOn"), "a phone should start on Pozíció")
+    await step("mouse: not on a touch phone (starts on Pozíció)", touch())
     await ctx.close()
 
 
