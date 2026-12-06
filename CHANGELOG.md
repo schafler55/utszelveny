@@ -13,6 +13,12 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.5.0.8] – 2026-12-06
+Kiadatlan.
+- **Útszámtáblák egységesítése:** a pajzs alakú útszámtábla alja laposabb, az alsó oldalsó sarkai lekerekítettebbek. Mostantól mindenhol ugyanaz a tábla látszik: a képernyőkön, a térképen, a fotóbélyegzőn és a HUD-on.
+- **Térkép:** a táblák nem nyúlnak meg a szám hosszával, ugyanolyan arányúak és számméretűek, mint a képernyőkön; a 4–5 jegyű utak fehér táblája is a képernyőn látható formát kapta.
+- **Fotóbélyegző és HUD:** a 4–5 jegyű utak a képernyőkhöz hasonlóan szélesebb fehér táblát kapnak, teljes méretű számmal.
+
 ## [1.5.0.7] – 2026-12-06
 Kiadatlan.
 - **Kezdőlap:** az ajánlott böngészők sora (Androidon Chrome, iOS-en Safari) lekerült az „ÚtSzelvény indítása” gomb alól; csak a „Böngészőben fut, telepítés nélkül!” maradt.
