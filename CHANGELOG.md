@@ -13,6 +13,10 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.5.1.2] – 2026-12-07
+Kiadatlan.
+- **Térkép, útszámtáblák a képernyő szélén:** görgetéskor a táblák a térképpel együtt csúsznak be és ki a képernyő szélén, nem tűnnek el és bukkannak fel hirtelen, amikor a szélhez érnek. A táblák helyét a program a képernyőnél kicsit nagyobb területen választja ki, így a szélen félig kilógó tábla is látszik.
+
 ## [1.5.1.1] – 2026-12-07
 Kiadatlan.
 - **Térkép, útszámtáblák:** a táblák kicsit kisebbek (kb. 10 %-kal), és egy úton kicsit sűrűbben követik egymást (ugyanaz az útszám 150 helyett már 120 képpont távolságra is megjelenhet).
