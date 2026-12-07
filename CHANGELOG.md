@@ -13,6 +13,11 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.5.1.1] – 2026-12-07
+Kiadatlan.
+- **Térkép, útszámtáblák:** a táblák kicsit kisebbek (kb. 10 %-kal), és egy úton kicsit sűrűbben követik egymást (ugyanaz az útszám 150 helyett már 120 képpont távolságra is megjelenhet).
+- **Térkép, 4–5 jegyű utak:** az útszámtáblájuk már a Z11,5 nagyítástól látszik (eddig a Z12-től).
+
 ## [1.5.1.0] – 2026-12-07
 Kiadatlan.
 - **Útszámtáblák:** a pajzs alakú tábla felső sarkai és alsó csúcsa hegyesek lettek, az alsó oldalsó sarkok lekerekítettek maradnak. Mindenhol így látszik: a képernyőkön, a térképen, a fotóbélyegzőn és a HUD-on.
