@@ -13,6 +13,12 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.5.1.0] – 2026-12-07
+Kiadatlan.
+- **Útszámtáblák:** a pajzs alakú tábla felső sarkai és alsó csúcsa hegyesek lettek, az alsó oldalsó sarkok lekerekítettek maradnak. Mindenhol így látszik: a képernyőkön, a térképen, a fotóbélyegzőn és a HUD-on.
+- **Árnyék a táblákon:** minden tábla lágy vetett árnyékot kapott: az útszámtáblák, a sebességkorlátozás, a tehergépjármű-korlátozások és a településnév-tábla, a képernyőkön és a térképen is. A sebesség- és tehergépjármű-táblák vékony szürke körvonala helyett is ez jelzi a tábla szélét világos háttéren. Kivétel a Pozíció oldal fő kártyájának útszámtáblája: az a kártya többi részéhez illően lapos, árnyék nélkül.
+- **Térkép:** a táblák árnyékostul, előre megrajzolt képként kerülnek a térképre, így a sok tábla telefonon sem lassítja a rajzolást.
+
 ## [1.5.0.8] – 2026-12-06
 Kiadatlan.
 - **Útszámtáblák egységesítése:** a pajzs alakú útszámtábla alja laposabb, az alsó oldalsó sarkai lekerekítettebbek. Mostantól mindenhol ugyanaz a tábla látszik: a képernyőkön, a térképen, a fotóbélyegzőn és a HUD-on.
