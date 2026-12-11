@@ -13,6 +13,10 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.5.2.1] – 2026-12-11
+Kiadatlan.
+- **NAP adatfrissítés:** a NAP mind a 13 adatcsomagja 2026. december 11-én újra letöltve. A „Közút neve, kategóriája és kezelője” csomag kibővített változata (vállalat, megyei igazgatóság, mérnökség) már nyilvános, és pontosan megegyezik azzal, amelyből a V1.3.2.0 óta az alkalmazás adatai készültek; a többi csomag sem változott. Az útadatok tartalma így változatlan, csak a Névjegyben látható adatállapot lett 2026. december 11.
+
 ## [1.5.2.0] – 2026-12-11
 Kiadatlan.
 - **iPhone, letiltott helyadat:** ha az iPhone nem adja meg a helyet a böngészőnek, a Pozíció fő kártyáján „Helyadat letiltva” áll, egy „Útmutató iPhone-hoz” gombbal (az új utszelveny.hu/iphone oldalt nyitja meg) és egy „Újrapróbálás” gombbal. Androidon és az Android alkalmazásban nincs változás.
