@@ -134,6 +134,14 @@
   .apkbtn:hover { color: #12452B; transform: translateY(-1px); }
   .apkbtn:focus-visible { outline: 3px solid #12452B; outline-offset: 3px; }
   .apkbtn svg { width: 22px; height: 22px; flex: none; }
+  /* iPhone guide link under the start button (iphone.html) */
+  .iosbtn {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 4px;
+    background: var(--card); color: var(--pri); text-decoration: none; font-size: 16px; font-weight: 600;
+    padding: 10px 20px; border-radius: 999px; box-shadow: inset 0 0 0 2px var(--pri);
+  }
+  .iosbtn:hover { color: #12452B; }
+  .iosbtn svg { width: 20px; height: 20px; flex: none; }
   .apkbtn .tag { font-size: 13px; color: var(--onv); background: var(--bg); padding: 2px 8px; border-radius: 999px; }
   .sub a { font-weight: 500; }
 
@@ -245,6 +253,11 @@
             ÚtSzelvény indítása
           </a>
           <p class="sub">Böngészőben fut, telepítés nélkül!</p>
+          <a class="iosbtn" href="iphone">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18h3"/></svg>
+            iPhone-od van? Így állítsd be
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
         </div>
       </div>
     </section>
@@ -291,7 +304,7 @@
           <h2>Három lépés</h2>
           <div class="step">
             <span class="n">1</span>
-            <div><h3>Nyisd meg</h3><p>Androidon Chrome-ban, iPhone-on Safariban. Az első betöltés után internet nélkül is működik.</p></div>
+            <div><h3>Nyisd meg</h3><p>Androidon Chrome-ban, iPhone-on Safariban, Chrome-ban vagy más böngészőben (<a href="iphone">iPhone útmutató</a>). Az első betöltés után internet nélkül is működik.</p></div>
           </div>
           <div class="step">
             <span class="n">2</span>

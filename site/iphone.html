@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÚtSzelvény iPhone-on – helyadat és főképernyő</title>
+<meta name="description" content="Így működik az ÚtSzelvény iPhone-on: a helyadat engedélyezése, a pontos hely bekapcsolása és a főképernyőre tétel appként Safariból, Chrome-ból vagy más böngészőből.">
+<link rel="canonical" href="https://utszelveny.hu/iphone">
+<meta name="author" content="Szászi Dániel">
+<meta name="theme-color" content="#E5EBE4">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<!-- iPhone guide (utszelveny.hu/iphone). The web app links here on iPhones: the "Helyadat letiltva" tile and the
+     "Pontatlan helyadat" note open #helyadat, the "Tedd ki a főképernyőre appként!" note opens #fokepernyo
+     (web/index.html, texts block group "ios", IOS_HELP). Keep the section ids. The small phone pictures are drawn
+     with CSS for now; they are to be replaced by real Hungarian iPhone screenshots. -->
+<style>
+  :root { --bg: #E5EBE4; --card: #FFFFFF; --on: #0F140F; --onv: #2E352F; --dim: #4A524B; --pri: #2B6A46;
+    --pri-c: #B0F1C3; --on-pri-c: #002111; --soft: #EEF2ED; --line: #C3CCC3;
+    --font: Roboto, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--on); font-family: var(--font); line-height: 1.55; }
+  a { color: var(--pri); }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 16px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--on); text-decoration: none; font-size: 20px; font-weight: 700; }
+  .back { font-size: 15px; font-weight: 500; text-decoration: none; text-align: right; }
+  h1 { margin: 8px 0 0; font-size: clamp(26px, 6vw, 34px); line-height: 1.2; }
+  .lead { margin: 10px 0 0; font-size: 17px; color: var(--onv); }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+  .toc a { background: var(--card); border-radius: 18px; padding: 8px 14px; font-size: 15px; font-weight: 500; text-decoration: none; }
+  .card { background: var(--card); border-radius: 24px; padding: 24px 20px; margin-bottom: 18px; scroll-margin-top: 12px;
+    box-shadow: 0 1px 3px rgba(15,20,15,.08), 0 8px 24px rgba(15,20,15,.06); }
+  h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font-size: 21px; line-height: 1.25; }
+  .no { flex: none; width: 36px; height: 36px; border-radius: 18px; background: var(--pri-c); color: var(--on-pri-c); font-size: 17px; font-weight: 700; display: grid; place-items: center; }
+  .no.q { background: #FFDEA6; color: #271900; }
+  ol, ul { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; }
+  li, p { color: var(--onv); }
+  li b, p b { color: var(--on); }
+  .k { display: inline-block; background: var(--soft); border: 1px solid var(--line); border-radius: 7px; padding: 0 6px; font-weight: 500; color: var(--on); white-space: nowrap; }
+  .tip { margin-top: 16px; background: var(--soft); border-radius: 14px; padding: 12px 14px; font-size: 15px; color: var(--onv); }
+  /* small drawn phone screens (to be replaced by screenshots) */
+  .ios { background: #F2F2F7; border-radius: 18px; padding: 12px; margin-top: 18px; font: 15px -apple-system, system-ui, sans-serif; color: #1C1C1E; max-width: 380px; }
+  .ios .cap { font-size: 12px; color: #6C6C70; padding: 0 4px 6px; }
+  .grp { border-radius: 12px; overflow: hidden; }
+  .grp + .grp { margin-top: 10px; }
+  .row { white-space: nowrap; background: #FFFFFF; display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-bottom: 1px solid #E5E5EA; }
+  .row:last-child { border-bottom: 0; }
+  .row.hl { background: #E8F8EC; font-weight: 600; }
+  .row .v { margin-left: auto; color: #6C6C70; font-weight: 400; }
+  .tg { width: 44px; height: 26px; border-radius: 13px; background: #34C759; position: relative; flex: none; margin-left: auto; }
+  .tg::after { content: ""; position: absolute; right: 2px; top: 2px; width: 22px; height: 22px; border-radius: 11px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+  .row svg { width: 20px; height: 20px; flex: none; fill: none; stroke: #007AFF; stroke-width: 2; }
+  .start { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; border-radius: 28px; background: var(--pri); color: #FFFFFF; font-size: 18px; font-weight: 700; text-decoration: none; margin: 8px 0 18px; }
+  footer { padding: 8px 0 40px; text-align: center; font-size: 14px; color: var(--dim); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./"><img src="icon-192.png" alt="" width="34" height="34">ÚtSzelvény</a>
+    <a class="back" href="app/">Vissza az alkalmazáshoz ›</a>
+  </header>
+
+  <main>
+    <h1>ÚtSzelvény iPhone-on</h1>
+    <p class="lead">Először engedd meg a helyadatot, utána tedd ki az ÚtSzelvényt a főképernyőre appként. Safarival, Chrome-mal és más böngészővel is működik. Körülbelül egy perc.</p>
+
+    <nav class="toc" aria-label="Tartalom">
+      <a href="#helyadat">1. Helyadat</a>
+      <a href="#fokepernyo">2. Főképernyő</a>
+      <a href="#inditas">3. Első indítás</a>
+      <a href="#nem-megy">Nem működik?</a>
+    </nav>
+
+    <section class="card" id="helyadat">
+      <h2><span class="no">1</span>Engedd meg a helyadatot</h2>
+      <ol>
+        <li><span class="k">Beállítások</span> › <span class="k">Adatvédelem és biztonság</span> › <span class="k">Helymeghatározás</span>: a felső kapcsoló legyen <b>bekapcsolva</b>.</li>
+        <li>Lent a listában koppints a <span class="k">Safari-webhelyek</span> sorra, és válaszd: <b>Az app használata közben</b>. Ha itt <b>Soha</b> áll, az iPhone egyetlen weboldalnak sem adja meg a helyet.</li>
+        <li>Ugyanott a <b>Pontos hely</b> legyen bekapcsolva. Nélküle csak néhány kilométeres pontosságú hely jön, és az ÚtSzelvény nem találja meg az utat.</li>
+        <li><b>Chrome-ot vagy más böngészőt használsz?</b> A listában annak a sorát is állítsd be ugyanígy (pl. <span class="k">Chrome</span> › Az app használata közben, Pontos hely).</li>
+      </ol>
+      <div class="ios" aria-hidden="true">
+        <div class="cap">HELYMEGHATÁROZÁS</div>
+        <div class="grp">
+          <div class="row">Helymeghatározás<span class="tg"></span></div>
+          <div class="row hl">Safari-webhelyek<span class="v">Használat közben ›</span></div>
+          <div class="row">Chrome<span class="v">Használat közben ›</span></div>
+        </div>
+        <div class="grp"><div class="row hl">Pontos hely<span class="tg"></span></div></div>
+      </div>
+      <div class="tip"><b>Ha korábban elutasítottad:</b> <span class="k">Beállítások</span> › <span class="k">Appok</span> › <span class="k">Safari</span> › <span class="k">Hely</span>: <b>Kérdezzen</b> vagy <b>Engedélyezés</b> legyen, ne Tiltás.</div>
+    </section>
+
+    <section class="card" id="fokepernyo">
+      <h2><span class="no">2</span>Tedd ki a főképernyőre appként</h2>
+      <ol>
+        <li>Nyisd meg az <a href="app/"><b>utszelveny.hu/app</b></a> oldalt a böngésződben.</li>
+        <li>Nyisd meg a <span class="k">Megosztás</span> menüt:<br><b>Safari:</b> <span class="k">•••</span> a címsor mellett › Megosztás<br><b>Chrome:</b> a megosztás ikon a címsor mellett<br><b>Más böngésző:</b> a menüben a Megosztás pont</li>
+        <li>Görgess le, és válaszd a <span class="k">Hozzáadás a Főképernyőhöz</span> sort.</li>
+        <li>Ha látod a <b>Megnyitás webappként</b> kapcsolót, legyen bekapcsolva. Koppints a <span class="k">Hozzáadás</span> gombra.</li>
+      </ol>
+      <div class="ios" aria-hidden="true">
+        <div class="grp">
+          <div class="row"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Könyvjelző hozzáadása</div>
+          <div class="row hl"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>Hozzáadás a Főképernyőhöz</div>
+        </div>
+        <div class="grp"><div class="row">Megnyitás webappként<span class="tg"></span></div></div>
+      </div>
+      <div class="tip"><b>Miért jobb így?</b> Saját alkalmazásként, teljes képernyőn fut, internet nélkül is indul, és a mentett keresések, mérések megmaradnak. Egy sima böngészőlapon az iPhone egy idő után törölheti őket.</div>
+    </section>
+
+    <section class="card" id="inditas">
+      <h2><span class="no">3</span>Első indítás az ikonról</h2>
+      <p style="margin: 0">Indítsd az ÚtSzelvényt a főképernyőn lévő ikonról, ne a böngészőből. Amikor az iPhone megkérdezi, hogy megadhatja-e a helyzetedet, koppints az <b>Engedélyezés</b> gombra. Ezután a Pozíció oldalon megjelenik az útszám és a szelvény.</p>
+    </section>
+
+    <section class="card" id="nem-megy">
+      <h2><span class="no q">?</span>Még mindig nem működik?</h2>
+      <ul>
+        <li><b>Nézd át újra az 1. lépést</b>: Helymeghatározás be, a böngésződ sora „Az app használata közben”, Pontos hely be.</li>
+        <li><b>Zárd be teljesen az ÚtSzelvényt</b> (az appváltóban húzd fel), és indítsd újra az ikonról.</li>
+        <li><b>Az első helymeghatározás</b> szabad ég alatt 5–30 másodperc is lehet.</li>
+        <li>Ha így sem megy, írj nekünk: <a href="mailto:visszajelzes@utszelveny.hu">visszajelzes@utszelveny.hu</a>. Írd meg az iPhone típusát, az iOS verzióját és a böngésződ nevét.</li>
+      </ul>
+    </section>
+
+    <a class="start" href="app/">ÚtSzelvény indítása</a>
+  </main>
+
+  <footer><a href="./">ÚtSzelvény kezdőlap</a> · <a href="adatvedelem.html">Adatvédelem</a></footer>
+</div>
+</body>
+</html>

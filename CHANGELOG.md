@@ -13,6 +13,13 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.5.2.0] – 2026-12-11
+Kiadatlan.
+- **iPhone, letiltott helyadat:** ha az iPhone nem adja meg a helyet a böngészőnek, a Pozíció fő kártyáján „Helyadat letiltva” áll, egy „Útmutató iPhone-hoz” gombbal (az új utszelveny.hu/iphone oldalt nyitja meg) és egy „Újrapróbálás” gombbal. Androidon és az Android alkalmazásban nincs változás.
+- **iPhone, főképernyő:** böngészőlapon (Safari, Chrome vagy más böngésző) megnyitva a Pozíció oldal tetején egy zöld tipp kéri, hogy az ÚtSzelvényt tedd ki a főképernyőre appként, „Hogyan?” gombbal az útmutatóhoz. A „Megértettem” végleg bezárja; a főképernyőről indítva nem jelenik meg.
+- **iPhone, pontatlan helyadat:** ha 10 másodperc után is csak 2 km-nél pontatlanabb hely jön (kikapcsolt Pontos hely), a Pozíció oldal tetején figyelmeztetés mutatja, hol kapcsolható be, és az útmutatóra visz. Pontos hely érkezésekor magától eltűnik.
+- **Új oldal, utszelveny.hu/iphone:** lépésről lépésre: 1. a helyadat és a pontos hely engedélyezése, 2. főképernyőre tétel appként Safariból, Chrome-ból vagy más böngészőből, 3. első indítás az ikonról, és mit tegyél, ha így sem működik. A kezdőlapon az indítógomb alatt „iPhone-od van? Így állítsd be” gomb vezet ide.
+
 ## [1.5.1.3] – 2026-12-08
 Kiadatlan.
 - **Térkép, útszámtáblák a gombok és az alsó buborék mellett:** görgetéskor a táblák a térképgombok, az alsó buborék, a méretarány és a forrásmegjelölés alá is becsúsznak, és alóluk csúsznak ki, ahelyett hogy a közelükben eltűnnének és felbukkannának. Ami teljesen alájuk kerül, azt a program kihagyja, hogy a rejtett tábla ne szorítson ki egy látható táblát ugyanarról az útról.
