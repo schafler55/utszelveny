@@ -341,7 +341,7 @@ async def mouse_map(b, url):
         await wait_js(pg, "!!document.querySelector('.mtag.on')&&/46\\+2/.test(document.querySelector('.mtag').textContent)")
         await pg.mouse.click(x, y, button="right")
         await pg.wait_for_selector(".ctxmenu.on")
-        await expect(await pg.evaluate("tapPt===null&&!document.querySelector('.mtag.on')"), "the right button also tapped the map, or the tag stayed")
+        await expect(await pg.evaluate("!!tapSel&&!document.querySelector('.mtag.on')"), "the right click should select the place (user, 2026-12-11), and the tag should hide")
         await expect(await pg.evaluate("[...document.querySelectorAll('.ctxmenu button')].map(b=>b.dataset.a).join()==='info,save,meas,sv,route,share,w,e'"),
                      "the menu on a road: wrong items or order")
         await pg.click('.ctxmenu button[data-a="info"]')
@@ -395,6 +395,13 @@ async def mouse_map(b, url):
         await wait_js(pg, "!!tapSel")
         await pg.click('#mapInfo button[data-t="info"]')
         await pg.wait_for_selector("#infoPage.on .ipcols")
+        await pg.keyboard.press("Escape")
+        await wait_js(pg, "!document.getElementById('infoPage').classList.contains('on')")
+        # a right click also selects the place (marker + bottom bubble), like a left click
+        await pg.evaluate("tapPt=null;tapSel=null;mapIdle();(()=>{const h=srchPoint(roadFind('7'),460275,0).hits[0],m=toM(h.lat,h.lon);mX=m.x;mY=m.y;drawMap()})()")
+        await pg.mouse.click(x, y, button="right")
+        await pg.wait_for_selector(".ctxmenu.on")
+        await expect(await pg.evaluate("!!tapSel&&!!document.querySelector('#mapInfo .tapi')"), "a right click should select the place too")
         await pg.keyboard.press("Escape")
         # fold and unfold, remembered
         await pg.click("#dFold")
