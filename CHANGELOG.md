@@ -13,6 +13,14 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.5.2.2] – 2026-12-11
+Kiadatlan, `desktop-v2` ág (teszt).
+- **Asztali nézet (számítógépes böngésző egérrel, legalább 900 képpont széles ablak):** az egész ablak a térkép. Nincs alsó menü, Pozíció, Fotó, HUD, követés gomb és iránytű; a térkép mindig északra néz.
+- **Bal oldali buborék:** a fejléc (név, verzió, © sor, beállítások), alatta a Keresés és a Mérés egyben: a keresőűrlap, a „Mérés a térképen” gomb, és egyetlen „Mentett” rész Mind / Keresések / Mérések szűrővel. A „‹” gombbal kis buborékká csukható össze (keresés, mérés, kinyitás gombokkal); az állapotát megjegyzi.
+- **Szelvény adatai:** a térképi kattintás után a megszokott alsó buborék jelenik meg; az Adatok gomb a térkép alján széles lapon nyitja meg a szelvény adatait, a kártyák több oszlopban. A térkép feljebb csúszik, hogy a pont a lap fölött látsszon; nyitott lapnál egy újabb kattintás az új pont adatait mutatja.
+- **Térképrétegek gomb:** új, külön gomb az alapréteg-váltó mellett. Buborékban kapcsolhatók az Átkelési szakaszok, Hidak, Buszmegállók, Egyirányú szakaszok, Kilométerszelvények (és a nullás szelvények elrejtése) és Kerékpárutak – ugyanazok a kapcsolók, mint a Beállítások → Térkép lapon. A nagyítási határok továbbra is a Beállításokban állíthatók („További térkép beállítások”).
+- Keskenyebb ablakban, érintőképernyős eszközön és az Android alkalmazásban minden a régi; az ablak átméretezésekor a két elrendezés között magától vált.
+
 ## [1.5.2.1] – 2026-12-11
 Kiadatlan.
 - **NAP adatfrissítés:** a NAP mind a 13 adatcsomagja 2026. december 11-én újra letöltve. A „Közút neve, kategóriája és kezelője” csomag kibővített változata (vállalat, megyei igazgatóság, mérnökség) már nyilvános, és pontosan megegyezik azzal, amelyből a V1.3.2.0 óta az alkalmazás adatai készültek; a többi csomag sem változott. Az útadatok tartalma így változatlan, csak a Névjegyben látható adatállapot lett 2026. december 11.

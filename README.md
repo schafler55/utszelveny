@@ -14,7 +14,7 @@ Fotóidra ráírja a helyet és az időt, a méréseidet pedig elnevezheted és 
 Böngészőben és Android-alkalmazásként is fut. Az úthálózati adatok a készüléken vannak, így a szelvényezés internet
 nélkül is működik. Csak a térkép alapréteghez kell internetkapcsolat.
 
-**Verzió:** V1.5.2.1 · [Változásnapló](CHANGELOG.md) · © 2026 Szászi Dániel · Licenc: GPL-3.0
+**Verzió:** V1.5.2.2 · [Változásnapló](CHANGELOG.md) · © 2026 Szászi Dániel · Licenc: GPL-3.0
 
 ## Funkciók
 
@@ -30,6 +30,8 @@ Budapest belterületén jelzi, hogy a fővárosi és kerületi utak nem részei 
 ### Térkép
 Országos közúthálózat útszám-táblákkal (autópálya, autóút kék, főút zöld), alaprétegként OpenStreetMap (világos vagy sötét)
 vagy műholdkép. Északkal felfelé vagy menetirány szerint forgatva. Koppintásra megmutatja a pont útját és szelvényét; onnan a pont elmenthető keresésként, az Utcakép gomb megnyitja a Google Utcaképet (Google Térkép alkalmazásban vagy új böngészőlapon) a menetirány felé nézve, az Adatok pedig a szakasz minden adatát mutatja (kezelő vállalat, megyei igazgatóság, mérnökség, sávok, burkolat, forgalom, sebességkorlát, terület, híd, tehergépjármű-korlátozás). A kilométerszelvények pontként és az út mellé mutató vonalkával látszanak (osztott pályán kifelé), a hidak nagyobb nagyításnál (mindkettő kikapcsolható, a nagyítási szint állítható); az átkelési szakaszokat (ahol az út lakott területen halad át) halvány piros sáv jelöli (kikapcsolható); az egyirányú szakaszokon bekapcsolható kis nyilak mutatják a forgalom irányát (az osztott pályás utak nyilai alapból rejtve); ahol egy országos út egy másik felett halad át, a magasságkorlát az alatta haladó úton jelenik meg. Számítógépes böngészőben az alkalmazás a Térkép oldallal, az egész országot mutatva indul; egérrel a mutató melletti kis címke mutatja az alatta lévő utat és szelvényt, jobb gombbal pedig menü nyílik a pontra (Szelvény adatai, mentés, mérés, útvonal, megosztás, Utcakép, koordináták másolása).
+
+**Számítógépen** (egérrel, legalább 900 képpont széles böngészőablakban) az egész ablak térkép: a keresés, a mérés a térképen és a mentett elemek a bal oldali, összecsukható buborékban vannak, a Szelvény adatai a térkép alján széles lapon nyílik, a Térképrétegek gombbal pedig az átkelési szakaszok, hidak, buszmegállók, egyirányú szakaszok, kilométerszelvények és kerékpárutak kapcsolhatók. Az egérmutató mellett kis címke mutatja az utat és a szelvényt, jobb kattintásra menü nyílik.
 
 ![Térkép oldal](screenshots/terkep.png)
 

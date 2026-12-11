@@ -8,7 +8,7 @@ Drives the app the way a user does (taps and typing) in headless Chrome, with a 
 fake camera, and fails on any JavaScript error or missing text. It also checks things that broke before: taps on
 the running-measurement buttons, the map without CanvasRenderingContext2D.roundRect (older phones), "GNSS off"
 surviving a restart, the Firefox note's "Megértettem" button, a tap right after a flick (real touch events), and the
-computer browser parts (start on Térkép, the mouse tag and the right-click menu on the map). Requests to other servers (map tiles, GitHub) are
+computer browser parts (start on Térkép, the mouse tag and the right-click menu on the map, the desktop layout). Requests to other servers (map tiles, GitHub) are
 blocked, so the test never loads OpenStreetMap tiles.
 """
 import asyncio
@@ -348,6 +348,8 @@ async def mouse_map(b, url):
         await pg.wait_for_selector("#infoPage.on")
         await pg.keyboard.press("Escape")
         await wait_js(pg, "!document.getElementById('infoPage').classList.contains('on')")
+        # the desktop layout moves the map up while Szelvény adatai is open: back to road 7 in the middle
+        await pg.evaluate("(()=>{const h=srchPoint(roadFind('7'),460275,0).hits[0],m=toM(h.lat,h.lon);mX=m.x;mY=m.y;drawMap()})()")
         await pg.mouse.click(x, y, button="right")
         await pg.wait_for_selector(".ctxmenu.on")
         await pg.keyboard.press("Escape")
@@ -360,6 +362,51 @@ async def mouse_map(b, url):
         await pg.click('.ctxmenu button[data-a="meas"]')
         await wait_js(pg, "mmPts.length===2")
     await step("mouse: starts on Térkép with the country, tag beside the pointer, right-click menu, Mérés innen", flow())
+    await ctx.close()
+
+    # the desktop layout (computer browser, window at least 900 px wide; user, 2026-12-11): the map is the page, Keresés
+    # and Mérés in the left bubble, the Mentett filter, folding, Térképrétegek, Szelvény adatai at the bottom; a narrow
+    # window goes back to the phone layout
+    ctx, pg = await new_page(b, url, has_touch=False, is_mobile=False, viewport={"width": 1366, "height": 768})
+
+    async def desk():
+        await boot(pg, url)
+        await wait_js(pg, "DESK&&document.documentElement.classList.contains('desk')")
+        await expect(await pg.evaluate("$('dBody').contains($('srchView'))&&$('dBody').contains($('measView'))&&$('dPanel').contains(document.querySelector('header.top'))"),
+                     "Keresés, Mérés and the header should be in the left bubble")
+        await expect(await pg.evaluate("getComputedStyle($('navBar')).display==='none'&&getComputedStyle($('rotBtn')).display==='none'&&getComputedStyle($('follow')).display==='none'"),
+                     "bottom menu, compass and follow button should be hidden")
+        await expect(await pg.evaluate("!headingUp()"), "the desktop map is always north up")
+        await pg.click('#dFilt button[data-v="meas"]')
+        await expect(await pg.evaluate("getComputedStyle(document.querySelector('#srchView>.card:has(#srchList)')).display==='none'"), "Mérések filter: saved searches still shown")
+        await pg.click('#dFilt button[data-v="all"]')
+        # Térképrétegek: a row switches the real setting
+        await pg.click("#layBtn")
+        await pg.wait_for_selector("#layPop.on")
+        b0 = await pg.evaluate("$('swMapBus').classList.contains('on')")
+        await pg.click('#layPop [data-sw="swMapBus"]')
+        await expect(await pg.evaluate(f"$('swMapBus').classList.contains('on')==={'false' if b0 else 'true'}"), "the Buszmegállók row did not switch the setting")
+        await pg.keyboard.press("Escape")
+        await wait_js(pg, "!$('layPop').classList.contains('on')")
+        # a click on road 7, Adatok: the sheet in columns
+        await pg.evaluate("(()=>{const h=srchPoint(roadFind('7'),460275,0).hits[0],m=toM(h.lat,h.lon);mX=m.x;mY=m.y;mS=zToS(15);drawMap()})()")
+        x, y = await pg.evaluate("(()=>{const r=cv.getBoundingClientRect();return [r.left+VW.cx,r.top+VW.cy]})()")
+        await pg.mouse.click(x, y)
+        await wait_js(pg, "!!tapSel")
+        await pg.click('#mapInfo button[data-t="info"]')
+        await pg.wait_for_selector("#infoPage.on .ipcols")
+        await pg.keyboard.press("Escape")
+        # fold and unfold, remembered
+        await pg.click("#dFold")
+        await wait_js(pg, "document.documentElement.classList.contains('dfold')&&localStorage.getItem('ksz_dfold')==='1'")
+        await pg.click("#dUnfold")
+        await wait_js(pg, "!document.documentElement.classList.contains('dfold')")
+        # a narrow window: the phone layout, everything back in its place
+        await pg.set_viewport_size({"width": 800, "height": 768})
+        await wait_js(pg, "!DESK&&$('main').contains($('srchView'))&&$('main').contains($('mapView'))&&document.body.firstElementChild!==null")
+        await pg.set_viewport_size({"width": 1366, "height": 768})
+        await wait_js(pg, "DESK")
+    await step("desktop layout: left bubble, filter, Térképrétegek, Szelvény adatai sheet, fold, narrow window", desk())
     await ctx.close()
 
     ctx, pg = await new_page(b, url, has_touch=True, is_mobile=True)
