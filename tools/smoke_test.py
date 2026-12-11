@@ -409,6 +409,17 @@ async def mouse_map(b, url):
     await step("desktop layout: left bubble, filter, Térképrétegek, Szelvény adatai sheet, fold, narrow window", desk())
     await ctx.close()
 
+    # a phone with heading-up saved (Beállítások → Térkép iránya: Menetirány): the page must start (V1.5.2.2 test build
+    # stopped on the splash: headingUp asked DESK before it was declared)
+    ctx, pg = await new_page(b, url)
+    await ctx.add_init_script("localStorage.setItem('ksz_settings', JSON.stringify({rot: 'heading'}))")
+
+    async def heading():
+        await boot(pg, url)
+        await wait_js(pg, "!document.getElementById('boot')")
+    await step("start with heading-up saved", heading())
+    await ctx.close()
+
     ctx, pg = await new_page(b, url, has_touch=True, is_mobile=True)
 
     async def touch():
