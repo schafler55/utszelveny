@@ -513,7 +513,12 @@ async def road_filter(b, url):
         await pg.reload()
         await wait_js(pg, "typeof NSEG!=='undefined'&&NSEG>0&&getComputedStyle($('fltChip')).display==='flex'&&/^MKIF/.test($('fltChipT').textContent)")
         await pg.keyboard.press("Escape")
-    await step("road network filter on a computer: from Beállítások, chip at the top, remembered", desk())
+        # A-WAY chosen: the bridge carrying road 4608 (pale) over the M5 near Lajosmizse is still drawn, its road on the deck pale
+        await pg.evaluate("fltApply(['k:'+KEZ.find(n=>/WAY/.test(n))]);bridgeCrossings()")
+        ok = await pg.evaluate("""(()=>{for(const [o,X] of BRX)if(ROADS[segRoad[o.s]].num==='4608'&&X.some(u=>u.num==='M5')){
+            mS=zToS(16.6);mX=o.m.x;mY=o.m.y;LC=null;drawMap();return brStrips.some(b=>ROADS[b.road].num==='4608')}return false})()""")
+        await expect(ok, "the 4608 bridge over the M5 should stay on the map with A-WAY chosen")
+    await step("road network filter on a computer: from Beállítások, chip at the top, remembered, bridges over chosen roads", desk())
     await ctx.close()
 
 
