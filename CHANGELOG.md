@@ -13,6 +13,11 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.5.2.7] – 2026-12-14
+Kiadatlan, `desktop-v2` ág (teszt).
+- **Keresés, Pont mód csak útszámmal:** ha a szelvény üres, a teljes utat keresi meg és emeli ki a térképen, mint a Szakasz keresés üres kezdő- és végszelvénnyel (eddig hibaüzenet jött). A szelvény mező mellett: „– üresen: az egész út”.
+- **Asztali nézet:** a megtalált pont vagy szakasz a térkép szabad részébe (a bal oldali buborék mellé) igazodik, nem kerül alá. A keresés eredménykártyája a keresőűrlap alatt van (eddig fölötte jelent meg).
+
 ## [1.5.2.6] – 2026-12-14
 Kiadatlan, `desktop-v2` ág (teszt).
 - **Mentett keresés elrejtése / megjelenítése:** a térkép azonnal frissül, nem kell hozzá elmozdítani.

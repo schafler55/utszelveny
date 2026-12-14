@@ -129,6 +129,17 @@ async def main_flow(b, url):
         await expect(await pg.locator("#srchList .mitem").count() == 1, "the saved search is not in the list")
     await step("search 7 · 46+275, show on the map, save", search())
 
+    # Pont mode with only a road number: the whole road, as a section (user, 2026-12-14)
+    async def whole_road():
+        await pg.click("#nSrch")
+        await pg.fill("#sRoad", "6207")
+        await pg.click("#sGo")
+        await pg.wait_for_selector("#mapView.on")
+        await expect(await pg.evaluate("(()=>{const I=roadInfo(roadFind('6207'));return srchCur&&srchCur.kind==='sec'&&srchCur.a===I.lo&&srchCur.b===I.hi})()"),
+                     "a road number without chainage should search the whole road")
+        await pg.click("#nSrch")
+    await step("search 6207 without chainage: the whole road", whole_road())
+
     async def coord_search():
         await pg.click('#srchSrc button[data-v="coord"]')
         await pg.fill("#sC1", f"{ll[0]+0.0002:.5f} {ll[1]+0.0002:.5f}")   # ~25 m beside road 7
