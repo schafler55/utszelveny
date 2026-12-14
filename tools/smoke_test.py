@@ -8,7 +8,8 @@ Drives the app the way a user does (taps and typing) in headless Chrome, with a 
 fake camera, and fails on any JavaScript error or missing text. It also checks things that broke before: taps on
 the running-measurement buttons, the map without CanvasRenderingContext2D.roundRect (older phones), "GNSS off"
 surviving a restart, the Firefox note's "Megértettem" button, a tap right after a flick (real touch events), and the
-computer browser parts (start on Térkép, the mouse tag and the right-click menu on the map). Requests to other servers (map tiles, GitHub) are
+computer browser parts (start on Térkép, the mouse tag and the right-click menu on the map, the desktop layout) and
+Úthálózat szűrése (the road network filter). Requests to other servers (map tiles, GitHub) are
 blocked, so the test never loads OpenStreetMap tiles.
 """
 import asyncio
@@ -128,6 +129,17 @@ async def main_flow(b, url):
         await pg.click("#nSrch")
         await expect(await pg.locator("#srchList .mitem").count() == 1, "the saved search is not in the list")
     await step("search 7 · 46+275, show on the map, save", search())
+
+    # Pont mode with only a road number: the whole road, as a section (user, 2026-12-14)
+    async def whole_road():
+        await pg.click("#nSrch")
+        await pg.fill("#sRoad", "6207")
+        await pg.click("#sGo")
+        await pg.wait_for_selector("#mapView.on")
+        await expect(await pg.evaluate("(()=>{const I=roadInfo(roadFind('6207'));return srchCur&&srchCur.kind==='sec'&&srchCur.a===I.lo&&srchCur.b===I.hi})()"),
+                     "a road number without chainage should search the whole road")
+        await pg.click("#nSrch")
+    await step("search 6207 without chainage: the whole road", whole_road())
 
     async def coord_search():
         await pg.click('#srchSrc button[data-v="coord"]')
@@ -341,13 +353,15 @@ async def mouse_map(b, url):
         await wait_js(pg, "!!document.querySelector('.mtag.on')&&/46\\+2/.test(document.querySelector('.mtag').textContent)")
         await pg.mouse.click(x, y, button="right")
         await pg.wait_for_selector(".ctxmenu.on")
-        await expect(await pg.evaluate("tapPt===null&&!document.querySelector('.mtag.on')"), "the right button also tapped the map, or the tag stayed")
+        await expect(await pg.evaluate("!!tapSel&&!document.querySelector('.mtag.on')"), "the right click should select the place (user, 2026-12-11), and the tag should hide")
         await expect(await pg.evaluate("[...document.querySelectorAll('.ctxmenu button')].map(b=>b.dataset.a).join()==='info,save,meas,sv,route,share,w,e'"),
                      "the menu on a road: wrong items or order")
         await pg.click('.ctxmenu button[data-a="info"]')
         await pg.wait_for_selector("#infoPage.on")
         await pg.keyboard.press("Escape")
         await wait_js(pg, "!document.getElementById('infoPage').classList.contains('on')")
+        # the desktop layout moves the map up while Szelvény adatai is open: back to road 7 in the middle
+        await pg.evaluate("(()=>{const h=srchPoint(roadFind('7'),460275,0).hits[0],m=toM(h.lat,h.lon);mX=m.x;mY=m.y;drawMap()})()")
         await pg.mouse.click(x, y, button="right")
         await pg.wait_for_selector(".ctxmenu.on")
         await pg.keyboard.press("Escape")
@@ -362,6 +376,86 @@ async def mouse_map(b, url):
     await step("mouse: starts on Térkép with the country, tag beside the pointer, right-click menu, Mérés innen", flow())
     await ctx.close()
 
+    # the desktop layout (computer browser, window at least 900 px wide; user, 2026-12-11): the map is the page, Keresés
+    # and Mérés in the left bubble, the Mentett filter, folding, Térképrétegek, Szelvény adatai at the bottom; a narrow
+    # window goes back to the phone layout
+    ctx, pg = await new_page(b, url, has_touch=False, is_mobile=False, viewport={"width": 1366, "height": 768})
+
+    async def desk():
+        await boot(pg, url)
+        await wait_js(pg, "DESK&&document.documentElement.classList.contains('desk')")
+        await expect(await pg.evaluate("$('dBody').contains($('srchView'))&&$('dBody').contains($('measView'))&&$('dPanel').contains(document.querySelector('header.top'))"),
+                     "Keresés, Mérés and the header should be in the left bubble")
+        await expect(await pg.evaluate("getComputedStyle($('navBar')).display==='none'&&getComputedStyle($('rotBtn')).display==='none'&&getComputedStyle($('follow')).display==='none'"),
+                     "bottom menu, compass and follow button should be hidden")
+        await expect(await pg.evaluate("!headingUp()"), "the desktop map is always north up")
+        await pg.click('#dFilt button[data-v="meas"]')
+        await expect(await pg.evaluate("getComputedStyle(document.querySelector('#srchView>.card:has(#srchList)')).display==='none'"), "Mérések filter: saved searches still shown")
+        await pg.click('#dFilt button[data-v="all"]')
+        # Térképrétegek: a row switches the real setting
+        await pg.click("#layBtn")
+        await pg.wait_for_selector("#layPop.on")
+        b0 = await pg.evaluate("$('swMapBus').classList.contains('on')")
+        await expect(await pg.evaluate("(()=>{const r=document.querySelector('#layPop [data-sw=\"swKm0\"]');return r.querySelector('.lt').textContent==='Nullás szelvények'&&!!r.querySelector('.lic svg')})()"),
+                     "Térképrétegek: the 0 km row should be „Nullás szelvények” with its icon")
+        await pg.click('#layPop [data-sw="swMapBus"]')
+        await expect(await pg.evaluate(f"$('swMapBus').classList.contains('on')==={'false' if b0 else 'true'}"), "the Buszmegállók row did not switch the setting")
+        await pg.keyboard.press("Escape")
+        await wait_js(pg, "!$('layPop').classList.contains('on')")
+        # a click on road 7, Adatok: the sheet in columns
+        await pg.evaluate("(()=>{const h=srchPoint(roadFind('7'),460275,0).hits[0],m=toM(h.lat,h.lon);mX=m.x;mY=m.y;mS=zToS(15);drawMap()})()")
+        x, y = await pg.evaluate("(()=>{const r=cv.getBoundingClientRect();return [r.left+VW.cx,r.top+VW.cy]})()")
+        await pg.mouse.click(x, y)
+        await wait_js(pg, "!!tapSel")
+        await pg.click('#mapInfo button[data-t="info"]')
+        await pg.wait_for_selector("#infoPage.on .ipcols")
+        await pg.keyboard.press("Escape")
+        await wait_js(pg, "!document.getElementById('infoPage').classList.contains('on')")
+        # a right click also selects the place (marker + bottom bubble), like a left click
+        await pg.evaluate("tapPt=null;tapSel=null;mapIdle();(()=>{const h=srchPoint(roadFind('7'),460275,0).hits[0],m=toM(h.lat,h.lon);mX=m.x;mY=m.y;drawMap()})()")
+        await pg.mouse.click(x, y, button="right")
+        await pg.wait_for_selector(".ctxmenu.on")
+        await expect(await pg.evaluate("!!tapSel&&!!document.querySelector('#mapInfo .tapi')"), "a right click should select the place too")
+        await pg.keyboard.press("Escape")
+        await expect(await pg.evaluate("document.querySelector('.sctl>.mtitle').textContent==='Keresés és mérés'"), "the title should be Keresés és mérés")
+        # Beállítások: no Pozíció / Fotó / HUD tabs, no GNSS group; Nullás szelvények megjelenítése off = km0Hide on
+        await pg.click("#gearBtn")
+        await pg.wait_for_selector("#sheet.on")
+        await expect(await pg.evaluate("['pos','foto','hud'].every(t=>getComputedStyle(document.querySelector(`#stabs button[data-t=${t}]`)).display==='none')&&getComputedStyle($('gpsToggle').closest('.sgrp')).display==='none'"),
+                     "Pozíció / Fotó / HUD tabs or the GNSS group still shown")
+        await expect(await pg.evaluate("S.km0Hide!==false&&!$('swKm0').classList.contains('on')"), "Nullás szelvények megjelenítése should be off by default")
+        await pg.keyboard.press("Escape")
+        await wait_js(pg, "!$('sheet').classList.contains('on')")
+        # 90 % by default; Keresés + Mérés a térképen fold up under the Keresés title, remembered
+        await expect(await pg.evaluate("UIZ===0.9"), "the desktop layout should start at 90 %")
+        await pg.click(".sctl>.mtitle")
+        await wait_js(pg, "document.documentElement.classList.contains('dsc')&&localStorage.getItem('ksz_dsc')==='1'&&getComputedStyle($('measCtl')).display==='none'")
+        await pg.click("#dCol")
+        await wait_js(pg, "!document.documentElement.classList.contains('dsc')&&getComputedStyle($('sRoad').closest('.sfl')).display!=='none'")
+        # fold and unfold, remembered
+        await pg.click("#dFold")
+        await wait_js(pg, "document.documentElement.classList.contains('dfold')&&localStorage.getItem('ksz_dfold')==='1'")
+        await pg.click("#dUnfold")
+        await wait_js(pg, "!document.documentElement.classList.contains('dfold')")
+        # a narrow window: the phone layout, everything back in its place
+        await pg.set_viewport_size({"width": 800, "height": 768})
+        await wait_js(pg, "!DESK&&$('main').contains($('srchView'))&&$('main').contains($('mapView'))&&document.body.firstElementChild!==null")
+        await pg.set_viewport_size({"width": 1366, "height": 768})
+        await wait_js(pg, "DESK")
+    await step("desktop layout: left bubble, filter, Térképrétegek, Szelvény adatai sheet, fold, narrow window", desk())
+    await ctx.close()
+
+    # a phone with heading-up saved (Beállítások → Térkép iránya: Menetirány): the page must start (V1.5.2.2 test build
+    # stopped on the splash: headingUp asked DESK before it was declared)
+    ctx, pg = await new_page(b, url)
+    await ctx.add_init_script("localStorage.setItem('ksz_settings', JSON.stringify({rot: 'heading'}))")
+
+    async def heading():
+        await boot(pg, url)
+        await wait_js(pg, "!document.getElementById('boot')")
+    await step("start with heading-up saved", heading())
+    await ctx.close()
+
     ctx, pg = await new_page(b, url, has_touch=True, is_mobile=True)
 
     async def touch():
@@ -369,6 +463,62 @@ async def mouse_map(b, url):
         await expect(not await pg.evaluate("deskOn()"), "a touch phone counts as a computer browser")
         await expect(await pg.evaluate("document.getElementById('posView').classList.contains('on')&&!mapOn"), "a phone should start on Pozíció")
     await step("mouse: not on a touch phone (starts on Pozíció)", touch())
+    await ctx.close()
+
+
+async def road_filter(b, url):
+    # Úthálózat szűrése: Beállítások → Térkép → the picker; tick Solti mérnökség in the tree, Mutasd a térképen: the map
+    # shows the chip and the chosen roads; unticking one mérnökség of a chosen igazgatóság keeps the others; ✕ = off
+    ctx, pg = await new_page(b, url)
+
+    async def phone():
+        await boot(pg, url)
+        await pg.click("#gearBtn")
+        await pg.click("#stabs button[data-t=map]")
+        await expect(await pg.evaluate("$('fltState').textContent.startsWith('Nincs szűrés')"), "no filter at the start")
+        await pg.click("#fltOpen")
+        await pg.wait_for_selector("#fltPage.on")
+        mk = await pg.evaluate("'k:'+KEZ.find(n=>/Magyar Közút/.test(n))")
+        await pg.click(f'[data-ex="{mk}"]')
+        await pg.click('[data-ex="i:3"]')
+        await pg.click('[data-id="m:Solti mérnökség"]')
+        await expect(await pg.evaluate(f"document.querySelector('[data-id=\"{mk}\"]').getAttribute('aria-checked')==='mixed'"), "Magyar Közút should be half ticked")
+        await pg.fill("#fltQ", "kiskun")
+        await wait_js(pg, "!!document.querySelector('#fltList .ft-card.flat [data-id=\"m:Kiskunhalasi mérnökség\"]')")
+        await pg.click("#fltQx")
+        await pg.click("#fltDone")
+        await wait_js(pg, "mapOn&&!$('sheet').classList.contains('on')&&!$('fltPage').classList.contains('on')")
+        await wait_js(pg, "getComputedStyle($('fltChip')).display==='flex'&&$('fltChipT').textContent==='Solti mérnökség'&&/ km/.test($('fltChipS').textContent)")
+        await expect(await pg.evaluate("mapFM!==null&&fltStats().len>3e5&&fltStats().len<5e5"), "Solti mérnökség should be about 400 km")
+        await pg.evaluate("fltApply(['i:3']);fltToggle('m:Solti mérnökség')")
+        await expect(await pg.evaluate("S.flt.length===4&&!S.flt.includes('i:3')&&!S.flt.includes('m:Solti mérnökség')"), "unticking a mérnökség of a ticked igazgatóság should keep its other mérnökségek")
+        await pg.click("#fltOff")
+        await wait_js(pg, "getComputedStyle($('fltChip')).display==='none'&&S.flt.length===0&&mapFM===null")
+    await step("road network filter: picker from Beállítások, tree, search, chip, off", phone())
+    await ctx.close()
+
+    ctx, pg = await new_page(b, url, viewport={"width": 1366, "height": 768}, has_touch=False, is_mobile=False)
+
+    async def desk():
+        await boot(pg, url)
+        await wait_js(pg, "DESK&&mapOn")
+        await pg.click("#gearBtn")
+        await pg.click("#stabs button[data-t=map]")
+        await pg.click("#fltOpen")
+        await pg.fill("#fltQ", "mkif")
+        await pg.click('#fltList .ft-cb[data-id^="k:MKIF"]')
+        await pg.click("#fltDone")
+        await wait_js(pg, "getComputedStyle($('fltChip')).display==='flex'&&$('fltChip').getBoundingClientRect().top<40&&$('fltChip').getBoundingClientRect().left>$('dPanel').getBoundingClientRect().right")
+        # restarted: the filter is remembered
+        await pg.reload()
+        await wait_js(pg, "typeof NSEG!=='undefined'&&NSEG>0&&getComputedStyle($('fltChip')).display==='flex'&&/^MKIF/.test($('fltChipT').textContent)")
+        await pg.keyboard.press("Escape")
+        # A-WAY chosen: the bridge carrying road 4608 (pale) over the M5 near Lajosmizse is still drawn, its road on the deck pale
+        await pg.evaluate("fltApply(['k:'+KEZ.find(n=>/WAY/.test(n))]);bridgeCrossings()")
+        ok = await pg.evaluate("""(()=>{for(const [o,X] of BRX)if(ROADS[segRoad[o.s]].num==='4608'&&X.some(u=>u.num==='M5')){
+            mS=zToS(16.6);mX=o.m.x;mY=o.m.y;LC=null;drawMap();return brStrips.some(b=>ROADS[b.road].num==='4608')}return false})()""")
+        await expect(ok, "the 4608 bridge over the M5 should stay on the map with A-WAY chosen")
+    await step("road network filter on a computer: from Beállítások, chip at the top, remembered, bridges over chosen roads", desk())
     await ctx.close()
 
 
@@ -383,6 +533,7 @@ async def main():
         await tap_after_flick(b, url)
         await texts_editor(b, url)
         await mouse_map(b, url)
+        await road_filter(b, url)
         await b.close()
     for e in ERRORS:
         print("ERROR ", e)
