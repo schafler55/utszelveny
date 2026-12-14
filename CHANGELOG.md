@@ -13,6 +13,12 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.5.3.0] – 2026-12-14
+Kiadatlan.
+- **Úthálózat szűrése, címke a térképen:** kisebb, és telefonon a térképgombok előtt véget ér; amíg szűrés van, a térképgombok a címke alatt maradnak (kis képernyőn és nagy betűmérettel – OnePlus 5 – a címke eddig rácsúszott az északra forgatás gombjára).
+- **Helységnévtábla a Pozíció sebességkorlát-kártyáján** (és a térkép menet közbeni tábláján): a hosszú településnév mindig kisebb betűvel belefér. Az Android alkalmazásban nagy rendszer-betűmérettel eddig a tábla kilóghatott a kártyából (pl. „Szurdokpüspöki”).
+- **Sebességkorlát-kártya címe:** nagy betűmérettel sem csúszik a GNSS-sebesség buborék alá, mellette tördelődik.
+
 ## [1.5.2.10] – 2026-12-14
 Kiadatlan. A `desktop-v2` ág (1.5.2.2–1.5.2.9: asztali nézet csak térképpel, bal oldali Keresés és mérés buborékkal, Térképrétegek gombbal és széles Szelvény adatai lappal; Úthálózat szűrése; Pont keresés csak útszámmal; Nullás szelvények megjelenítése kapcsoló) bekerült a `main` ágba.
 - **Szerzői jogi sor:** ismét mindig „© 2026 Szászi Dániel” (indítókép, Névjegy, az asztali nézet bal oldali buboréka és a kezdőlap lábléce); az új évben sem vált évtartományra (pl. 2026–2027). Az 1.3.2.4-ben bevezetett automatikus évtartomány kikapcsolva.

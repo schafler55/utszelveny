@@ -490,6 +490,8 @@ async def road_filter(b, url):
         await wait_js(pg, "mapOn&&!$('sheet').classList.contains('on')&&!$('fltPage').classList.contains('on')")
         await wait_js(pg, "getComputedStyle($('fltChip')).display==='flex'&&$('fltChipT').textContent==='Solti mérnökség'&&/ km/.test($('fltChipS').textContent)")
         await expect(await pg.evaluate("mapFM!==null&&fltStats().len>3e5&&fltStats().len<5e5"), "Solti mérnökség should be about 400 km")
+        await expect(await pg.evaluate("(()=>{const c=$('fltChip').getBoundingClientRect(),b=document.querySelector('.mapbtns').getBoundingClientRect();return c.bottom<=b.top||c.right<=b.left})()"),
+                     "the filter chip should not cover the map buttons")
         await pg.evaluate("fltApply(['i:3']);fltToggle('m:Solti mérnökség')")
         await expect(await pg.evaluate("S.flt.length===4&&!S.flt.includes('i:3')&&!S.flt.includes('m:Solti mérnökség')"), "unticking a mérnökség of a ticked igazgatóság should keep its other mérnökségek")
         await pg.click("#fltOff")
@@ -522,6 +524,26 @@ async def road_filter(b, url):
     await ctx.close()
 
 
+async def town_sign(b, url):
+    # Pozíció speed card on 2407 7+008 (Szurdokpüspöki, átkelési szakasz) on a narrow phone at 110 %: the town sign stays
+    # inside the card, also when the plate itself can't shrink (what a big Android font size did, OnePlus 5), and the card
+    # title clears the GNSS speed bubble
+    ctx, pg = await new_page(b, url, viewport={"width": 360, "height": 731})
+
+    async def run():
+        await boot(pg, url)
+        await pg.add_style_tag(content=".spdrow>.tsign{flex-shrink:0!important}")
+        await pg.evaluate("""(()=>{S.uiZ=1.1;applyUi();const h=srchPoint(roadFind('2407'),70008,0).hits[0],q=pointAt(h.s,h.along),ll=EOV.inv(q.E,q.N);
+          onFix({coords:{latitude:ll.lat,longitude:ll.lon,accuracy:4,speed:1.7,heading:null},timestamp:Date.now()})})()""")
+        await wait_js(pg, "!!document.querySelector('#spdBody .tsign')")
+        await expect(await pg.evaluate("(()=>{const t=document.querySelector('#spdBody .tsign').getBoundingClientRect(),c=$('spdBody').getBoundingClientRect();return t.right<=c.right+1})()"),
+                     "the town sign should fit in the speed card")
+        await expect(await pg.evaluate("parseFloat(document.querySelector('#spdCard .sec-t').style.paddingRight)>=$('spdKmh').offsetWidth"),
+                     "the speed card title should keep clear of the GNSS speed bubble")
+    await step("town sign fits the speed card (narrow phone, 110 %)", run())
+    await ctx.close()
+
+
 async def main():
     url = serve()
     async with async_playwright() as p:
@@ -534,6 +556,7 @@ async def main():
         await texts_editor(b, url)
         await mouse_map(b, url)
         await road_filter(b, url)
+        await town_sign(b, url)
         await b.close()
     for e in ERRORS:
         print("ERROR ", e)
