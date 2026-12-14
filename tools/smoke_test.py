@@ -8,7 +8,8 @@ Drives the app the way a user does (taps and typing) in headless Chrome, with a 
 fake camera, and fails on any JavaScript error or missing text. It also checks things that broke before: taps on
 the running-measurement buttons, the map without CanvasRenderingContext2D.roundRect (older phones), "GNSS off"
 surviving a restart, the Firefox note's "Megértettem" button, a tap right after a flick (real touch events), and the
-computer browser parts (start on Térkép, the mouse tag and the right-click menu on the map, the desktop layout). Requests to other servers (map tiles, GitHub) are
+computer browser parts (start on Térkép, the mouse tag and the right-click menu on the map, the desktop layout) and
+Úthálózat szűrése (the road network filter). Requests to other servers (map tiles, GitHub) are
 blocked, so the test never loads OpenStreetMap tiles.
 """
 import asyncio
@@ -395,6 +396,8 @@ async def mouse_map(b, url):
         await pg.click("#layBtn")
         await pg.wait_for_selector("#layPop.on")
         b0 = await pg.evaluate("$('swMapBus').classList.contains('on')")
+        await expect(await pg.evaluate("(()=>{const r=document.querySelector('#layPop [data-sw=\"swKm0\"]');return r.querySelector('.lt').textContent==='Nullás szelvények'&&!!r.querySelector('.lic svg')})()"),
+                     "Térképrétegek: the 0 km row should be „Nullás szelvények” with its icon")
         await pg.click('#layPop [data-sw="swMapBus"]')
         await expect(await pg.evaluate(f"$('swMapBus').classList.contains('on')==={'false' if b0 else 'true'}"), "the Buszmegállók row did not switch the setting")
         await pg.keyboard.press("Escape")
@@ -463,6 +466,57 @@ async def mouse_map(b, url):
     await ctx.close()
 
 
+async def road_filter(b, url):
+    # Úthálózat szűrése: Beállítások → Térkép → the picker; tick Solti mérnökség in the tree, Mutasd a térképen: the map
+    # shows the chip and the chosen roads; unticking one mérnökség of a chosen igazgatóság keeps the others; ✕ = off
+    ctx, pg = await new_page(b, url)
+
+    async def phone():
+        await boot(pg, url)
+        await pg.click("#gearBtn")
+        await pg.click("#stabs button[data-t=map]")
+        await expect(await pg.evaluate("$('fltState').textContent.startsWith('Nincs szűrés')"), "no filter at the start")
+        await pg.click("#fltOpen")
+        await pg.wait_for_selector("#fltPage.on")
+        mk = await pg.evaluate("'k:'+KEZ.find(n=>/Magyar Közút/.test(n))")
+        await pg.click(f'[data-ex="{mk}"]')
+        await pg.click('[data-ex="i:3"]')
+        await pg.click('[data-id="m:Solti mérnökség"]')
+        await expect(await pg.evaluate(f"document.querySelector('[data-id=\"{mk}\"]').getAttribute('aria-checked')==='mixed'"), "Magyar Közút should be half ticked")
+        await pg.fill("#fltQ", "kiskun")
+        await wait_js(pg, "!!document.querySelector('#fltList .ft-card.flat [data-id=\"m:Kiskunhalasi mérnökség\"]')")
+        await pg.click("#fltQx")
+        await pg.click("#fltDone")
+        await wait_js(pg, "mapOn&&!$('sheet').classList.contains('on')&&!$('fltPage').classList.contains('on')")
+        await wait_js(pg, "getComputedStyle($('fltChip')).display==='flex'&&$('fltChipT').textContent==='Solti mérnökség'&&/ km/.test($('fltChipS').textContent)")
+        await expect(await pg.evaluate("mapFM!==null&&fltStats().len>3e5&&fltStats().len<5e5"), "Solti mérnökség should be about 400 km")
+        await pg.evaluate("fltApply(['i:3']);fltToggle('m:Solti mérnökség')")
+        await expect(await pg.evaluate("S.flt.length===4&&!S.flt.includes('i:3')&&!S.flt.includes('m:Solti mérnökség')"), "unticking a mérnökség of a ticked igazgatóság should keep its other mérnökségek")
+        await pg.click("#fltOff")
+        await wait_js(pg, "getComputedStyle($('fltChip')).display==='none'&&S.flt.length===0&&mapFM===null")
+    await step("road network filter: picker from Beállítások, tree, search, chip, off", phone())
+    await ctx.close()
+
+    ctx, pg = await new_page(b, url, viewport={"width": 1366, "height": 768}, has_touch=False, is_mobile=False)
+
+    async def desk():
+        await boot(pg, url)
+        await wait_js(pg, "DESK&&mapOn")
+        await pg.click("#gearBtn")
+        await pg.click("#stabs button[data-t=map]")
+        await pg.click("#fltOpen")
+        await pg.fill("#fltQ", "mkif")
+        await pg.click('#fltList .ft-cb[data-id^="k:MKIF"]')
+        await pg.click("#fltDone")
+        await wait_js(pg, "getComputedStyle($('fltChip')).display==='flex'&&$('fltChip').getBoundingClientRect().top<40&&$('fltChip').getBoundingClientRect().left>$('dPanel').getBoundingClientRect().right")
+        # restarted: the filter is remembered
+        await pg.reload()
+        await wait_js(pg, "typeof NSEG!=='undefined'&&NSEG>0&&getComputedStyle($('fltChip')).display==='flex'&&/^MKIF/.test($('fltChipT').textContent)")
+        await pg.keyboard.press("Escape")
+    await step("road network filter on a computer: from Beállítások, chip at the top, remembered", desk())
+    await ctx.close()
+
+
 async def main():
     url = serve()
     async with async_playwright() as p:
@@ -474,6 +528,7 @@ async def main():
         await tap_after_flick(b, url)
         await texts_editor(b, url)
         await mouse_map(b, url)
+        await road_filter(b, url)
         await b.close()
     for e in ERRORS:
         print("ERROR ", e)

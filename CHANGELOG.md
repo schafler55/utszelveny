@@ -13,6 +13,12 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.5.2.8] – 2026-12-14
+Kiadatlan, `desktop-v2` ág (teszt).
+- **Úthálózat szűrése (új, Beállítások → Térkép):** a térképen csak a kiválasztott kezelő vállalat, megyei igazgatóság vagy mérnökség útjai látszanak teljes színnel, útszám-táblákkal, kilométerszelvényekkel, hidakkal és átkelési szakaszokkal – például csak az MKIF, az A-WAY vagy a Solti mérnökség útjai. A többi út vékony, halvány vonal marad, és továbbra is rá lehet koppintani. A választó fa szerkezetű (kezelő › megyei igazgatóság › mérnökség), mindegyik mellett a hosszával, és név szerint kereshető; több egység is kiválasztható. A „Mutasd a térképen” gomb a kiválasztott hálózatra közelít. Amíg szűrés van, a térkép tetején címke mutatja a nevét, hosszát és útjainak számát, Ráközelítés és kikapcsoló gombbal; a címkére koppintva a választó nyílik meg. A szűrés újraindítás után is megmarad. Egy 4000 km-nél rövidebb kiválasztott hálózat 4–5 jegyű útjai kicsinyítve is látszanak. Telefonon és számítógépen ugyanígy működik.
+- A „Halványan / Elrejtve” választó (a többi út teljes elrejtése) elkészült, de egyelőre ki van kapcsolva a kódban (`FLT_HIDE`): a többi út mindig halványan látszik.
+- **Asztali nézet, Térképrétegek:** a nullás szelvények sora „Nullás szelvények” néven, saját ikonnal (a Beállításokban továbbra is „Nullás szelvények megjelenítése”).
+
 ## [1.5.2.7] – 2026-12-14
 Kiadatlan, `desktop-v2` ág (teszt).
 - **Keresés, Pont mód csak útszámmal:** ha a szelvény üres, a teljes utat keresi meg és emeli ki a térképen, mint a Szakasz keresés üres kezdő- és végszelvénnyel (eddig hibaüzenet jött). A szelvény mező mellett: „– üresen: az egész út”.
