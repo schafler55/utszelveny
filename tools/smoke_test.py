@@ -403,6 +403,12 @@ async def mouse_map(b, url):
         await pg.wait_for_selector(".ctxmenu.on")
         await expect(await pg.evaluate("!!tapSel&&!!document.querySelector('#mapInfo .tapi')"), "a right click should select the place too")
         await pg.keyboard.press("Escape")
+        # 90 % by default; Keresés + Mérés a térképen fold up under the Keresés title, remembered
+        await expect(await pg.evaluate("UIZ===0.9"), "the desktop layout should start at 90 %")
+        await pg.click(".sctl>.mtitle")
+        await wait_js(pg, "document.documentElement.classList.contains('dsc')&&localStorage.getItem('ksz_dsc')==='1'&&getComputedStyle($('measCtl')).display==='none'")
+        await pg.click("#dCol")
+        await wait_js(pg, "!document.documentElement.classList.contains('dsc')&&getComputedStyle($('sRoad').closest('.sfl')).display!=='none'")
         # fold and unfold, remembered
         await pg.click("#dFold")
         await wait_js(pg, "document.documentElement.classList.contains('dfold')&&localStorage.getItem('ksz_dfold')==='1'")

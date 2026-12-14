@@ -13,6 +13,14 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.5.2.5] – 2026-12-14
+Kiadatlan, `desktop-v2` ág (teszt).
+- **Asztali nézet:** a Kezelőfelület mérete alapból 90% (amíg a csúszkát nem állítod át).
+- A bal oldali buborék szélesebb, a mentett elemek szelvényszámai nem törnek két sorba.
+- Az Útszám / Koordináta és a Pont / Szakasz választó egy sorban.
+- A Keresés és a „Mérés a térképen” a Keresés címre (vagy a nyílra) kattintva összecsukható; az állapotát megjegyzi.
+- A Szelvény adatai lap legfeljebb kb. 1000 képpont széles és csak olyan magas, amilyen a tartalma – széles képernyőn sincs üres terület alatta.
+
 ## [1.5.2.4] – 2026-12-11
 Kiadatlan, `desktop-v2` ág (teszt).
 - **Jobb kattintás a térképen:** a menü mellett a pontot is kijelöli, mint a bal kattintás (jelölő és alsó buborék). Térképi mérés közben nem tesz le pontot, ott a menü „Pont hozzáadása a méréshez” sora való erre.
