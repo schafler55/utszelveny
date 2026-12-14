@@ -13,23 +13,27 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.5.2.10] – 2026-12-14
+Kiadatlan. A `desktop-v2` ág (1.5.2.2–1.5.2.9: asztali nézet csak térképpel, bal oldali Keresés és mérés buborékkal, Térképrétegek gombbal és széles Szelvény adatai lappal; Úthálózat szűrése; Pont keresés csak útszámmal; Nullás szelvények megjelenítése kapcsoló) bekerült a `main` ágba.
+- **Szerzői jogi sor:** ismét mindig „© 2026 Szászi Dániel” (indítókép, Névjegy, az asztali nézet bal oldali buboréka és a kezdőlap lábléce); az új évben sem vált évtartományra (pl. 2026–2027). Az 1.3.2.4-ben bevezetett automatikus évtartomány kikapcsolva.
+
 ## [1.5.2.9] – 2026-12-14
-Kiadatlan, `desktop-v2` ág (teszt).
+Kiadatlan (a `desktop-v2` ágon készült).
 - **Úthálózat szűrése, hidak:** a kiválasztott hálózatot keresztező hidak szűrés mellett is látszanak – például A-WAY szűrésnél a 4608-as utat az M5 fölött átvezető híd. Megmarad az a híd is, amely a nem kiválasztott út fölött a kiválasztott utat viszi át (pl. az M7 hídja a 8111-es út fölött MKIF szűrésnél). A nem kiválasztott út darabja a hídon halvány marad. Eddig csak a kiválasztott utak saját hídjai látszottak.
 
 ## [1.5.2.8] – 2026-12-14
-Kiadatlan, `desktop-v2` ág (teszt).
+Kiadatlan (a `desktop-v2` ágon készült).
 - **Úthálózat szűrése (új, Beállítások → Térkép):** a térképen csak a kiválasztott kezelő vállalat, megyei igazgatóság vagy mérnökség útjai látszanak teljes színnel, útszám-táblákkal, kilométerszelvényekkel, hidakkal és átkelési szakaszokkal – például csak az MKIF, az A-WAY vagy a Solti mérnökség útjai. A többi út vékony, halvány vonal marad, és továbbra is rá lehet koppintani. A választó fa szerkezetű (kezelő › megyei igazgatóság › mérnökség), mindegyik mellett a hosszával, és név szerint kereshető; több egység is kiválasztható. A „Mutasd a térképen” gomb a kiválasztott hálózatra közelít. Amíg szűrés van, a térkép tetején címke mutatja a nevét, hosszát és útjainak számát, Ráközelítés és kikapcsoló gombbal; a címkére koppintva a választó nyílik meg. A szűrés újraindítás után is megmarad. Egy 4000 km-nél rövidebb kiválasztott hálózat 4–5 jegyű útjai kicsinyítve is látszanak. Telefonon és számítógépen ugyanígy működik.
 - A „Halványan / Elrejtve” választó (a többi út teljes elrejtése) elkészült, de egyelőre ki van kapcsolva a kódban (`FLT_HIDE`): a többi út mindig halványan látszik.
 - **Asztali nézet, Térképrétegek:** a nullás szelvények sora „Nullás szelvények” néven, saját ikonnal (a Beállításokban továbbra is „Nullás szelvények megjelenítése”).
 
 ## [1.5.2.7] – 2026-12-14
-Kiadatlan, `desktop-v2` ág (teszt).
+Kiadatlan (a `desktop-v2` ágon készült).
 - **Keresés, Pont mód csak útszámmal:** ha a szelvény üres, a teljes utat keresi meg és emeli ki a térképen, mint a Szakasz keresés üres kezdő- és végszelvénnyel (eddig hibaüzenet jött). A szelvény mező mellett: „– üresen: az egész út”.
 - **Asztali nézet:** a megtalált pont vagy szakasz a térkép szabad részébe (a bal oldali buborék mellé) igazodik, nem kerül alá. A keresés eredménykártyája a keresőűrlap alatt van (eddig fölötte jelent meg).
 
 ## [1.5.2.6] – 2026-12-14
-Kiadatlan, `desktop-v2` ág (teszt).
+Kiadatlan (a `desktop-v2` ágon készült).
 - **Mentett keresés elrejtése / megjelenítése:** a térkép azonnal frissül, nem kell hozzá elmozdítani.
 - **Asztali nézet:** a bal oldali buborék címe „Keresés és mérés”. A Beállításokban nincs Pozíció, Fotó és HUD lap, sem a GNSS csoport, az alsó menü elrejtése, a térkép iránya / mozgás követéskor / menet közbeni tábla, az aktuális út kiemelése és a kézi pozíció – ezek számítógépen nem használhatók.
 - **Nullás szelvények:** a kapcsoló neve „Nullás szelvények megjelenítése” (a korábbi „nullás szelvények elrejtése” fordítva), alapból kikapcsolva – a 0 km jelölések továbbra is alapból rejtve vannak, a mentett beállítás nem változik.
@@ -37,7 +41,7 @@ Kiadatlan, `desktop-v2` ág (teszt).
 - A Kezelőfelület mérete leírása: számítógépen is alapból 90%.
 
 ## [1.5.2.5] – 2026-12-14
-Kiadatlan, `desktop-v2` ág (teszt).
+Kiadatlan (a `desktop-v2` ágon készült).
 - **Asztali nézet:** a Kezelőfelület mérete alapból 90% (amíg a csúszkát nem állítod át).
 - A bal oldali buborék szélesebb, a mentett elemek szelvényszámai nem törnek két sorba.
 - Az Útszám / Koordináta és a Pont / Szakasz választó egy sorban.
@@ -45,15 +49,15 @@ Kiadatlan, `desktop-v2` ág (teszt).
 - A Szelvény adatai lap legfeljebb kb. 1000 képpont széles és csak olyan magas, amilyen a tartalma – széles képernyőn sincs üres terület alatta.
 
 ## [1.5.2.4] – 2026-12-11
-Kiadatlan, `desktop-v2` ág (teszt).
+Kiadatlan (a `desktop-v2` ágon készült).
 - **Jobb kattintás a térképen:** a menü mellett a pontot is kijelöli, mint a bal kattintás (jelölő és alsó buborék). Térképi mérés közben nem tesz le pontot, ott a menü „Pont hozzáadása a méréshez” sora való erre.
 
 ## [1.5.2.3] – 2026-12-11
-Kiadatlan, `desktop-v2` ág (teszt).
+Kiadatlan (a `desktop-v2` ágon készült).
 - **Javítás:** a V1.5.2.2 nem indult el (a betöltőképernyőn maradt), ha a Beállításokban a térkép iránya „Menetirány” volt – így az Android alkalmazás sem. Most mindkét beállítással elindul.
 
 ## [1.5.2.2] – 2026-12-11
-Kiadatlan, `desktop-v2` ág (teszt).
+Kiadatlan (a `desktop-v2` ágon készült).
 - **Asztali nézet (számítógépes böngésző egérrel, legalább 900 képpont széles ablak):** az egész ablak a térkép. Nincs alsó menü, Pozíció, Fotó, HUD, követés gomb és iránytű; a térkép mindig északra néz.
 - **Bal oldali buborék:** a fejléc (név, verzió, © sor, beállítások), alatta a Keresés és a Mérés egyben: a keresőűrlap, a „Mérés a térképen” gomb, és egyetlen „Mentett” rész Mind / Keresések / Mérések szűrővel. A „‹” gombbal kis buborékká csukható össze (keresés, mérés, kinyitás gombokkal); az állapotát megjegyzi.
 - **Szelvény adatai:** a térképi kattintás után a megszokott alsó buborék jelenik meg; az Adatok gomb a térkép alján széles lapon nyitja meg a szelvény adatait, a kártyák több oszlopban. A térkép feljebb csúszik, hogy a pont a lap fölött látsszon; nyitott lapnál egy újabb kattintás az új pont adatait mutatja.
