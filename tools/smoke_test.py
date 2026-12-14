@@ -403,6 +403,15 @@ async def mouse_map(b, url):
         await pg.wait_for_selector(".ctxmenu.on")
         await expect(await pg.evaluate("!!tapSel&&!!document.querySelector('#mapInfo .tapi')"), "a right click should select the place too")
         await pg.keyboard.press("Escape")
+        await expect(await pg.evaluate("document.querySelector('.sctl>.mtitle').textContent==='Keresés és mérés'"), "the title should be Keresés és mérés")
+        # Beállítások: no Pozíció / Fotó / HUD tabs, no GNSS group; Nullás szelvények megjelenítése off = km0Hide on
+        await pg.click("#gearBtn")
+        await pg.wait_for_selector("#sheet.on")
+        await expect(await pg.evaluate("['pos','foto','hud'].every(t=>getComputedStyle(document.querySelector(`#stabs button[data-t=${t}]`)).display==='none')&&getComputedStyle($('gpsToggle').closest('.sgrp')).display==='none'"),
+                     "Pozíció / Fotó / HUD tabs or the GNSS group still shown")
+        await expect(await pg.evaluate("S.km0Hide!==false&&!$('swKm0').classList.contains('on')"), "Nullás szelvények megjelenítése should be off by default")
+        await pg.keyboard.press("Escape")
+        await wait_js(pg, "!$('sheet').classList.contains('on')")
         # 90 % by default; Keresés + Mérés a térképen fold up under the Keresés title, remembered
         await expect(await pg.evaluate("UIZ===0.9"), "the desktop layout should start at 90 %")
         await pg.click(".sctl>.mtitle")

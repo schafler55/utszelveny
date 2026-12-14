@@ -13,6 +13,14 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.5.2.6] – 2026-12-14
+Kiadatlan, `desktop-v2` ág (teszt).
+- **Mentett keresés elrejtése / megjelenítése:** a térkép azonnal frissül, nem kell hozzá elmozdítani.
+- **Asztali nézet:** a bal oldali buborék címe „Keresés és mérés”. A Beállításokban nincs Pozíció, Fotó és HUD lap, sem a GNSS csoport, az alsó menü elrejtése, a térkép iránya / mozgás követéskor / menet közbeni tábla, az aktuális út kiemelése és a kézi pozíció – ezek számítógépen nem használhatók.
+- **Nullás szelvények:** a kapcsoló neve „Nullás szelvények megjelenítése” (a korábbi „nullás szelvények elrejtése” fordítva), alapból kikapcsolva – a 0 km jelölések továbbra is alapból rejtve vannak, a mentett beállítás nem változik.
+- **Címke a térképen (Keresés):** alapból „Név”. Akinél már el van mentve a beállítás, annál marad a mentett érték.
+- A Kezelőfelület mérete leírása: számítógépen is alapból 90%.
+
 ## [1.5.2.5] – 2026-12-14
 Kiadatlan, `desktop-v2` ág (teszt).
 - **Asztali nézet:** a Kezelőfelület mérete alapból 90% (amíg a csúszkát nem állítod át).
