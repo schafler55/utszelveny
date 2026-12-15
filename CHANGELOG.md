@@ -13,6 +13,11 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.5.3.5] – 2026-12-15
+Kiadatlan.
+- **A Pozíció oldal kártyáinak sorrendje:** a főcsempe alatti kártyák (Sebességkorlát, Hidak, Tehergépjármű, GNSS, Kezelő) sorrendje a Beállítások → Pozíció fülön módosítható: a kapcsolók sorai a bal szélükön lévő fogantyúval (⋮⋮) a helyükre húzhatók (billentyűzettel a fogantyún a fel / le nyíllal). A fő kártya mindig felül marad, a kapcsolók ugyanúgy működnek. Módosított sorrendnél „Alapértelmezett sorrend” gomb állítja vissza az eredetit. A csoport új neve „Kártyák a Pozíció oldalon” (eddig „Megjelenített részek”).
+- **README:** a Pozíció résznél a kártyák kikapcsolása és sorba rendezése.
+
 ## [1.5.3.4] – 2026-12-15
 Kiadatlan.
 - **Méretarány a térképen:** a vonala legfeljebb 120 képpont hosszú (eddig a térkép szélességének negyede, ami széles számítógépes ablakban nagyon hosszú volt). Telefonon nem változik.

@@ -9,7 +9,7 @@ fake camera, and fails on any JavaScript error or missing text. It also checks t
 the running-measurement buttons, the map without CanvasRenderingContext2D.roundRect (older phones), "GNSS off"
 surviving a restart, the Firefox note's "Megértettem" button, a tap right after a flick (real touch events), and the
 computer browser parts (start on Térkép, the mouse tag and the right-click menu on the map, the desktop layout) and
-Úthálózat szűrése (the road network filter). Requests to other servers (map tiles, GitHub) are
+Úthálózat szűrése (the road network filter) and the order of the Pozíció cards (dragged in Beállítások). Requests to other servers (map tiles, GitHub) are
 blocked, so the test never loads OpenStreetMap tiles.
 """
 import asyncio
@@ -551,6 +551,62 @@ async def town_sign(b, url):
     await ctx.close()
 
 
+async def card_order(b, url):
+    """Beállítások → Pozíció → Kártyák a Pozíció oldalon: a real touch drag on the ⋮⋮ handle moves a card (without
+    scrolling the settings), the order is kept after a restart, ↑ / ↓ on the handle and "Alapértelmezett sorrend" work."""
+    ctx, pg = await new_page(b, url)
+    cdp = await ctx.new_cdp_session(pg)
+    order = "[...$('posView').children].map(e=>e.id).join()"
+
+    async def touch(kind, *pt):
+        await cdp.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": [{"x": pt[0], "y": pt[1]}] if pt else []})
+
+    async def run():
+        await boot(pg, url)
+        await expect(await pg.evaluate(order) == "protoAlert,hero,spdCard,brCard,trCard,gpsCard,infoCard", "default card order")
+        await pg.click("#gearBtn")
+        await pg.click('#stabs button[data-t="pos"]')
+        await pg.wait_for_timeout(300)
+        await pg.evaluate("$('posOrd').scrollIntoView({block:'center'})")
+        await expect(await pg.evaluate("getComputedStyle($('posOrdReset')).display==='none'"), "no reset button for the default order")
+        g = await pg.locator('#posOrd [data-k="secKez"] .grip').bounding_box()
+        br = await pg.locator('#posOrd [data-k="secBr"]').bounding_box()
+        top = await pg.evaluate("document.querySelector('.spanes').scrollTop")
+        x, y = g["x"] + g["width"] / 2, g["y"] + g["height"] / 2
+        await touch("touchStart", x, y)
+        steps = 12
+        for i in range(1, steps + 1):
+            await touch("touchMove", x, y + (br["y"] + 6 - y) * i / steps)
+            await pg.wait_for_timeout(16)
+        await expect(await pg.evaluate("!!document.querySelector('#posOrd .ordgap')&&$('posOrd').querySelector('.lift').dataset.k==='secKez'"),
+                     "while dragging: the row is lifted and the gap shows")
+        await touch("touchEnd")
+        await pg.wait_for_timeout(300)
+        await expect(await pg.evaluate("document.querySelector('.spanes').scrollTop") == top, "the drag must not scroll the settings")
+        await expect(await pg.evaluate("S.posOrder.join()") == "secSpd,secKez,secBr,secTr,secGps", "Kezelő dragged above Hidak")
+        await expect(await pg.evaluate("[...$('posOrd').children].map(e=>e.dataset.k).join()") == "secSpd,secKez,secBr,secTr,secGps",
+                     "the settings rows follow the order")
+        await expect(await pg.evaluate("!document.querySelector('#posOrd .ordgap,#posOrd .lift')"), "no gap or lifted row left")
+        await expect(await pg.evaluate("getComputedStyle($('posOrdReset')).display!=='none'"), "the reset button shows for a changed order")
+        await pg.reload()
+        await wait_js(pg, "typeof NSEG!=='undefined'&&NSEG>0", 20000)
+        await expect(await pg.evaluate(order) == "protoAlert,hero,spdCard,infoCard,brCard,trCard,gpsCard", "the order is kept after a restart")
+        await pg.click("#gearBtn")
+        await pg.click('#stabs button[data-t="pos"]')
+        await pg.focus('#posOrd [data-k="secGps"] .grip')
+        await pg.keyboard.press("ArrowUp")
+        await pg.wait_for_timeout(250)
+        await expect(await pg.evaluate("S.posOrder.join()") == "secSpd,secKez,secBr,secGps,secTr", "↑ on the GNSS handle moves it up by one")
+        await expect(await pg.evaluate("document.activeElement===document.querySelector('#posOrd [data-k=\"secGps\"] .grip')"),
+                     "the handle keeps the focus")
+        await pg.click("#posOrdReset")
+        await pg.wait_for_timeout(250)
+        await expect(await pg.evaluate("S.posOrder===null&&" + order + "==='protoAlert,hero,spdCard,brCard,trCard,gpsCard,infoCard'"),
+                     "Alapértelmezett sorrend puts the cards back")
+    await step("Pozíció card order (drag, restart, keys, reset)", run())
+    await ctx.close()
+
+
 async def main():
     url = serve()
     async with async_playwright() as p:
@@ -564,6 +620,7 @@ async def main():
         await mouse_map(b, url)
         await road_filter(b, url)
         await town_sign(b, url)
+        await card_order(b, url)
         await b.close()
     for e in ERRORS:
         print("ERROR ", e)
