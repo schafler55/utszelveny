@@ -13,6 +13,10 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.5.4.2] – 2026-12-15
+Kiadatlan.
+- **Nincs rács a töltődő térképen:** a még be nem töltődött csempék helyén a böngésző (Chrome, Firefox, LibreWolf) vékony szürke keretet rajzolt, így a sorban várakozó csempék rácsot mutattak. A csempe mostantól csak a betöltése után jelenik meg.
+
 ## [1.5.4.1] – 2026-12-15
 Kiadatlan.
 - **Térképi alapréteg, egyszerre kevesebb letöltés:** az alkalmazás saját várósorból tölti a csempéket: az OpenStreetMap-ből egyszerre legfeljebb 6, a műholdképből (Esri) 12 töltődik. Eddig nagy, széles képernyőn (pl. ultraszéles monitoron) egyszerre kérte az összeset, ettől az OpenStreetMap lelassult, és a térkép csíkosan töltődött be.
