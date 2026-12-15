@@ -13,6 +13,10 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.5.4.3] – 2026-12-15
+Kiadatlan.
+- **A csempék töltődés közben is látszanak:** az 1.5.4.2 óta a csempe csak teljesen betöltve jelent meg. Mostantól a letöltése kezdetétől látszik, így a részben betöltött csempe is kirajzolódik, mint korábban. Rejtve csak a sorban még várakozó és az újrapróbálásra váró csempe marad, ezért a szürke rács továbbra sem látszik.
+
 ## [1.5.4.2] – 2026-12-15
 Kiadatlan.
 - **Nincs rács a töltődő térképen:** a még be nem töltődött csempék helyén a böngésző (Chrome, Firefox, LibreWolf) vékony szürke keretet rajzolt, így a sorban várakozó csempék rácsot mutattak. A csempe mostantól csak a betöltése után jelenik meg.
