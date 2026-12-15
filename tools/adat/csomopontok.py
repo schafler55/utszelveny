@@ -2,10 +2,16 @@
 """Motorway exit numbers (csomópontszámok) for the map layer and Szelvény adatai, from OpenStreetMap (ODbL).
 
 NAP has no exit numbers, so they come from the OSM `highway=motorway_junction` nodes (`ref` = the number on the
-signs, `name` = the sign text). build.py runs this with every road data build; on its own it refreshes only these
-two tables in the road data already in index.html (no NAP download needed):
+signs, `name` = the sign text). On its own this script puts only these two tables into the road data already in
+index.html (no NAP download needed); build.py makes them too when it is given --jn:
 
   python3 tools/adat/csomopontok.py [osm/csomopontok.json] [web/index.html]
+  python3 tools/adat/csomopontok.py --remove [web/index.html]      # takes the two tables out again
+
+TURNED OFF since V1.5.3.7 (user, 2026-12-15): checked against Street View, the OSM numbers don't match the signs well
+enough. The app has JN_ON = false and the road data has no jn / jnn; this script, the export and the app code are
+kept for when proper data exists. To turn it back on: JN_ON = true in web/index.html, run this script, and give
+build.py --jn osm/csomopontok.json on later builds.
 
 Refreshing the OSM file (by hand, about once a year, or when new motorway sections open): on https://overpass-turbo.eu
 run the query below (Futtatás), then Exportálás → Adat → "nyers adat (raw OSM data)" / JSON, and save the file as
@@ -120,16 +126,27 @@ def put(D, jn, jnn, date):
 
 
 def main():
-    path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "osm", "csomopontok.json")
-    html = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "..", "..", "web", "index.html")
+    args = [a for a in sys.argv[1:] if a != "--remove"]
+    remove = len(args) < len(sys.argv) - 1
+    if remove:
+        path, html = None, args[0] if args else os.path.join(HERE, "..", "..", "web", "index.html")
+    else:
+        path = args[0] if args else os.path.join(HERE, "osm", "csomopontok.json")
+        html = args[1] if len(args) > 1 else os.path.join(HERE, "..", "..", "web", "index.html")
     tag = '<script type="application/json" id="roaddata">'
     s = open(html, encoding="utf-8", newline="").read()
     i = s.index(tag) + len(tag)
     j = s.index("</script>", i)
     D = json.loads(s[i:j])
-    roads = [r.split("|")[0] for r in D["roads"]]
-    jn, jnn, date = junctions(segs_of(D), roads, path)
-    put(D, jn, jnn, date)
+    if remove:
+        jn, jnn = [], []
+        D.pop("jn", None)
+        D.pop("jnn", None)
+        D.get("meta", {}).pop("osm_jn", None)
+    else:
+        roads = [r.split("|")[0] for r in D["roads"]]
+        jn, jnn, date = junctions(segs_of(D), roads, path)
+        put(D, jn, jnn, date)
     js = json.dumps(D, ensure_ascii=False, separators=(",", ":"))
     tmp = html + ".tmp"
     open(tmp, "w", encoding="utf-8", newline="").write(s[:i] + js + s[j:])
@@ -138,7 +155,8 @@ def main():
     while k < len(jn):
         n += 1
         k += 6 + jn[k + 5] * 5
-    print(f"exit numbers: {n} interchanges, {(len(jn) - 6 * n) // 5} exit nodes, {len(jnn)} names (OSM {date})")
+    print("exit numbers removed from the road data" if remove else
+          f"exit numbers: {n} interchanges, {(len(jn) - 6 * n) // 5} exit nodes, {len(jnn)} names (OSM {date})")
 
 
 if __name__ == "__main__":

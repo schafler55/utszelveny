@@ -10,7 +10,8 @@ the running-measurement buttons, the map without CanvasRenderingContext2D.roundR
 surviving a restart, the Firefox note's "Megértettem" button, a tap right after a flick (real touch events), and the
 computer browser parts (start on Térkép, the mouse tag and the right-click menu on the map, the desktop layout) and
 Úthálózat szűrése (the road network filter), the order of the Pozíció cards (dragged in Beállítások) and the motorway exit
-numbers (map layer, Szelvény adatai, Névjegy credit). Requests to other servers (map tiles, GitHub) are
+numbers (turned off: nothing of them shows; when turned back on: map layer, Szelvény adatai, Névjegy credit). Requests to
+other servers (map tiles, GitHub) are
 blocked, so the test never loads OpenStreetMap tiles.
 """
 import asyncio
@@ -611,8 +612,19 @@ async def card_order(b, url):
 async def exit_numbers(b, url):
     """Csomópontszámok: off by default; switched on, the signs at Szárliget (M1, exit 48) sit on the road line from Z14 and
     there is one per interchange further out; Szelvény adatai lists the interchange within 1.5 km (without a credit line)
-    and nothing far from motorways; the OpenStreetMap credit is in Névjegy."""
+    and nothing far from motorways; the OpenStreetMap credit is in Névjegy. Turned off since V1.5.3.7 (JN_ON false):
+    then only checks that nothing of it shows (switch, slider, Térképrétegek row, Névjegy line, map, Szelvény adatai)."""
     ctx, pg = await new_page(b, url)
+
+    async def off():
+        await boot(pg, url)
+        await expect(await pg.evaluate("""jnLoad()===null&&!$('swMapJn')&&!$('jnZBox')&&!document.querySelector('[data-tx="about.attr_jn"]')
+          &&!LAYERS.some(l=>l[0]==='jn')&&!JND.a.length"""), "turned-off exit numbers: switch, slider, layers row, Névjegy line or data still there")
+        await pg.evaluate("(()=>{S.mapJn=true;follow=false;const m=toM(47.5317,18.5024);mX=m.x;mY=m.y;mS=zToS(14.2);drawMap()})()")
+        await expect(await pg.evaluate("jnShown.length") == 0, "no exit number signs on the map while turned off")
+        h = await pg.evaluate("""(()=>{const h=srchPoint(roadFind('M1'),470290,1).hits[0],p=pointAt(h.s,h.along),ll=EOV.inv(p.E,p.N);
+          return sectionInfoHTML({s:h.s,ch:chainage(h.s,h.along),E:p.E,N:p.N,lat:ll.lat,lon:ll.lon})})()""")
+        await expect("<h4>Csomópont</h4>" not in h, "no Csomópont section in Szelvény adatai while turned off")
 
     async def run():
         await boot(pg, url)
@@ -641,7 +653,10 @@ async def exit_numbers(b, url):
         await expect("<h4>Csomópont</h4>" not in await pg.evaluate(f"({info})('71',100000,0)"), "no Csomópont section far from motorways")
         await expect(await pg.evaluate("/Csomópontszámok.*OpenStreetMap/.test(document.querySelector('[data-tx=\"about.attr_jn\"]').textContent)"),
                      "Névjegy should credit OpenStreetMap for the exit numbers")
-    await step("motorway exit numbers (layer, Szelvény adatai, Névjegy)", run())
+    if "const JN_ON=false;" in open(os.path.join(ROOT, "web", "index.html"), encoding="utf-8").read():
+        await step("motorway exit numbers turned off: nothing of them shows", off())
+    else:
+        await step("motorway exit numbers (layer, Szelvény adatai, Névjegy)", run())
     await ctx.close()
 
 

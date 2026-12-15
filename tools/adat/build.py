@@ -13,8 +13,9 @@ Usage:
   the build with an error and leaves index.html untouched.
 * The files are recognised by the WFS layer name in their feature ids (see layers.json); file names don't matter.
 
-The town names on built-up (átkelési) sections come from tools/adat/osm/telepulesek.json and the motorway exit numbers
-from tools/adat/osm/csomopontok.json (both OpenStreetMap, ODbL; see csomopontok.py).
+The town names on built-up (átkelési) sections come from tools/adat/osm/telepulesek.json (OpenStreetMap, ODbL). The
+motorway exit numbers (tools/adat/osm/csomopontok.json, OpenStreetMap) are turned off since V1.5.3.7 and only built
+with --jn (see csomopontok.py).
 """
 import argparse, collections, datetime, json, os, re, sys
 
@@ -480,9 +481,10 @@ def build(folder, osm_path, date=None, jn_path=None):
         pe, pn = x[3], x[4]
     D["bm"], D["bmn"], D["bmt"] = bm, bnames, kinds
 
-    # ---------------- motorway exit numbers (OpenStreetMap) ----------------
-    D["jn"], D["jnn"], jn_date = junctions(raw, [x.split("|")[0] for x in D["roads"]],
-                                           jn_path or os.path.join(HERE, "osm", "csomopontok.json"))
+    # ---------------- motorway exit numbers (OpenStreetMap; turned off since V1.5.3.7, only with --jn) ----------------
+    jn_date = ""
+    if jn_path:
+        D["jn"], D["jnn"], jn_date = junctions(raw, [x.split("|")[0] for x in D["roads"]], jn_path)
 
     # ---------------- what this data was built from ----------------
     ts = sorted(i["timeStamp"] for i in INFO.values() if i.get("timeStamp"))
@@ -490,8 +492,9 @@ def build(folder, osm_path, date=None, jn_path=None):
         "date": date or (ts[-1][:10] if ts else datetime.date.today().isoformat()),
         "layers": {k: {"n": INFO[k]["features"], "sha": INFO[k]["sha"]} for k in M},
         "osm": json.load(open(osm_path, encoding="utf-8")).get("downloaded", ""),
-        "osm_jn": jn_date,
     }
+    if jn_date:
+        D["meta"]["osm_jn"] = jn_date
     for k in M:
         if INFO[k]["new_fields"]:
             warn.append(f"{M[k]['name']}: new field(s) not used yet: {', '.join(INFO[k]['new_fields'])}")
@@ -620,7 +623,7 @@ def main():
     ap.add_argument("html", nargs="?", default=os.path.join(HERE, "..", "..", "web", "index.html"))
     ap.add_argument("--date", help="data date for Névjegy (default: newest download time of the files)")
     ap.add_argument("--osm", default=os.path.join(HERE, "osm", "telepulesek.json"))
-    ap.add_argument("--jn", default=os.path.join(HERE, "osm", "csomopontok.json"), help="OSM motorway exit nodes")
+    ap.add_argument("--jn", help="OSM motorway exit nodes (osm/csomopontok.json); turned off since V1.5.3.7")
     ap.add_argument("--json", help="also write the roaddata JSON to this file")
     ap.add_argument("--force", action="store_true", help="write index.html even when a check fails")
     a = ap.parse_args()

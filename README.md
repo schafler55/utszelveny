@@ -14,7 +14,7 @@ Fotóidra ráírja a helyet és az időt, a méréseidet pedig elnevezheted és 
 Böngészőben és Android-alkalmazásként is fut. Az úthálózati adatok a készüléken vannak, így a szelvényezés internet
 nélkül is működik. Csak a térkép alapréteghez kell internetkapcsolat.
 
-**Verzió:** V1.5.3.6 · [Változásnapló](CHANGELOG.md) · © 2026 Szászi Dániel · Licenc: GPL-3.0
+**Verzió:** V1.5.3.7 · [Változásnapló](CHANGELOG.md) · © 2026 Szászi Dániel · Licenc: GPL-3.0
 
 ## Funkciók
 
@@ -30,7 +30,7 @@ Budapest belterületén jelzi, hogy a fővárosi és kerületi utak nem részei 
 
 ### Térkép
 Országos közúthálózat útszám-táblákkal (autópálya, autóút kék, főút zöld), alaprétegként OpenStreetMap (világos vagy sötét)
-vagy műholdkép. Északkal felfelé vagy menetirány szerint forgatva. Koppintásra megmutatja a pont útját és szelvényét; onnan a pont elmenthető keresésként, az Utcakép gomb megnyitja a Google Utcaképet (Google Térkép alkalmazásban vagy új böngészőlapon) a menetirány felé nézve, az Adatok pedig a szakasz minden adatát mutatja (kezelő vállalat, megyei igazgatóság, mérnökség, sávok, burkolat, forgalom, sebességkorlát, terület, híd, tehergépjármű-korlátozás). A kilométerszelvények pontként és az út mellé mutató vonalkával látszanak (osztott pályán kifelé), a hidak nagyobb nagyításnál (mindkettő kikapcsolható, a nagyítási szint állítható); az átkelési szakaszokat (ahol az út lakott területen halad át) halvány piros sáv jelöli (kikapcsolható); az egyirányú szakaszokon bekapcsolható kis nyilak mutatják a forgalom irányát (az osztott pályás utak nyilai alapból rejtve); a gyorsforgalmi utak csomópontszámai (kijáratszámai) bekapcsolhatók, kis kék táblaként az út vonalán, ahol a kijárat leválik (kisebb nagyításnál csomópontonként egy; OpenStreetMap-adat), a közeli csomópont a Szelvény adatai oldalon is látszik; ahol egy országos út egy másik felett halad át, a magasságkorlát az alatta haladó úton jelenik meg. Számítógépes böngészőben az alkalmazás a Térkép oldallal, az egész országot mutatva indul; egérrel a mutató melletti kis címke mutatja az alatta lévő utat és szelvényt, jobb gombbal pedig menü nyílik a pontra (Szelvény adatai, mentés, mérés, útvonal, megosztás, Utcakép, koordináták másolása).
+vagy műholdkép. Északkal felfelé vagy menetirány szerint forgatva. Koppintásra megmutatja a pont útját és szelvényét; onnan a pont elmenthető keresésként, az Utcakép gomb megnyitja a Google Utcaképet (Google Térkép alkalmazásban vagy új böngészőlapon) a menetirány felé nézve, az Adatok pedig a szakasz minden adatát mutatja (kezelő vállalat, megyei igazgatóság, mérnökség, sávok, burkolat, forgalom, sebességkorlát, terület, híd, tehergépjármű-korlátozás). A kilométerszelvények pontként és az út mellé mutató vonalkával látszanak (osztott pályán kifelé), a hidak nagyobb nagyításnál (mindkettő kikapcsolható, a nagyítási szint állítható); az átkelési szakaszokat (ahol az út lakott területen halad át) halvány piros sáv jelöli (kikapcsolható); az egyirányú szakaszokon bekapcsolható kis nyilak mutatják a forgalom irányát (az osztott pályás utak nyilai alapból rejtve); ahol egy országos út egy másik felett halad át, a magasságkorlát az alatta haladó úton jelenik meg. Számítógépes böngészőben az alkalmazás a Térkép oldallal, az egész országot mutatva indul; egérrel a mutató melletti kis címke mutatja az alatta lévő utat és szelvényt, jobb gombbal pedig menü nyílik a pontra (Szelvény adatai, mentés, mérés, útvonal, megosztás, Utcakép, koordináták másolása).
 
 ![Térkép oldal](screenshots/terkep.png)
 
@@ -146,7 +146,6 @@ Az alkalmazás minden felirata, magyarázata és gombszövege egy helyen van: a 
   forgalmi adatok (2025), Közúti azonosítópontok, Egyirányú útpályák, Autóbusz megállóhelyek.<br>**Az adatokra a NAP felhasználási
   feltételei vonatkoznak, nem a GPL-3.0 licenc.**
 - Térkép alapréteg: © OpenStreetMap közreműködők (ODbL).<br>
-  Csomópontszámok (kijáratszámok) és nevük: © OpenStreetMap közreműködők (ODbL).<br>
   Műholdkép: © Esri, Maxar, Earthstar Geographics, GIS User Community (Esri World Imagery).
 - Az adatok tájékoztató jellegűek, nem hitelesek. A helyszíni jelzések és a KRESZ az irányadók.
   Vezetés közben ne kezeld az alkalmazást.
@@ -189,9 +188,6 @@ Ha olyan hibát találsz, ami itt nem szerepel, jelezd [issue-ként](https://git
 **Településnevek (OpenStreetMap)**
 - **Csak közigazgatási települések:** az átkelési szakaszon a település (önkormányzat) neve jelenik meg, a saját helységnévtáblával rendelkező településrészeké nem. Például a 67-es úton Antalszállás helyett Boldogasszonyfa látszik.
 - **A névváltás helye:** a településhatárok pontatlanok, és a NAP szakaszhatárai is eltérhetnek a tábláktól, ezért a név akár néhány tíz méterrel a valódi helységnévtábla előtt vagy után vált.
-
-**Csomópontszámok (OpenStreetMap)**
-- **Nem hivatalos adat:** a NAP-ban nincsenek csomópontszámok, ezért az OpenStreetMap önkéntesek által felvitt adatait mutatja az alkalmazás. Néhány helyen eltérhet a tábláktól (pl. Herceghalom: OSM 26, a jogszabályban 27), és nem minden csomópontnak van száma (főleg az új szakaszokon).
 
 **Pontosság**
 - **GNSS:** a szelvény pontossága a telefon helymeghatározásán múlik: általában néhány méter, fák alatt, bevágásban, magas épületek mellett rosszabb, alagútban nincs jel. A kiírt km+m néhány méterrel eltérhet a helyszíni kilométerkövektől.

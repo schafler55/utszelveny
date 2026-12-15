@@ -13,6 +13,11 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.5.3.7] – 2026-12-15
+Kiadatlan.
+- **Csomópontszámok kikapcsolva:** a Street View képeivel összevetve az OpenStreetMap csomópontszámai nem egyeznek elég jól a táblákkal, ezért a funkció nem látszik: nincs térképi réteg, kapcsoló, Térképrétegek sor, Szelvény adatai „Csomópont” rész és Névjegy sor, és az adat sincs az alkalmazásban. A kód megmaradt, ha később pontos adat lesz, újra bekapcsolható.
+- **README:** a csomópontszámok említése kikerült (Térkép, adatforrások, Ismert korlátok).
+
 ## [1.5.3.6] – 2026-12-15
 Kiadatlan.
 - **Csomópontszámok a térképen:** a gyorsforgalmi utak csomópontjainak száma (kijáratszám, mint a táblákon, pl. „48” Szárligetnél) kis kék táblaként az út vonalán, ott, ahol a kijárat leválik a pályáról – irányonként egy. Ha a nagyítási szint csúszkáját Z14 alá állítod, kisebb nagyításnál csomópontonként egy tábla látszik a csomópont közepén. Beállítások → Térkép → „Csomópontszámok megjelenítése”, alapból kikapcsolva, Z14-től (a nagyítási szint állítható); számítógépen a Térképrétegek között is. A táblára koppintás ugyanaz, mint bárhol a térképen. Az adat az OpenStreetMapből származik (a NAP-ban nincs ilyen adat): 300 csomópont.

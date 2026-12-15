@@ -50,7 +50,7 @@ the standard library.
 | Közúti azonosító pontok (`csp`) | `csp`, `cspk` |
 | Egyirányú útpályák (`irany`) | `egy` |
 | Autóbusz megállóhelyek (`megallo`) | `bm`, `bmn`, `bmt` |
-| OpenStreetMap exit nodes (`osm/csomopontok.json`, not NAP) | `jn`, `jnn` (`csomopontok.py`) |
+| OpenStreetMap exit nodes (`osm/csomopontok.json`, not NAP; turned off, only with `--jn`) | `jn`, `jnn` (`csomopontok.py`) |
 
 ## How the tables are made
 
@@ -93,10 +93,15 @@ the script's header for the download links).
 
 ## Motorway exit numbers (`osm/csomopontok.json`)
 
-NAP has no exit (junction) numbers, so they come from the OpenStreetMap `highway=motorway_junction` nodes (`ref`,
-`name`; ODbL – credited in Névjegy). `osm/csomopontok.json` is a raw Overpass Turbo export kept in the repo; the query
-and how to refresh it are in the header of `csomopontok.py`. build.py makes `jn` / `jnn` from it on every build;
-`python3 tools/adat/csomopontok.py` refreshes only these two tables in the current index.html (no NAP download).
+**Turned off since V1.5.3.7** (user, 2026-12-15: checked against Street View, the OSM numbers don't match the signs
+well enough). The app has `JN_ON = false`, the road data has no `jn` / `jnn`, and build.py makes them only with
+`--jn osm/csomopontok.json`; the code and the export are kept for when proper data exists (to turn it back on:
+`JN_ON = true` in index.html and `python3 tools/adat/csomopontok.py`; `--remove` takes the tables out again).
+
+NAP has no exit (junction) numbers, so they came from the OpenStreetMap `highway=motorway_junction` nodes (`ref`,
+`name`; ODbL – credited in Névjegy while shown). `osm/csomopontok.json` is a raw Overpass Turbo export kept in the repo;
+the query and how to refresh it are in the header of `csomopontok.py`, which also puts only these two tables into the
+current index.html (no NAP download).
 Each exit node is snapped to the nearest M road carriageway within 150 m (at motorway–motorway interchanges the road
 whose chainage fits the number wins); rest areas and the weigh station are left out; nodes with the same number on a
 road within 3 km form one interchange, whose centre is put on the road between them. First export: 2026-12-15, 897
