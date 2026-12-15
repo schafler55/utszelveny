@@ -14,7 +14,7 @@ Fotóidra ráírja a helyet és az időt, a méréseidet pedig elnevezheted és 
 Böngészőben és Android-alkalmazásként is fut. Az úthálózati adatok a készüléken vannak, így a szelvényezés internet
 nélkül is működik. Csak a térkép alapréteghez kell internetkapcsolat.
 
-**Verzió:** V1.5.3.1 · [Változásnapló](CHANGELOG.md) · © 2026 Szászi Dániel · Licenc: GPL-3.0
+**Verzió:** V1.6.0 · [Változásnapló](CHANGELOG.md) · © 2026 Szászi Dániel · Licenc: GPL-3.0
 
 ## Funkciók
 
@@ -39,7 +39,7 @@ vagy műholdkép. Északkal felfelé vagy menetirány szerint forgatva. Koppint�
 
 ### Keresés
 Útszám és kilométerszelvény (km+m) megadásával megkeresi a pontot a térképen, kezdő és záró szelvénnyel pedig
-a teljes útszakaszt (úton mért és szelvény szerinti hosszal, megyével, kezelővel). Nem létező szelvénynél a legközelebbit mutatja.
+a teljes útszakaszt (úton mért és szelvény szerinti hosszal, megyével, kezelővel). Csak útszámot megadva az egész utat mutatja. Nem létező szelvénynél a legközelebbit mutatja.
 Koordináta módban WGS84 vagy EOV koordinátát (beírva vagy beillesztve, a saját GNSS-pozíció egy gombbal) a legközelebbi országos út szelvényéhez köt – pontként vagy két ponttal szakaszként; ezek a keresések limezöld színűek.
 A keresések elmenthetők és elnevezhetők, egyenként kapcsolóval jeleníthetők meg a térképen. Az alkalmazás minden koordinátája hosszú nyomással vágólapra másolható.
 
@@ -93,7 +93,7 @@ Koordináták: WGS84 (alapértelmezett) vagy EOV.
   Ezzel a mentett mérések és keresések is törlődnek, ezért előtte érdemes CSV-be menteni őket.
 - **Frissítések:** indításkor az alkalmazás megnézi, megjelent-e új stabil verzió (kézzel is: Névjegy → Frissítések → Ellenőrzés).
   A webalkalmazás a „Frissítés” gombra azonnal, a „Később” után a következő indításkor tölti be az új verziót.
-  Az Android alkalmazás a „Frissítés” gombra megnyitja az új APK letöltését; a letöltött fájlt megnyitva az Android a meglévő alkalmazásra telepíti. Egy verzió ki is hagyható.
+  Az Android alkalmazás a „Frissítés” gombra megnyitja az új APK letöltését; a letöltött fájlt megnyitva az Android a meglévő alkalmazásra telepíti.
   A mentett mérések, keresések és beállítások frissítéskor megmaradnak.
   A fejlesztői változat (https://utszelveny.hu/dev/ és az „ÚtSzelvény DEV” APK) ugyanígy a `main` ág új verzióira figyel; a tesztváltozatokban nincs frissítéskeresés.
 
