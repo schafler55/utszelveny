@@ -13,6 +13,12 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.5.4.1] – 2026-12-15
+Kiadatlan.
+- **Térképi alapréteg, egyszerre kevesebb letöltés:** az alkalmazás saját várósorból tölti a csempéket: az OpenStreetMap-ből egyszerre legfeljebb 6, a műholdképből (Esri) 12 töltődik. Eddig nagy, széles képernyőn (pl. ultraszéles monitoron) egyszerre kérte az összeset, ettől az OpenStreetMap lelassult, és a térkép csíkosan töltődött be.
+- **Mindig a térkép közepétől:** a sorban következő csempe mindig a térkép jelenlegi közepéhez legközelebbi; a sor minden mozdításkor újrarendeződik. Eddig nagyítás után elmozdítva a térképet a csempék még a nagyítás helyétől (a térkép egyik széléről) töltődtek tovább.
+- **Elakadt letöltés:** a 15 másodperc alatt be nem töltődött csempét az alkalmazás sikertelennek veszi, és újra kéri.
+
 ## [1.5.4.0] – 2026-12-15
 Kiadatlan.
 - **Gyorsabb, megbízhatóbb térképi alapréteg:** a térkép közepéhez legközelebbi csempék töltődnek be először, és csak utána a szélek felé esők (eddig balról jobbra, soronként, így a térkép közepe és alja jött utoljára).
