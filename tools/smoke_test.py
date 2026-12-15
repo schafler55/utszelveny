@@ -492,6 +492,10 @@ async def road_filter(b, url):
         await expect(await pg.evaluate("mapFM!==null&&fltStats().len>3e5&&fltStats().len<5e5"), "Solti mérnökség should be about 400 km")
         await expect(await pg.evaluate("(()=>{const c=$('fltChip').getBoundingClientRect(),b=document.querySelector('.mapbtns').getBoundingClientRect();return c.bottom<=b.top||c.right<=b.left})()"),
                      "the filter chip should not cover the map buttons")
+        await expect(await pg.evaluate("(()=>{const c=$('fltChip').getBoundingClientRect(),m=$('mapView').getBoundingClientRect();return Math.abs((c.left-m.left)-(m.right-c.right))<=1})()"),
+                     "the filter chip should be centred")
+        await expect(await pg.evaluate("(()=>{const a=$('attrib').getBoundingClientRect(),s=$('scalebar').getBoundingClientRect();return Math.abs(a.top-s.top)<=.5&&Math.abs(a.height-s.height)<=1})()"),
+                     "the scale and the attribution should have the same top and height")
         await pg.evaluate("fltApply(['i:3']);fltToggle('m:Solti mérnökség')")
         await expect(await pg.evaluate("S.flt.length===4&&!S.flt.includes('i:3')&&!S.flt.includes('m:Solti mérnökség')"), "unticking a mérnökség of a ticked igazgatóság should keep its other mérnökségek")
         await pg.click("#fltOff")

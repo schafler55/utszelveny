@@ -13,6 +13,11 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.5.3.1] – 2026-12-15
+Kiadatlan.
+- **Térkép teteje:** a méretarány (Z · km) és a térképforrás (© OpenStreetMap…) buborék azonos magasságú, egy vonalban áll, egyforma betűvel és lekerekítéssel; a térképforrás egy sorban marad (ha nem fér ki, „…”-tal rövidül).
+- **Úthálózat szűrése, címke:** középre igazítva, a szövegéhez igazodó szélességgel, két oldalt legalább 56 px szabadon (hosszú névnél „…”).
+
 ## [1.5.3.0] – 2026-12-14
 Kiadatlan.
 - **Úthálózat szűrése, címke a térképen:** kisebb, és telefonon a térképgombok előtt véget ér; amíg szűrés van, a térképgombok a címke alatt maradnak (kis képernyőn és nagy betűmérettel – OnePlus 5 – a címke eddig rácsúszott az északra forgatás gombjára).
