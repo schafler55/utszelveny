@@ -13,6 +13,13 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.5.4.0] – 2026-12-15
+Kiadatlan.
+- **Gyorsabb, megbízhatóbb térképi alapréteg:** a térkép közepéhez legközelebbi csempék töltődnek be először, és csak utána a szélek felé esők (eddig balról jobbra, soronként, így a térkép közepe és alja jött utoljára).
+- **Sikertelen csempék újratöltése:** ha egy csempe nem töltődik be (pl. az OpenStreetMap épp nem szolgálja ki, vagy megszakad a mobilnet), az alkalmazás 2, majd 6 másodperc múlva újra kéri, és újra, amikor a telefon ismét online. Eddig az ilyen csempe üres maradt, amíg ki-be nem nagyítottál.
+- **Elavult letöltések leállítása:** a képernyőről már lekerült, még töltődő csempék letöltése leáll, így gyors görgetés vagy több nagyítási szinten át tartó nagyítás után a látható csempéknek nem kell a feleslegesekre várniuk.
+- **Nagyításkor nem villan üresre a térkép:** az előző nagyítási szint betöltött csempéi (nagyítva vagy kicsinyítve) a helyükön maradnak, amíg az új szint csempéi be nem töltődnek (legfeljebb 3 szint különbségig).
+
 ## [1.5.3.7] – 2026-12-15
 Kiadatlan.
 - **Csomópontszámok kikapcsolva:** a Street View képeivel összevetve az OpenStreetMap csomópontszámai nem egyeznek elég jól a táblákkal, ezért a funkció nem látszik: nincs térképi réteg, kapcsoló, Térképrétegek sor, Szelvény adatai „Csomópont” rész és Névjegy sor, és az adat sincs az alkalmazásban. A kód megmaradt, ha később pontos adat lesz, újra bekapcsolható.
