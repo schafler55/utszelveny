@@ -13,6 +13,11 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.5.3.4] – 2026-12-15
+Kiadatlan.
+- **Méretarány a térképen:** a vonala legfeljebb 120 képpont hosszú (eddig a térkép szélességének negyede, ami széles számítógépes ablakban nagyon hosszú volt). Telefonon nem változik.
+- **README:** két új kép a Térkép részben: az asztali nézet (Dunakanyar, a 11-es út egy szakasza, mentett keresések és mérés, kattintott pont) és az Úthálózat szűrése (Solti mérnökség, Térképrétegek buborék).
+
 ## [1.5.3.3] – 2026-12-15
 Kiadatlan.
 - **Térkép teteje:** a méretarány és a térképforrás buborék kisebb (kisebb betű, kisebb belső margó és lekerekítés), alacsonyabb (kb. 29 helyett 22 képpont), továbbra is egyforma magas és egy vonalban áll. Az Úthálózat szűrése címkéje ennyivel feljebb került.

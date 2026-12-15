@@ -426,6 +426,7 @@ async def mouse_map(b, url):
         await expect(await pg.evaluate("S.km0Hide!==false&&!$('swKm0').classList.contains('on')"), "Nullás szelvények megjelenítése should be off by default")
         await expect(await pg.evaluate("document.querySelector('[data-tx=\"settings.grp_tap\"]').textContent==='Kattintás'&&/egérmutató/.test(document.querySelector('[data-tx=\"settings.map_snap_note\"]').textContent)"),
                      "desktop settings should say Kattintás / egérmutató, not Koppintás / ujjad")
+        await expect(await pg.evaluate("parseFloat(document.querySelector('#scalebar i').style.width)<=120"), "the scale bar should be at most 120 px on a wide window")
         await pg.keyboard.press("Escape")
         await wait_js(pg, "!$('sheet').classList.contains('on')")
         # 90 % by default; Keresés + Mérés a térképen fold up under the Keresés title, remembered
