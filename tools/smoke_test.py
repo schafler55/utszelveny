@@ -9,7 +9,8 @@ fake camera, and fails on any JavaScript error or missing text. It also checks t
 the running-measurement buttons, the map without CanvasRenderingContext2D.roundRect (older phones), "GNSS off"
 surviving a restart, the Firefox note's "Megértettem" button, a tap right after a flick (real touch events), and the
 computer browser parts (start on Térkép, the mouse tag and the right-click menu on the map, the desktop layout) and
-Úthálózat szűrése (the road network filter) and the order of the Pozíció cards (dragged in Beállítások). Requests to other servers (map tiles, GitHub) are
+Úthálózat szűrése (the road network filter), the order of the Pozíció cards (dragged in Beállítások) and the motorway exit
+numbers (map layer, Szelvény adatai, Névjegy credit). Requests to other servers (map tiles, GitHub) are
 blocked, so the test never loads OpenStreetMap tiles.
 """
 import asyncio
@@ -418,11 +419,11 @@ async def mouse_map(b, url):
         await expect(await pg.evaluate("!!tapSel&&!!document.querySelector('#mapInfo .tapi')"), "a right click should select the place too")
         await pg.keyboard.press("Escape")
         await expect(await pg.evaluate("document.querySelector('.sctl>.mtitle').textContent==='Keresés és mérés'"), "the title should be Keresés és mérés")
-        # Beállítások: no Pozíció / Fotó / HUD tabs, no GNSS group; Nullás szelvények megjelenítése off = km0Hide on
+        # Beállítások: no Pozíció / Fotó / HUD tabs, of the GNSS group only Kerékpárutak kihagyása; Nullás szelvények megjelenítése off = km0Hide on
         await pg.click("#gearBtn")
         await pg.wait_for_selector("#sheet.on")
-        await expect(await pg.evaluate("['pos','foto','hud'].every(t=>getComputedStyle(document.querySelector(`#stabs button[data-t=${t}]`)).display==='none')&&getComputedStyle($('gpsToggle').closest('.sgrp')).display==='none'"),
-                     "Pozíció / Fotó / HUD tabs or the GNSS group still shown")
+        await expect(await pg.evaluate("['pos','foto','hud'].every(t=>getComputedStyle(document.querySelector(`#stabs button[data-t=${t}]`)).display==='none')&&getComputedStyle($('gpsToggle').closest('.opt')).display==='none'&&getComputedStyle($('swWake').closest('.opt')).display==='none'&&getComputedStyle($('swBike').closest('.opt')).display!=='none'"),
+                     "Pozíció / Fotó / HUD tabs or GNSS settings still shown, or Kerékpárutak kihagyása hidden")
         await expect(await pg.evaluate("S.km0Hide!==false&&!$('swKm0').classList.contains('on')"), "Nullás szelvények megjelenítése should be off by default")
         await expect(await pg.evaluate("document.querySelector('[data-tx=\"settings.grp_tap\"]').textContent==='Kattintás'&&/egérmutató/.test(document.querySelector('[data-tx=\"settings.map_snap_note\"]').textContent)"),
                      "desktop settings should say Kattintás / egérmutató, not Koppintás / ujjad")
@@ -607,6 +608,43 @@ async def card_order(b, url):
     await ctx.close()
 
 
+async def exit_numbers(b, url):
+    """Csomópontszámok: off by default; switched on, the signs at Szárliget (M1, exit 48) sit on the road line from Z14 and
+    there is one per interchange further out; Szelvény adatai lists the interchange within 1.5 km (without a credit line)
+    and nothing far from motorways; the OpenStreetMap credit is in Névjegy."""
+    ctx, pg = await new_page(b, url)
+
+    async def run():
+        await boot(pg, url)
+        await expect(await pg.evaluate("jnLoad().length>250&&S.mapJn===false&&!$('swMapJn').classList.contains('on')&&$('jnZBox').style.display==='none'"),
+                     "the exit numbers should be loaded and the layer off by default")
+        await pg.click("#nMap")
+        await pg.click("#gearBtn")
+        await pg.click('#stabs button[data-t="map"]')
+        await pg.click("#swMapJn")
+        await expect(await pg.evaluate("S.mapJn===true&&$('jnZBox').style.display===''&&jnZoom()===14"), "the switch should turn the layer on (from Z14)")
+        await pg.click("#closeSheet")
+        shown = """((lat,lon,z)=>{follow=false;const m=toM(lat,lon);mX=m.x;mY=m.y;mS=zToS(z);drawMap();
+          return jnShown.length})"""
+        await expect(await pg.evaluate(f"({shown})(47.5317,18.5024,14.2)") >= 2, "both exit 48 signs should show at Z14")
+        await expect(await pg.evaluate(f"({shown})(47.5317,18.5024,12.5)") == 0, "no exit numbers below the slider's zoom")
+        await pg.evaluate("S.jnZ=11")
+        await expect(await pg.evaluate(f"({shown})(47.5317,18.5024,12.5)") == 1, "one sign per interchange when zoomed out")
+        await expect(await pg.evaluate("""(()=>{const g=JN.find(g=>ROADS[g.r].num==='M1'&&g.ref==='48');
+          return g&&g.x.length===2&&[g,...g.x].every(p=>candidates(p.E,p.N,3).some(c=>ROADS[segRoad[c.s]].num==='M1'))})()"""),
+                     "the exit 48 points should be on the M1 line")
+        info = """((r,v,pk)=>{const h=srchPoint(roadFind(r),v,pk).hits[0],p=pointAt(h.s,h.along),ll=EOV.inv(p.E,p.N);
+          return sectionInfoHTML({s:h.s,ch:chainage(h.s,h.along),E:p.E,N:p.N,lat:ll.lat,lon:ll.lon})})"""
+        h = await pg.evaluate(f"({info})('M1',470290,1)")
+        await expect("<h4>Csomópont</h4>" in h and ">48</b>" in h and "Szárliget" in h and "OpenStreetMap" not in h,
+                     "Szelvény adatai should list exit 48 Szárliget (no credit line there)")
+        await expect("<h4>Csomópont</h4>" not in await pg.evaluate(f"({info})('71',100000,0)"), "no Csomópont section far from motorways")
+        await expect(await pg.evaluate("/Csomópontszámok.*OpenStreetMap/.test(document.querySelector('[data-tx=\"about.attr_jn\"]').textContent)"),
+                     "Névjegy should credit OpenStreetMap for the exit numbers")
+    await step("motorway exit numbers (layer, Szelvény adatai, Névjegy)", run())
+    await ctx.close()
+
+
 async def main():
     url = serve()
     async with async_playwright() as p:
@@ -621,6 +659,7 @@ async def main():
         await road_filter(b, url)
         await town_sign(b, url)
         await card_order(b, url)
+        await exit_numbers(b, url)
         await b.close()
     for e in ERRORS:
         print("ERROR ", e)

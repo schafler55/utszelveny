@@ -13,6 +13,15 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.5.3.6] – 2026-12-15
+Kiadatlan.
+- **Csomópontszámok a térképen:** a gyorsforgalmi utak csomópontjainak száma (kijáratszám, mint a táblákon, pl. „48” Szárligetnél) kis kék táblaként az út vonalán, ott, ahol a kijárat leválik a pályáról – irányonként egy. Ha a nagyítási szint csúszkáját Z14 alá állítod, kisebb nagyításnál csomópontonként egy tábla látszik a csomópont közepén. Beállítások → Térkép → „Csomópontszámok megjelenítése”, alapból kikapcsolva, Z14-től (a nagyítási szint állítható); számítógépen a Térképrétegek között is. A táblára koppintás ugyanaz, mint bárhol a térképen. Az adat az OpenStreetMapből származik (a NAP-ban nincs ilyen adat): 300 csomópont.
+- **Szelvény adatai:** új „Csomópont” rész, ha 1,5 km-en belül van gyorsforgalmi csomópont (a térképi réteg kapcsolójától függetlenül): a csomópontszám táblája, a táblák szövege (az OSM név), a távolság (vagy ITT), az út és a csomópont közepének szelvénye.
+- **Névjegy:** az adatforrásoknál új sor: „Csomópontszámok (kijáratszámok) és nevük: © OpenStreetMap közreműködők, ODbL”.
+- **Számítógépen:** a Beállítások → Általános fülön ismét ott van a „Kerékpárutak kihagyása” kapcsoló (az Útkiválasztás csoportban; kattintáskor az út melletti kerékpárút nem veszi át a pontot). A GNSS többi beállítása továbbra is rejtve.
+- **Adatépítés:** új `tools/adat/csomopontok.py` és `tools/adat/osm/csomopontok.json` (Overpass Turbo export); a `build.py` minden építéskor elkészíti a csomópontszámokat, és külön is frissíthetők NAP-letöltés nélkül.
+- **README:** a Térkép résznél a csomópontszámok, az adatforrásoknál az OSM sor, az Ismert korlátoknál a csomópontszámok pontossága.
+
 ## [1.5.3.5] – 2026-12-15
 Kiadatlan.
 - **A Pozíció oldal kártyáinak sorrendje:** a főcsempe alatti kártyák (Sebességkorlát, Hidak, Tehergépjármű, GNSS, Kezelő) sorrendje a Beállítások → Pozíció fülön módosítható: a kapcsolók sorai a bal szélükön lévő fogantyúval (⋮⋮) a helyükre húzhatók (billentyűzettel a fogantyún a fel / le nyíllal). A fő kártya mindig felül marad, a kapcsolók ugyanúgy működnek. Módosított sorrendnél „Alapértelmezett sorrend” gomb állítja vissza az eredetit. A csoport új neve „Kártyák a Pozíció oldalon” (eddig „Megjelenített részek”).

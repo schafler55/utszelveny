@@ -23,7 +23,17 @@ def counts(D):
             "speed limits": n("spd", 7),
             "built-up sections": n("szk", 5), "bridges": len(D["br"]), "truck restrictions": len(D["tr"]),
             "lanes": n("sav", 5), "pavement": n("bur", 6), "traffic": n("anf", 5), "one-way": n("egy", 5),
-            "identification points": len(D.get("cspk", [])), "bus stops": n("bm", 8), "town names": n("tel", 5)}
+            "identification points": len(D.get("cspk", [])), "bus stops": n("bm", 8), "town names": n("tel", 5),
+            "exit numbers": jn_count(D.get("jn", []))}
+
+
+def jn_count(jn):
+    """interchanges in the jn table (csomopontok.py): 6 values each, then 5 per exit node"""
+    n = k = 0
+    while k < len(jn):
+        n += 1
+        k += 6 + jn[k + 5] * 5
+    return n
 
 
 def check(D, old=None):

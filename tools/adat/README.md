@@ -11,7 +11,8 @@ python3 tools/adat/apptest.py <old index.html> <new index.html>                 
 ```
 
 `build.py`, `compare.py` and `check.py` need only the Python 3 standard library. `apptest.py` needs
-`pip install playwright` and Chrome. `osm/telepulesek_keszit.py` needs `pip install shapely`.
+`pip install playwright` and Chrome. `osm/telepulesek_keszit.py` needs `pip install shapely`. `csomopontok.py` needs only
+the standard library.
 
 ## Rules
 
@@ -49,6 +50,7 @@ python3 tools/adat/apptest.py <old index.html> <new index.html>                 
 | Közúti azonosító pontok (`csp`) | `csp`, `cspk` |
 | Egyirányú útpályák (`irany`) | `egy` |
 | Autóbusz megállóhelyek (`megallo`) | `bm`, `bmn`, `bmt` |
+| OpenStreetMap exit nodes (`osm/csomopontok.json`, not NAP) | `jn`, `jnn` (`csomopontok.py`) |
 
 ## How the tables are made
 
@@ -88,6 +90,17 @@ python3 tools/adat/apptest.py <old index.html> <new index.html>                 
 `osm/telepulesek.json` (OpenStreetMap, ODbL – credited in Névjegy) is kept in the repo and refreshed by hand
 about once a year with `osm/telepulesek_keszit.py` (geometry: geoBoundaries HUN ADM3, names: geoHungary; see
 the script's header for the download links).
+
+## Motorway exit numbers (`osm/csomopontok.json`)
+
+NAP has no exit (junction) numbers, so they come from the OpenStreetMap `highway=motorway_junction` nodes (`ref`,
+`name`; ODbL – credited in Névjegy). `osm/csomopontok.json` is a raw Overpass Turbo export kept in the repo; the query
+and how to refresh it are in the header of `csomopontok.py`. build.py makes `jn` / `jnn` from it on every build;
+`python3 tools/adat/csomopontok.py` refreshes only these two tables in the current index.html (no NAP download).
+Each exit node is snapped to the nearest M road carriageway within 150 m (at motorway–motorway interchanges the road
+whose chainage fits the number wins); rest areas and the weigh station are left out; nodes with the same number on a
+road within 3 km form one interchange, whose centre is put on the road between them. First export: 2026-12-15, 897
+nodes → 300 interchanges, 580 exit nodes.
 
 ## Baseline (2026-11-24)
 

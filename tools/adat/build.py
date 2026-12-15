@@ -13,7 +13,8 @@ Usage:
   the build with an error and leaves index.html untouched.
 * The files are recognised by the WFS layer name in their feature ids (see layers.json); file names don't matter.
 
-The town names on built-up (átkelési) sections come from tools/adat/osm/telepulesek.json (OpenStreetMap, ODbL).
+The town names on built-up (átkelési) sections come from tools/adat/osm/telepulesek.json and the motorway exit numbers
+from tools/adat/osm/csomopontok.json (both OpenStreetMap, ODbL; see csomopontok.py).
 """
 import argparse, collections, datetime, json, os, re, sys
 
@@ -22,6 +23,7 @@ sys.path.insert(0, HERE)
 from geo import (cval, plen, simplify, project, point_at, encode, decode, chainage, along_at, in_ring)  # noqa: E402
 from napdata import DataError, manifest, find_layers, load_layer  # noqa: E402
 from check import check  # noqa: E402
+from csomopontok import junctions  # noqa: E402
 
 TAG = '<script type="application/json" id="roaddata">'
 KUT = {"1": 1, "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8, "9": 9, "K": 10, "P": 11}
@@ -166,7 +168,7 @@ def ranges1(rows):
 
 
 # ---------------------------------------------------------------------------------------------------------------
-def build(folder, osm_path, date=None):
+def build(folder, osm_path, date=None, jn_path=None):
     M = manifest()["layers"]
     paths = find_layers(folder)
     F, INFO = {}, {}
@@ -258,7 +260,7 @@ def build(folder, osm_path, date=None):
         pts = [(round(x), round(y)) for x, y in simplify(flat_pts(f["geometry"]), SIMPLIFY_M)]
         if len(pts) < 2:
             raise DataError(f"segment {p['id']} ({p['kszam']}): fewer than 2 points")
-        raw.append(dict(id=p["id"], p=p, road=str(p["kszam"]).strip(), r=road("halozat", p), pk=int(p["pkod"]),
+        raw.append(dict(id=p["id"], p=p, road=str(p["kszam"]).strip(), r=road("halozat", p), pk=int(p["pkod"]), kut=KUT[p["kutka"]],
                         a=cval(p["kszelv"]), b=cval(p["vszelv"]), pts=pts))
     raw.sort(key=lambda s: (s["r"], s["pk"], s["a"], s["b"], s["id"]))
     for i, s in enumerate(raw):
@@ -478,12 +480,17 @@ def build(folder, osm_path, date=None):
         pe, pn = x[3], x[4]
     D["bm"], D["bmn"], D["bmt"] = bm, bnames, kinds
 
+    # ---------------- motorway exit numbers (OpenStreetMap) ----------------
+    D["jn"], D["jnn"], jn_date = junctions(raw, [x.split("|")[0] for x in D["roads"]],
+                                           jn_path or os.path.join(HERE, "osm", "csomopontok.json"))
+
     # ---------------- what this data was built from ----------------
     ts = sorted(i["timeStamp"] for i in INFO.values() if i.get("timeStamp"))
     D["meta"] = {
         "date": date or (ts[-1][:10] if ts else datetime.date.today().isoformat()),
         "layers": {k: {"n": INFO[k]["features"], "sha": INFO[k]["sha"]} for k in M},
         "osm": json.load(open(osm_path, encoding="utf-8")).get("downloaded", ""),
+        "osm_jn": jn_date,
     }
     for k in M:
         if INFO[k]["new_fields"]:
@@ -613,11 +620,12 @@ def main():
     ap.add_argument("html", nargs="?", default=os.path.join(HERE, "..", "..", "web", "index.html"))
     ap.add_argument("--date", help="data date for Névjegy (default: newest download time of the files)")
     ap.add_argument("--osm", default=os.path.join(HERE, "osm", "telepulesek.json"))
+    ap.add_argument("--jn", default=os.path.join(HERE, "osm", "csomopontok.json"), help="OSM motorway exit nodes")
     ap.add_argument("--json", help="also write the roaddata JSON to this file")
     ap.add_argument("--force", action="store_true", help="write index.html even when a check fails")
     a = ap.parse_args()
     try:
-        D, INFO, warn = build(a.folder, a.osm, a.date)
+        D, INFO, warn = build(a.folder, a.osm, a.date, a.jn)
     except DataError as e:
         sys.exit(f"STOP: {e}")
     s, i, j = read_roaddata(a.html)
