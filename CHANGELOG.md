@@ -13,206 +13,67 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
-## [1.5.4.7] – 2026-12-16
-Kiadatlan.
-- **Térképrétegek (számítógépen), Nullás szelvények ikon:** ugyanaz, mint a Kilométerszelvények ikonja (út, szelvénypont, vonalka), a jobb alsó sarokban egy 0-val.
+## [1.6.0] – 2026-12-16
+Stabil kiadás; az 1.5.0 óta a `main` ágra került változások együtt (a `main` ágon V1.5.0.1–V1.5.4.7 néven; saját ágon készült: [#29](https://github.com/schafler55/utszelveny/pull/29) asztali nézet és úthálózat szűrése).
 
-## [1.5.4.6] – 2026-12-16
-Kiadatlan.
-- **Osztott pályák nyilai:** a Beállítások → Térkép kapcsoló neve „Osztott pályák nyilainak megjelenítése” (a korábbi „… elrejtése” fordítva), alapból kikapcsolva – az autópályák és más osztott pályás utak nyilai továbbra is alapból rejtve vannak, a mentett beállítás nem változik.
-- **Beállítások számítógépen:** a Térkép lap Utak csoportjában az „Utak vonalvastagsága”, az Általános lap Útkiválasztás csoportjában a „Kerékpárutak kihagyása” fölött nincs már felesleges elválasztó vonal (a fölöttük lévő, számítógépen rejtett sorok hagyták ott).
+**Számítógépen (asztali nézet)**
+- **Asztali nézet (számítógépes böngésző egérrel, legalább 900 képpont széles ablak):** az egész ablak a térkép. Nincs alsó menü, Pozíció, Fotó, HUD, követés gomb és iránytű; a térkép mindig északra néz. Keskenyebb ablakban, érintőképernyős eszközön és az Android alkalmazásban minden a régi; az ablak átméretezésekor a két elrendezés között magától vált.
+- **Bal oldali „Keresés és mérés” buborék:** a fejléc (név, verzió, © sor, beállítások), alatta a keresőűrlap (az Útszám / Koordináta és a Pont / Szakasz választó egy sorban), a „Mérés a térképen” gomb és egyetlen „Mentett” rész Mind / Keresések / Mérések szűrővel. A Keresés és a mérés a címre (vagy a nyílra) kattintva összecsukható, az egész buborék a „‹” gombbal kis buborékká csukható össze (keresés, mérés, kinyitás gombokkal); mindkettő állapotát megjegyzi. A megtalált pont vagy szakasz a térkép szabad részébe (a buborék mellé) igazodik.
+- **Szelvény adatai:** a térképi kattintás után a megszokott alsó buborék jelenik meg; az Adatok gomb a térkép alján széles lapon nyitja meg a szelvény adatait, a kártyák több oszlopban. A lap legfeljebb kb. 1000 képpont széles és csak olyan magas, amilyen a tartalma. A térkép feljebb csúszik, hogy a pont a lap fölött látsszon; nyitott lapnál egy újabb kattintás az új pont adatait mutatja.
+- **Térképrétegek gomb:** új, külön gomb az alapréteg-váltó mellett. Buborékban kapcsolhatók az Átkelési szakaszok, Hidak, Buszmegállók, Egyirányú szakaszok, Kilométerszelvények, Nullás szelvények (saját ikonnal: a Kilométerszelvények ikonja egy 0-val) és Kerékpárutak – ugyanazok a kapcsolók, mint a Beállítások → Térkép lapon. A nagyítási határok továbbra is a Beállításokban állíthatók („További térkép beállítások”).
+- **Egérrel a térképen:** az egérmutató mellett kis címke mutatja az alatta lévő út számát és szelvényét (pálya szerint JOBB / BAL címkével), a koppintással azonos módon (a pont illesztése is ugyanúgy). A térképet egérrel a bal gomb mozgatja és kattintja.
+- **Jobb gombos menü a térképen:** a pont útja és szelvénye, alatta Szelvény adatai, Mentés keresésként, Mérés innen (futó mérésnél: Pont hozzáadása a méréshez), Utcakép, Útvonal a Google Térképen, Megosztás (számítógépen a linket a vágólapra másolja), valamint a WGS84 és EOV koordináta másolása. Úthálózaton kívül csak a mérés és a koordináták. A jobb kattintás a pontot is kijelöli, mint a bal (jelölő és alsó buborék); térképi mérés közben nem tesz le pontot. Esc vagy kattintás máshova bezárja. A menü és a címke minden számítógépes böngészőben működik, keskeny ablakban is.
+- **Számítógépes böngészőben a Térkép oldallal indul,** kicsinyítve úgy, hogy az egész ország látszódjon (legfeljebb 8-as nagyítás). A térkép ilyenkor nem követi a saját pozíciót, amíg a követés gombot meg nem nyomod. Megosztott link (`?pont=`, `?szakasz=`) továbbra is a linkben lévő helyet nyitja meg.
+- **Beállítások számítógépen:** nincs Pozíció, Fotó és HUD lap, sem a GNSS csoport (csak a „Kerékpárutak kihagyása” kapcsoló marad meg, az Útkiválasztás csoportban: kattintáskor az út melletti kerékpárút nem veszi át a pontot), az alsó menü elrejtése, a térkép iránya / mozgás követéskor / menet közbeni tábla, az aktuális út kiemelése és a kézi pozíció – ezek számítógépen nem használhatók. A Kezelőfelület mérete alapból 90% (amíg a csúszkát nem állítod át). A Térkép lapon „Kattintás” áll a „Koppintás” helyett, és az egérmutatóról szól a leírás; a térképi mérés tippje is „Kattints…”.
+- **Méretarány:** a vonala legfeljebb 120 képpont hosszú (eddig a térkép szélességének negyede, ami széles ablakban nagyon hosszú volt). Telefonon nem változik.
 
-## [1.5.4.5] – 2026-12-16
-Kiadatlan.
-- **Kis kijelzőn sem takarja az alsó buborék a saját pozíciót:** menetirányba forduló, követő térképen a saját pozíció a térkép magasságának 64%-ánál áll. Alacsony kijelzőn és nagy rendszer-betűmérettel (pl. OnePlus 5) az alsó buborék ennél magasabbra ért, és eltakarta a pozíciót. Mostantól a pozíció legalább 40 képponttal a buborék fölött marad.
+**Úthálózat szűrése (új)**
+- **Beállítások → Térkép → Úthálózat szűrése:** a térképen csak a kiválasztott kezelő vállalat, megyei igazgatóság vagy mérnökség útjai látszanak teljes színnel, útszám-táblákkal, kilométerszelvényekkel, hidakkal és átkelési szakaszokkal – például csak az MKIF, az A-WAY vagy a Solti mérnökség útjai. A többi út vékony, halvány vonal marad, és továbbra is rá lehet koppintani. A választó fa szerkezetű (kezelő › megyei igazgatóság › mérnökség), mindegyik mellett a hosszával, és név szerint kereshető; több egység is kiválasztható. A „Mutasd a térképen” gomb a kiválasztott hálózatra közelít. Egy 4000 km-nél rövidebb kiválasztott hálózat 4–5 jegyű útjai kicsinyítve is látszanak. Telefonon és számítógépen ugyanígy működik, és újraindítás után is megmarad.
+- **Címke a térképen:** amíg szűrés van, a térkép tetején középen kis címke mutatja a nevét, hosszát, útjainak számát és a felette álló egységet, Ráközelítés és kikapcsoló gombbal; a címkére koppintva a választó nyílik meg. A térképgombok a címke alatt maradnak.
+- **Hidak:** a kiválasztott hálózatot keresztező hidak is látszanak (pl. A-WAY szűrésnél a 4608-as utat az M5 fölött átvezető híd), és az a híd is, amely a nem kiválasztott út fölött a kiválasztott utat viszi át. A nem kiválasztott út darabja a hídon halvány marad.
+- A „Halványan / Elrejtve” választó (a többi út teljes elrejtése) elkészült, de egyelőre ki van kapcsolva a kódban (`FLT_HIDE`): a többi út mindig halványan látszik.
 
-## [1.5.4.4] – 2026-12-16
-Kiadatlan.
+**Térképi alapréteg betöltése**
+- **Mindig a térkép közepétől:** az alkalmazás saját várósorból tölti a csempéket, mindig a térkép jelenlegi közepéhez legközelebbit kéri először; a sor minden mozdításkor újrarendeződik. Eddig balról jobbra, soronként töltődtek (a térkép közepe és alja jött utoljára), és nagyítás után elmozdítva a térképet még a nagyítás helyétől töltődtek tovább.
+- **Egyszerre kevesebb letöltés:** az OpenStreetMap-ből egyszerre legfeljebb 6, a műholdképből (Esri) 12 csempe töltődik. Eddig nagy, széles képernyőn (pl. ultraszéles monitoron) egyszerre kérte az összeset, ettől az OpenStreetMap lelassult, és a térkép csíkosan töltődött be.
+- **Sikertelen csempék újratöltése:** ha egy csempe nem töltődik be (pl. az OpenStreetMap épp nem szolgálja ki, vagy megszakad a mobilnet), az alkalmazás 2, majd 6 másodperc múlva újra kéri, és újra, amikor a telefon ismét online; a 15 másodperc alatt be nem töltődött csempét is újra kéri. Eddig az ilyen csempe üres maradt, amíg ki-be nem nagyítottál.
+- **Elavult letöltések leállítása:** a képernyőről már lekerült csempék letöltése leáll (vagy el sem indul), így gyors görgetés vagy több nagyítási szinten át tartó nagyítás után a látható csempéknek nem kell a feleslegesekre várniuk.
+- **Nagyításkor nem villan üresre a térkép:** az előző nagyítási szint betöltött csempéi (nagyítva vagy kicsinyítve) a helyükön maradnak, amíg az új szint csempéi be nem töltődnek (legfeljebb 3 szint különbségig). A csempék töltődés közben is látszanak, a még várakozók helyén pedig nincs szürke rács.
+
+**Térkép**
 - **Nem rángatózik a menetirányba forduló térkép:** a GNSS által adott irány helymeghatározásonként néhány fokot ingadozik, és a térkép eddig minden új helyadatnál (kb. másodpercenként) gyorsan ráfordult, így egyenes úton is rángott. Mostantól a 8°-nál kisebb irányváltozásokat lassan, kb. 1,2 másodperc alatt követi, a valódi kanyarodást továbbra is gyorsan (a „Mozgás követéskor: Sima” beállítással).
+- **Kis kijelzőn sem takarja az alsó buborék a saját pozíciót:** menetirányba forduló, követő térképen a saját pozíció a térkép magasságának 64%-ánál áll, de mostantól legalább 40 képponttal az alsó buborék fölött marad. Alacsony kijelzőn és nagy rendszer-betűmérettel (pl. OnePlus 5) eddig a buborék eltakarta.
+- **Nullás szelvények:** a kapcsoló neve „Nullás szelvények megjelenítése” (a korábbi „nullás szelvények elrejtése” fordítva), alapból kikapcsolva – a 0 km jelölések továbbra is alapból rejtve vannak, a mentett beállítás nem változik.
+- **Osztott pályák nyilai:** a kapcsoló neve „Osztott pályák nyilainak megjelenítése” (a korábbi „… elrejtése” fordítva), alapból kikapcsolva – az autópályák és más osztott pályás utak nyilai továbbra is alapból rejtve vannak, a mentett beállítás nem változik.
+- **Új koppintási jelölő:** a koppintott pontot vastagabb, kétszínű gyűrű jelöli halvány kitöltéssel és narancssárga középponttal (sötét és műholdas térképen fehér gyűrű sötét szegéllyel, világos szürke térképen sötét gyűrű fehér szegéllyel), így minden alaprétegen és kicsinyítve is jól látszik. A narancssárgát a térképen más (út, keresés, mérés) nem használja.
+- **Útszámtáblák egységesítése:** mindenhol ugyanaz a tábla látszik: a képernyőkön, a térképen, a fotóbélyegzőn és a HUD-on. A pajzs alakú tábla felső sarkai és alsó csúcsa hegyesek, az alsó oldalsó sarkai lekerekítettek, az alja laposabb. A térképen a táblák nem nyúlnak meg a szám hosszával; a 4–5 jegyű utak fehér táblája a térképen, a fotóbélyegzőn és a HUD-on is a képernyőn látható, szélesebb formát kapta, teljes méretű számmal.
+- **Árnyék a táblákon:** minden tábla lágy vetett árnyékot kapott (útszámtáblák, sebességkorlátozás, tehergépjármű-korlátozások, településnév-tábla), a képernyőkön és a térképen is; a sebesség- és tehergépjármű-táblák vékony szürke körvonala helyett is ez jelzi a tábla szélét világos háttéren. Kivétel a Pozíció oldal fő kártyájának útszámtáblája: az lapos, árnyék nélkül. A térképre a táblák előre megrajzolt képként kerülnek, így a sok tábla telefonon sem lassítja a rajzolást.
+- **Útszámtáblák a térképen:** kicsit kisebbek (kb. 10 %-kal), és egy úton kicsit sűrűbben követik egymást (ugyanaz az útszám 150 helyett 120 képpont távolságra is megjelenhet); a 4–5 jegyű utak táblája már a Z11,5 nagyítástól látszik (eddig a Z12-től). Görgetéskor a táblák a térképpel együtt csúsznak be és ki a képernyő szélén, és a térképgombok, az alsó buborék, a méretarány és a forrásmegjelölés alá is becsúsznak, ahelyett hogy hirtelen eltűnnének és felbukkannának.
+- **Térkép teteje:** a méretarány (Z · km) és a térképforrás (© OpenStreetMap…) buborék kisebb és alacsonyabb (kb. 29 helyett 22 képpont), azonos magasságú, egy vonalban áll, egyforma betűvel és lekerekítéssel; a térképforrás egy sorban marad (ha nem fér ki, „…”-tal rövidül).
+- **Térképgombok két oszlopban (alacsony térkép, kis kijelző):** a két oszlop egyforma magas. Az összekapcsolt nagyítás (+ / −) gomb pontosan olyan magas, mint mellette az iránytű és a mérés gomb együtt, a követés gomb pedig egy vonalban van az alapréteg gombbal.
+- **Sebességkorlát- és helységnévtábla a térképen (vezetés közben):** ismét közvetlenül az alsó buborék fölött áll, a buborékkal együtt mozog. Ahol a gombok két oszlopban állnak, a tábla keskenyebb, hogy ne érjen alájuk.
 
-## [1.5.4.3] – 2026-12-15
-Kiadatlan.
-- **A csempék töltődés közben is látszanak:** az 1.5.4.2 óta a csempe csak teljesen betöltve jelent meg. Mostantól a letöltése kezdetétől látszik, így a részben betöltött csempe is kirajzolódik, mint korábban. Rejtve csak a sorban még várakozó és az újrapróbálásra váró csempe marad, ezért a szürke rács továbbra sem látszik.
+**Keresés**
+- **Pont mód csak útszámmal:** ha a szelvény üres, a teljes utat keresi meg és emeli ki a térképen, mint a Szakasz keresés üres kezdő- és végszelvénnyel (eddig hibaüzenet jött). A szelvény mező mellett: „– üresen: az egész út”.
+- **Címke a térképen (Keresés):** alapból „Név”. Akinél már el van mentve a beállítás, annál marad a mentett érték.
+- **Mentett keresés elrejtése / megjelenítése:** a térkép azonnal frissül, nem kell hozzá elmozdítani.
 
-## [1.5.4.2] – 2026-12-15
-Kiadatlan.
-- **Nincs rács a töltődő térképen:** a még be nem töltődött csempék helyén a böngésző (Chrome, Firefox, LibreWolf) vékony szürke keretet rajzolt, így a sorban várakozó csempék rácsot mutattak. A csempe mostantól csak a betöltése után jelenik meg.
-
-## [1.5.4.1] – 2026-12-15
-Kiadatlan.
-- **Térképi alapréteg, egyszerre kevesebb letöltés:** az alkalmazás saját várósorból tölti a csempéket: az OpenStreetMap-ből egyszerre legfeljebb 6, a műholdképből (Esri) 12 töltődik. Eddig nagy, széles képernyőn (pl. ultraszéles monitoron) egyszerre kérte az összeset, ettől az OpenStreetMap lelassult, és a térkép csíkosan töltődött be.
-- **Mindig a térkép közepétől:** a sorban következő csempe mindig a térkép jelenlegi közepéhez legközelebbi; a sor minden mozdításkor újrarendeződik. Eddig nagyítás után elmozdítva a térképet a csempék még a nagyítás helyétől (a térkép egyik széléről) töltődtek tovább.
-- **Elakadt letöltés:** a 15 másodperc alatt be nem töltődött csempét az alkalmazás sikertelennek veszi, és újra kéri.
-
-## [1.5.4.0] – 2026-12-15
-Kiadatlan.
-- **Gyorsabb, megbízhatóbb térképi alapréteg:** a térkép közepéhez legközelebbi csempék töltődnek be először, és csak utána a szélek felé esők (eddig balról jobbra, soronként, így a térkép közepe és alja jött utoljára).
-- **Sikertelen csempék újratöltése:** ha egy csempe nem töltődik be (pl. az OpenStreetMap épp nem szolgálja ki, vagy megszakad a mobilnet), az alkalmazás 2, majd 6 másodperc múlva újra kéri, és újra, amikor a telefon ismét online. Eddig az ilyen csempe üres maradt, amíg ki-be nem nagyítottál.
-- **Elavult letöltések leállítása:** a képernyőről már lekerült, még töltődő csempék letöltése leáll, így gyors görgetés vagy több nagyítási szinten át tartó nagyítás után a látható csempéknek nem kell a feleslegesekre várniuk.
-- **Nagyításkor nem villan üresre a térkép:** az előző nagyítási szint betöltött csempéi (nagyítva vagy kicsinyítve) a helyükön maradnak, amíg az új szint csempéi be nem töltődnek (legfeljebb 3 szint különbségig).
-
-## [1.5.3.7] – 2026-12-15
-Kiadatlan.
-- **Csomópontszámok kikapcsolva:** a Street View képeivel összevetve az OpenStreetMap csomópontszámai nem egyeznek elég jól a táblákkal, ezért a funkció nem látszik: nincs térképi réteg, kapcsoló, Térképrétegek sor, Szelvény adatai „Csomópont” rész és Névjegy sor, és az adat sincs az alkalmazásban. A kód megmaradt, ha később pontos adat lesz, újra bekapcsolható.
-- **README:** a csomópontszámok említése kikerült (Térkép, adatforrások, Ismert korlátok).
-
-## [1.5.3.6] – 2026-12-15
-Kiadatlan.
-- **Csomópontszámok a térképen:** a gyorsforgalmi utak csomópontjainak száma (kijáratszám, mint a táblákon, pl. „48” Szárligetnél) kis kék táblaként az út vonalán, ott, ahol a kijárat leválik a pályáról – irányonként egy. Ha a nagyítási szint csúszkáját Z14 alá állítod, kisebb nagyításnál csomópontonként egy tábla látszik a csomópont közepén. Beállítások → Térkép → „Csomópontszámok megjelenítése”, alapból kikapcsolva, Z14-től (a nagyítási szint állítható); számítógépen a Térképrétegek között is. A táblára koppintás ugyanaz, mint bárhol a térképen. Az adat az OpenStreetMapből származik (a NAP-ban nincs ilyen adat): 300 csomópont.
-- **Szelvény adatai:** új „Csomópont” rész, ha 1,5 km-en belül van gyorsforgalmi csomópont (a térképi réteg kapcsolójától függetlenül): a csomópontszám táblája, a táblák szövege (az OSM név), a távolság (vagy ITT), az út és a csomópont közepének szelvénye.
-- **Névjegy:** az adatforrásoknál új sor: „Csomópontszámok (kijáratszámok) és nevük: © OpenStreetMap közreműködők, ODbL”.
-- **Számítógépen:** a Beállítások → Általános fülön ismét ott van a „Kerékpárutak kihagyása” kapcsoló (az Útkiválasztás csoportban; kattintáskor az út melletti kerékpárút nem veszi át a pontot). A GNSS többi beállítása továbbra is rejtve.
-- **Adatépítés:** új `tools/adat/csomopontok.py` és `tools/adat/osm/csomopontok.json` (Overpass Turbo export); a `build.py` minden építéskor elkészíti a csomópontszámokat, és külön is frissíthetők NAP-letöltés nélkül.
-- **README:** a Térkép résznél a csomópontszámok, az adatforrásoknál az OSM sor, az Ismert korlátoknál a csomópontszámok pontossága.
-
-## [1.5.3.5] – 2026-12-15
-Kiadatlan.
-- **A Pozíció oldal kártyáinak sorrendje:** a főcsempe alatti kártyák (Sebességkorlát, Hidak, Tehergépjármű, GNSS, Kezelő) sorrendje a Beállítások → Pozíció fülön módosítható: a kapcsolók sorai a bal szélükön lévő fogantyúval (⋮⋮) a helyükre húzhatók (billentyűzettel a fogantyún a fel / le nyíllal). A fő kártya mindig felül marad, a kapcsolók ugyanúgy működnek. Módosított sorrendnél „Alapértelmezett sorrend” gomb állítja vissza az eredetit. A csoport új neve „Kártyák a Pozíció oldalon” (eddig „Megjelenített részek”).
-- **README:** a Pozíció résznél a kártyák kikapcsolása és sorba rendezése.
-
-## [1.5.3.4] – 2026-12-15
-Kiadatlan.
-- **Méretarány a térképen:** a vonala legfeljebb 120 képpont hosszú (eddig a térkép szélességének negyede, ami széles számítógépes ablakban nagyon hosszú volt). Telefonon nem változik.
-- **README:** két új kép a Térkép részben: az asztali nézet (Dunakanyar, a 11-es út egy szakasza, mentett keresések és mérés, kattintott pont) és az Úthálózat szűrése (Solti mérnökség, Térképrétegek buborék).
-
-## [1.5.3.3] – 2026-12-15
-Kiadatlan.
-- **Térkép teteje:** a méretarány és a térképforrás buborék kisebb (kisebb betű, kisebb belső margó és lekerekítés), alacsonyabb (kb. 29 helyett 22 képpont), továbbra is egyforma magas és egy vonalban áll. Az Úthálózat szűrése címkéje ennyivel feljebb került.
-
-## [1.5.3.2] – 2026-12-15
-Kiadatlan.
-- **Asztali nézet, Beállítások → Térkép:** „Kattintás” áll a „Koppintás” helyett, és a leírás az egérmutatóról szól („…az ujjad melletti…” helyett); a térképi mérés tippje és a térkép üres buborékja is „Kattints…”.
-- **Kezdőlap (utszelveny.hu):** az „ÚtSzelvény indítása” gomb alatt „Böngészőben fut, telepítés nélkül – számítógépen is!”; a Térkép kártya az úthálózat szűrését is említi (kezelő, igazgatóság vagy mérnökség szerint).
-- **Android APK fordítása:** ha a Maven Central (ahonnan a fordítás az Android fordítóeszközeit tölti le) letöltés közben elutasítja a GitHub szervereit („429 Too Many Requests”), a fordítás 2, majd 5 perc múlva magától újrapróbálkozik. Az alkalmazásba ebből semmi nem kerül.
-- **README:** a Keresésnél az egész út keresése csak útszámmal; lekerült az elavult „Egy verzió ki is hagyható” mondat.
-
-## [1.5.3.1] – 2026-12-15
-Kiadatlan.
-- **Térkép teteje:** a méretarány (Z · km) és a térképforrás (© OpenStreetMap…) buborék azonos magasságú, egy vonalban áll, egyforma betűvel és lekerekítéssel; a térképforrás egy sorban marad (ha nem fér ki, „…”-tal rövidül).
-- **Úthálózat szűrése, címke:** középre igazítva, a szövegéhez igazodó szélességgel, két oldalt legalább 56 px szabadon (hosszú névnél „…”).
-
-## [1.5.3.0] – 2026-12-14
-Kiadatlan.
-- **Úthálózat szűrése, címke a térképen:** kisebb, és telefonon a térképgombok előtt véget ér; amíg szűrés van, a térképgombok a címke alatt maradnak (kis képernyőn és nagy betűmérettel – OnePlus 5 – a címke eddig rácsúszott az északra forgatás gombjára).
-- **Helységnévtábla a Pozíció sebességkorlát-kártyáján** (és a térkép menet közbeni tábláján): a hosszú településnév mindig kisebb betűvel belefér. Az Android alkalmazásban nagy rendszer-betűmérettel eddig a tábla kilóghatott a kártyából (pl. „Szurdokpüspöki”).
+**Pozíció**
+- **A kártyák sorrendje:** a főcsempe alatti kártyák (Sebességkorlát, Hidak, Tehergépjármű, GNSS, Kezelő) sorrendje a Beállítások → Pozíció → „Kártyák a Pozíció oldalon” csoportban (eddig „Megjelenített részek”) a sorok bal szélén lévő fogantyúval (⋮⋮) húzva módosítható (billentyűzettel a fogantyún a fel / le nyíllal). A fő kártya mindig felül marad, a kapcsolók ugyanúgy működnek; módosított sorrendnél „Alapértelmezett sorrend” gomb állítja vissza az eredetit.
+- **Helységnévtábla a sebességkorlát-kártyán** (és a térkép menet közbeni tábláján): a hosszú településnév mindig kisebb betűvel belefér. Az Android alkalmazásban nagy rendszer-betűmérettel eddig a tábla kilóghatott a kártyából (pl. „Szurdokpüspöki”).
 - **Sebességkorlát-kártya címe:** nagy betűmérettel sem csúszik a GNSS-sebesség buborék alá, mellette tördelődik.
 
-## [1.5.2.10] – 2026-12-14
-Kiadatlan. A `desktop-v2` ág (1.5.2.2–1.5.2.9: asztali nézet csak térképpel, bal oldali Keresés és mérés buborékkal, Térképrétegek gombbal és széles Szelvény adatai lappal; Úthálózat szűrése; Pont keresés csak útszámmal; Nullás szelvények megjelenítése kapcsoló) bekerült a `main` ágba.
-- **Szerzői jogi sor:** ismét mindig „© 2026 Szászi Dániel” (indítókép, Névjegy, az asztali nézet bal oldali buboréka és a kezdőlap lábléce); az új évben sem vált évtartományra (pl. 2026–2027). Az 1.3.2.4-ben bevezetett automatikus évtartomány kikapcsolva.
-
-## [1.5.2.9] – 2026-12-14
-Kiadatlan (a `desktop-v2` ágon készült).
-- **Úthálózat szűrése, hidak:** a kiválasztott hálózatot keresztező hidak szűrés mellett is látszanak – például A-WAY szűrésnél a 4608-as utat az M5 fölött átvezető híd. Megmarad az a híd is, amely a nem kiválasztott út fölött a kiválasztott utat viszi át (pl. az M7 hídja a 8111-es út fölött MKIF szűrésnél). A nem kiválasztott út darabja a hídon halvány marad. Eddig csak a kiválasztott utak saját hídjai látszottak.
-
-## [1.5.2.8] – 2026-12-14
-Kiadatlan (a `desktop-v2` ágon készült).
-- **Úthálózat szűrése (új, Beállítások → Térkép):** a térképen csak a kiválasztott kezelő vállalat, megyei igazgatóság vagy mérnökség útjai látszanak teljes színnel, útszám-táblákkal, kilométerszelvényekkel, hidakkal és átkelési szakaszokkal – például csak az MKIF, az A-WAY vagy a Solti mérnökség útjai. A többi út vékony, halvány vonal marad, és továbbra is rá lehet koppintani. A választó fa szerkezetű (kezelő › megyei igazgatóság › mérnökség), mindegyik mellett a hosszával, és név szerint kereshető; több egység is kiválasztható. A „Mutasd a térképen” gomb a kiválasztott hálózatra közelít. Amíg szűrés van, a térkép tetején címke mutatja a nevét, hosszát és útjainak számát, Ráközelítés és kikapcsoló gombbal; a címkére koppintva a választó nyílik meg. A szűrés újraindítás után is megmarad. Egy 4000 km-nél rövidebb kiválasztott hálózat 4–5 jegyű útjai kicsinyítve is látszanak. Telefonon és számítógépen ugyanígy működik.
-- A „Halványan / Elrejtve” választó (a többi út teljes elrejtése) elkészült, de egyelőre ki van kapcsolva a kódban (`FLT_HIDE`): a többi út mindig halványan látszik.
-- **Asztali nézet, Térképrétegek:** a nullás szelvények sora „Nullás szelvények” néven, saját ikonnal (a Beállításokban továbbra is „Nullás szelvények megjelenítése”).
-
-## [1.5.2.7] – 2026-12-14
-Kiadatlan (a `desktop-v2` ágon készült).
-- **Keresés, Pont mód csak útszámmal:** ha a szelvény üres, a teljes utat keresi meg és emeli ki a térképen, mint a Szakasz keresés üres kezdő- és végszelvénnyel (eddig hibaüzenet jött). A szelvény mező mellett: „– üresen: az egész út”.
-- **Asztali nézet:** a megtalált pont vagy szakasz a térkép szabad részébe (a bal oldali buborék mellé) igazodik, nem kerül alá. A keresés eredménykártyája a keresőűrlap alatt van (eddig fölötte jelent meg).
-
-## [1.5.2.6] – 2026-12-14
-Kiadatlan (a `desktop-v2` ágon készült).
-- **Mentett keresés elrejtése / megjelenítése:** a térkép azonnal frissül, nem kell hozzá elmozdítani.
-- **Asztali nézet:** a bal oldali buborék címe „Keresés és mérés”. A Beállításokban nincs Pozíció, Fotó és HUD lap, sem a GNSS csoport, az alsó menü elrejtése, a térkép iránya / mozgás követéskor / menet közbeni tábla, az aktuális út kiemelése és a kézi pozíció – ezek számítógépen nem használhatók.
-- **Nullás szelvények:** a kapcsoló neve „Nullás szelvények megjelenítése” (a korábbi „nullás szelvények elrejtése” fordítva), alapból kikapcsolva – a 0 km jelölések továbbra is alapból rejtve vannak, a mentett beállítás nem változik.
-- **Címke a térképen (Keresés):** alapból „Név”. Akinél már el van mentve a beállítás, annál marad a mentett érték.
-- A Kezelőfelület mérete leírása: számítógépen is alapból 90%.
-
-## [1.5.2.5] – 2026-12-14
-Kiadatlan (a `desktop-v2` ágon készült).
-- **Asztali nézet:** a Kezelőfelület mérete alapból 90% (amíg a csúszkát nem állítod át).
-- A bal oldali buborék szélesebb, a mentett elemek szelvényszámai nem törnek két sorba.
-- Az Útszám / Koordináta és a Pont / Szakasz választó egy sorban.
-- A Keresés és a „Mérés a térképen” a Keresés címre (vagy a nyílra) kattintva összecsukható; az állapotát megjegyzi.
-- A Szelvény adatai lap legfeljebb kb. 1000 képpont széles és csak olyan magas, amilyen a tartalma – széles képernyőn sincs üres terület alatta.
-
-## [1.5.2.4] – 2026-12-11
-Kiadatlan (a `desktop-v2` ágon készült).
-- **Jobb kattintás a térképen:** a menü mellett a pontot is kijelöli, mint a bal kattintás (jelölő és alsó buborék). Térképi mérés közben nem tesz le pontot, ott a menü „Pont hozzáadása a méréshez” sora való erre.
-
-## [1.5.2.3] – 2026-12-11
-Kiadatlan (a `desktop-v2` ágon készült).
-- **Javítás:** a V1.5.2.2 nem indult el (a betöltőképernyőn maradt), ha a Beállításokban a térkép iránya „Menetirány” volt – így az Android alkalmazás sem. Most mindkét beállítással elindul.
-
-## [1.5.2.2] – 2026-12-11
-Kiadatlan (a `desktop-v2` ágon készült).
-- **Asztali nézet (számítógépes böngésző egérrel, legalább 900 képpont széles ablak):** az egész ablak a térkép. Nincs alsó menü, Pozíció, Fotó, HUD, követés gomb és iránytű; a térkép mindig északra néz.
-- **Bal oldali buborék:** a fejléc (név, verzió, © sor, beállítások), alatta a Keresés és a Mérés egyben: a keresőűrlap, a „Mérés a térképen” gomb, és egyetlen „Mentett” rész Mind / Keresések / Mérések szűrővel. A „‹” gombbal kis buborékká csukható össze (keresés, mérés, kinyitás gombokkal); az állapotát megjegyzi.
-- **Szelvény adatai:** a térképi kattintás után a megszokott alsó buborék jelenik meg; az Adatok gomb a térkép alján széles lapon nyitja meg a szelvény adatait, a kártyák több oszlopban. A térkép feljebb csúszik, hogy a pont a lap fölött látsszon; nyitott lapnál egy újabb kattintás az új pont adatait mutatja.
-- **Térképrétegek gomb:** új, külön gomb az alapréteg-váltó mellett. Buborékban kapcsolhatók az Átkelési szakaszok, Hidak, Buszmegállók, Egyirányú szakaszok, Kilométerszelvények (és a nullás szelvények elrejtése) és Kerékpárutak – ugyanazok a kapcsolók, mint a Beállítások → Térkép lapon. A nagyítási határok továbbra is a Beállításokban állíthatók („További térkép beállítások”).
-- Keskenyebb ablakban, érintőképernyős eszközön és az Android alkalmazásban minden a régi; az ablak átméretezésekor a két elrendezés között magától vált.
-
-## [1.5.2.1] – 2026-12-11
-Kiadatlan.
-- **NAP adatfrissítés:** a NAP mind a 13 adatcsomagja 2026. december 11-én újra letöltve. A „Közút neve, kategóriája és kezelője” csomag kibővített változata (vállalat, megyei igazgatóság, mérnökség) már nyilvános, és pontosan megegyezik azzal, amelyből a V1.3.2.0 óta az alkalmazás adatai készültek; a többi csomag sem változott. Az útadatok tartalma így változatlan, csak a Névjegyben látható adatállapot lett 2026. december 11.
-
-## [1.5.2.0] – 2026-12-11
-Kiadatlan.
-- **iPhone, letiltott helyadat:** ha az iPhone nem adja meg a helyet a böngészőnek, a Pozíció fő kártyáján „Helyadat letiltva” áll, egy „Útmutató iPhone-hoz” gombbal (az új utszelveny.hu/iphone oldalt nyitja meg) és egy „Újrapróbálás” gombbal. Androidon és az Android alkalmazásban nincs változás.
-- **iPhone, főképernyő:** böngészőlapon (Safari, Chrome vagy más böngésző) megnyitva a Pozíció oldal tetején egy zöld tipp kéri, hogy az ÚtSzelvényt tedd ki a főképernyőre appként, „Hogyan?” gombbal az útmutatóhoz. A „Megértettem” végleg bezárja; a főképernyőről indítva nem jelenik meg.
-- **iPhone, pontatlan helyadat:** ha 10 másodperc után is csak 2 km-nél pontatlanabb hely jön (kikapcsolt Pontos hely), a Pozíció oldal tetején figyelmeztetés mutatja, hol kapcsolható be, és az útmutatóra visz. Pontos hely érkezésekor magától eltűnik.
+**iPhone**
+- **Letiltott helyadat:** ha az iPhone nem adja meg a helyet a böngészőnek, a Pozíció fő kártyáján „Helyadat letiltva” áll, egy „Útmutató iPhone-hoz” gombbal (az új utszelveny.hu/iphone oldalt nyitja meg) és egy „Újrapróbálás” gombbal. Androidon és az Android alkalmazásban nincs változás.
+- **Főképernyő:** böngészőlapon (Safari, Chrome vagy más böngésző) megnyitva a Pozíció oldal tetején egy zöld tipp kéri, hogy az ÚtSzelvényt tedd ki a főképernyőre appként, „Hogyan?” gombbal az útmutatóhoz. A „Megértettem” végleg bezárja; a főképernyőről indítva nem jelenik meg.
+- **Pontatlan helyadat:** ha 10 másodperc után is csak 2 km-nél pontatlanabb hely jön (kikapcsolt Pontos hely), a Pozíció oldal tetején figyelmeztetés mutatja, hol kapcsolható be, és az útmutatóra visz. Pontos hely érkezésekor magától eltűnik.
 - **Új oldal, utszelveny.hu/iphone:** lépésről lépésre: 1. a helyadat és a pontos hely engedélyezése, 2. főképernyőre tétel appként Safariból, Chrome-ból vagy más böngészőből, 3. első indítás az ikonról, és mit tegyél, ha így sem működik. A kezdőlapon az indítógomb alatt „iPhone-od van? Így állítsd be” gomb vezet ide.
 
-## [1.5.1.3] – 2026-12-08
-Kiadatlan.
-- **Térkép, útszámtáblák a gombok és az alsó buborék mellett:** görgetéskor a táblák a térképgombok, az alsó buborék, a méretarány és a forrásmegjelölés alá is becsúsznak, és alóluk csúsznak ki, ahelyett hogy a közelükben eltűnnének és felbukkannának. Ami teljesen alájuk kerül, azt a program kihagyja, hogy a rejtett tábla ne szorítson ki egy látható táblát ugyanarról az útról.
-
-## [1.5.1.2] – 2026-12-07
-Kiadatlan.
-- **Térkép, útszámtáblák a képernyő szélén:** görgetéskor a táblák a térképpel együtt csúsznak be és ki a képernyő szélén, nem tűnnek el és bukkannak fel hirtelen, amikor a szélhez érnek. A táblák helyét a program a képernyőnél kicsit nagyobb területen választja ki, így a szélen félig kilógó tábla is látszik.
-
-## [1.5.1.1] – 2026-12-07
-Kiadatlan.
-- **Térkép, útszámtáblák:** a táblák kicsit kisebbek (kb. 10 %-kal), és egy úton kicsit sűrűbben követik egymást (ugyanaz az útszám 150 helyett már 120 képpont távolságra is megjelenhet).
-- **Térkép, 4–5 jegyű utak:** az útszámtáblájuk már a Z11,5 nagyítástól látszik (eddig a Z12-től).
-
-## [1.5.1.0] – 2026-12-07
-Kiadatlan.
-- **Útszámtáblák:** a pajzs alakú tábla felső sarkai és alsó csúcsa hegyesek lettek, az alsó oldalsó sarkok lekerekítettek maradnak. Mindenhol így látszik: a képernyőkön, a térképen, a fotóbélyegzőn és a HUD-on.
-- **Árnyék a táblákon:** minden tábla lágy vetett árnyékot kapott: az útszámtáblák, a sebességkorlátozás, a tehergépjármű-korlátozások és a településnév-tábla, a képernyőkön és a térképen is. A sebesség- és tehergépjármű-táblák vékony szürke körvonala helyett is ez jelzi a tábla szélét világos háttéren. Kivétel a Pozíció oldal fő kártyájának útszámtáblája: az a kártya többi részéhez illően lapos, árnyék nélkül.
-- **Térkép:** a táblák árnyékostul, előre megrajzolt képként kerülnek a térképre, így a sok tábla telefonon sem lassítja a rajzolást.
-
-## [1.5.0.8] – 2026-12-06
-Kiadatlan.
-- **Útszámtáblák egységesítése:** a pajzs alakú útszámtábla alja laposabb, az alsó oldalsó sarkai lekerekítettebbek. Mostantól mindenhol ugyanaz a tábla látszik: a képernyőkön, a térképen, a fotóbélyegzőn és a HUD-on.
-- **Térkép:** a táblák nem nyúlnak meg a szám hosszával, ugyanolyan arányúak és számméretűek, mint a képernyőkön; a 4–5 jegyű utak fehér táblája is a képernyőn látható formát kapta.
-- **Fotóbélyegző és HUD:** a 4–5 jegyű utak a képernyőkhöz hasonlóan szélesebb fehér táblát kapnak, teljes méretű számmal.
-
-## [1.5.0.7] – 2026-12-06
-Kiadatlan.
-- **Kezdőlap:** az ajánlott böngészők sora (Androidon Chrome, iOS-en Safari) lekerült az „ÚtSzelvény indítása” gomb alól; csak a „Böngészőben fut, telepítés nélkül!” maradt.
-
-## [1.5.0.6] – 2026-12-04
-Kiadatlan.
-- **Számítógépes böngészőben a Térkép oldallal indul:** egérrel használt böngészőben (nem az Android alkalmazásban, nem telefonon vagy tableten) az ÚtSzelvény a Pozíció helyett a Térkép oldalon nyílik meg, kicsinyítve úgy, hogy az egész ország látszódjon (legfeljebb 8-as nagyítás; kisebb ablakban annyival kisebb, hogy elférjen). A térkép ilyenkor nem követi a saját pozíciót, amíg a követés gombot meg nem nyomod. Megosztott link (`?pont=`, `?szakasz=`) továbbra is a linkben lévő helyet nyitja meg.
-
-## [1.5.0.5] – 2026-12-04
-Kiadatlan.
-- **Jobb gombos menü a térképen (számítógépes böngésző):** az Utcakép a Mérés innen alá került, az Útvonal a Google Térképen fölé. A sorrend: Szelvény adatai, Mentés keresésként, Mérés innen, Utcakép, Útvonal a Google Térképen, Megosztás, majd a koordináták másolása.
-
-## [1.5.0.4] – 2026-12-03
-Kiadatlan.
-- **Térképgombok két oszlopban (alacsony térkép, kis kijelző):** a két oszlop egyforma magas. Az összekapcsolt nagyítás (+ / −) gomb pontosan olyan magas, mint mellette az iránytű és a mérés gomb együtt, a követés gomb pedig egy vonalban van az alapréteg gombbal. Egy oszlopban minden marad a régiben.
-
-## [1.5.0.3] – 2026-12-03
-Kiadatlan.
-- **Sebességkorlát- és helységnévtábla a térképen (vezetés közben):** ismét közvetlenül az alsó buborék fölött áll, a buborékkal együtt mozog, és nem a jobb oldali térképgombokhoz igazodik. Ahol a gombok két oszlopban állnak, a tábla keskenyebb, hogy ne érjen alájuk.
-
-## [1.5.0.2] – 2026-12-02
-Kiadatlan.
-- **Új koppintási jelölő a térképen:** a koppintott pontot vastagabb, kétszínű gyűrű jelöli halvány kitöltéssel és narancssárga középponttal (sötét és műholdas térképen fehér gyűrű sötét szegéllyel, világos szürke térképen sötét gyűrű fehér szegéllyel), így minden alaprétegen és kicsinyítve is jól látszik. A narancssárgát a térképen más (út, keresés, mérés) nem használja.
-
-## [1.5.0.1] – 2026-12-02
-Kiadatlan.
-- **Egérrel a térképen (számítógépes böngésző):** az egérmutató mellett kis címke mutatja az alatta lévő út számát és szelvényét (pálya szerint JOBB / BAL címkével), a koppintással azonos módon (a pont illesztése is ugyanúgy).
-- **Jobb gombos menü a térképen:** a pont útja és szelvénye, alatta Szelvény adatai, Mentés keresésként, Mérés innen (futó mérésnél: Pont hozzáadása a méréshez), Útvonal a Google Térképen, Megosztás (számítógépen a linket a vágólapra másolja), Utcakép, valamint a WGS84 és EOV koordináta másolása. Úthálózaton kívül csak a mérés és a koordináták. Esc vagy kattintás máshova bezárja.
-- Mindkettő csak egérrel működik: az Android alkalmazásban, telefonon és tableten minden marad a régiben. A térképet egérrel csak a bal gomb mozgatja és kattintja.
+**Adatok, kezdőlap, egyéb**
+- **NAP adatfrissítés:** a NAP mind a 13 adatcsomagja 2026. december 11-én újra letöltve. A „Közút neve, kategóriája és kezelője” csomag kibővített változata (vállalat, megyei igazgatóság, mérnökség) már nyilvános, és pontosan megegyezik azzal, amelyből a V1.3.2.0 óta az alkalmazás adatai készültek; a többi csomag sem változott. Az útadatok tartalma így változatlan, csak a Névjegyben látható adatállapot lett 2026. december 11.
+- **Szerzői jogi sor:** mindig „© 2026 Szászi Dániel” (indítókép, Névjegy, az asztali nézet bal oldali buboréka és a kezdőlap lábléce); az új évben sem vált évtartományra (pl. 2026–2027). Az 1.3.2.4-ben bevezetett automatikus évtartomány kikapcsolva.
+- **Kezdőlap (utszelveny.hu):** az „ÚtSzelvény indítása” gomb alatt „Böngészőben fut, telepítés nélkül” áll (az ajánlott böngészők sora lekerült); a Térkép kártya az úthálózat szűrését is említi.
+- **Android APK fordítása:** ha a Maven Central (ahonnan a fordítás az Android fordítóeszközeit tölti le) letöltés közben elutasítja a GitHub szervereit („429 Too Many Requests”), a fordítás 2, majd 5 perc múlva magától újrapróbálkozik. Az alkalmazásba ebből semmi nem kerül.
 
 ## [1.5.0] – 2026-12-02
 Stabil kiadás; az 1.4.0 óta a `main` ágra került változások együtt (a `main` ágon V1.4.0.1–V1.4.4.9 néven; saját ágon készült: [#27](https://github.com/schafler55/utszelveny/pull/27) kezelőfelület mérete, [#28](https://github.com/schafler55/utszelveny/pull/28) egyirányú nyilak, forgalmi irány szerinti mérés, megosztható link).
