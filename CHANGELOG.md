@@ -13,6 +13,10 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.5.4.7] – 2026-12-16
+Kiadatlan.
+- **Térképrétegek (számítógépen), Nullás szelvények ikon:** ugyanaz, mint a Kilométerszelvények ikonja (út, szelvénypont, vonalka), a jobb alsó sarokban egy 0-val.
+
 ## [1.5.4.6] – 2026-12-16
 Kiadatlan.
 - **Osztott pályák nyilai:** a Beállítások → Térkép kapcsoló neve „Osztott pályák nyilainak megjelenítése” (a korábbi „… elrejtése” fordítva), alapból kikapcsolva – az autópályák és más osztott pályás utak nyilai továbbra is alapból rejtve vannak, a mentett beállítás nem változik.
