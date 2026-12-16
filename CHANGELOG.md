@@ -13,6 +13,11 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.1.1] – 2026-12-16 · kiadatlan
+Kiadatlan.
+
+- Az alsó menü felirata visszakapta a korábbi, 15 képpontos méretét, így nagy betűméretnél is ugyanúgy elfér, mint eddig.
+
 ## [1.6.1.0] – 2026-12-16 · kiadatlan
 Kiadatlan.
 
