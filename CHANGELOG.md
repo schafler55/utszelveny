@@ -13,6 +13,20 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.1.0] – 2026-12-16 · kiadatlan
+Kiadatlan.
+
+- **Material 3 finomítás:** a betűméretek a Material 3 betűskálájához igazodnak (35 különböző méret helyett 10), a félkövér (600) helyett közepes (500) vastagság. A sarkok lekerekítése nem változik.
+- **Csúszkák:** új Material 3 forma – vastagabb sáv, vékony álló fogantyú két oldalán réssel, a sáv végén kis pont; az értékbuborék egyszerű lekerekített címke.
+- **Kapcsolók:** bekapcsolva pipa a gombon; nyomva tartáskor a gomb kissé megnő.
+- **Gombok:** egységes visszajelzés nyomáskor (és egérrel rámutatáskor), billentyűzettel (Tab) zöld fókuszkeret; a letiltott gombok szürkék.
+- **Párbeszédablakok:** a cím nagyobb, normál vastagságú (Material 3).
+- **Keresés:** a mezők feliratai kisbetűsek (Útszám, Szelvény, Kezdő / Záró szelvény, Koordináta, Kezdőpont, Végpont).
+- **GNSS kártya (Pozíció):** nincs többé WGS84 / EOV választó – a WGS84 és az EOV koordináta egyszerre látszik, mindkettő hosszú nyomással másolható. A pontosság került felülre, mellette zárójelben, kisebb betűvel a frissítés ideje; a jelerősség-ikon kisebb, beljebb került. A műholdak egyetlen sorba csukódnak („19 műhold használatban · 31 látható · 4 rendszer”), koppintásra nyílnak ki a rendszerek (az állapotot megjegyzi). A Beállítások → Pozíció „GNSS kártya / Koordináták” beállítása megszűnt; a koordinátás keresés „Saját” gombja WGS84-ben tölti ki a mezőt.
+- **Kezelő kártya (Pozíció, Szelvény adatai):** kis fa szerkezet – vállalat → megyei igazgatóság → mérnökség.
+- **Sebességkorlát kártya:** a „Külterület” buborék semleges szürke (eddig zöld).
+- **Számítógépen:** a térképgombok között megjelent a Mérés a térképen gomb (mint a telefonon); az ikonos térképgombok fölé víve az egeret felirat mutatja a nevüket.
+
 ## [1.6.0] – 2026-12-16
 Stabil kiadás; az 1.5.0 óta a `main` ágra került változások együtt (a `main` ágon V1.5.0.1–V1.5.4.7 néven; saját ágon készült: [#29](https://github.com/schafler55/utszelveny/pull/29) asztali nézet és úthálózat szűrése).
 

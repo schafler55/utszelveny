@@ -14,7 +14,7 @@ Fotóidra ráírja a helyet és az időt, a méréseidet pedig elnevezheted és 
 Böngészőben és Android-alkalmazásként is fut. Az úthálózati adatok a készüléken vannak, így a szelvényezés internet
 nélkül is működik. Csak a térkép alapréteghez kell internetkapcsolat.
 
-**Verzió:** V1.6.0 · [Változásnapló](CHANGELOG.md) · © 2026 Szászi Dániel · Licenc: GPL-3.0
+**Verzió:** V1.6.1.0 · [Változásnapló](CHANGELOG.md) · © 2026 Szászi Dániel · Licenc: GPL-3.0
 
 ## Funkciók
 
@@ -23,7 +23,7 @@ nélkül is működik. Csak a térkép alapréteghez kell internetkapcsolat.
 Alatta az érvényes sebességkorlát (belterület / külterület), átkelési szakaszon a település nevével, a következő 3 km hídjai és út feletti akadályai,
 a tehergépjármű- és súlykorlátozások, a GNSS adatok, valamint a kezelő, a megyei igazgatóság és a mérnökség. Párhuzamos utaknál a közeli út egy koppintással választható.
 A főcsempe alatti kártyák a Beállítások → Pozíció fülön egyenként kikapcsolhatók, és a fogantyújukkal (⋮⋮) húzva tetszőleges sorrendbe rendezhetők.
-Az Android alkalmazás a használt és látható műholdakat is mutatja rendszerenként (GPS, Galileo, GLONASS, BeiDou…).
+A GNSS kártyán a WGS84 és az EOV koordináta egyszerre látszik; az Android alkalmazás a használt és látható műholdak számát is mutatja, koppintásra rendszerenként (GPS, Galileo, GLONASS, BeiDou…).
 Budapest belterületén jelzi, hogy a fővárosi és kerületi utak nem részei az országos közúthálózatnak.
 
 ![Pozíció oldal](screenshots/pozicio.png)
@@ -34,7 +34,7 @@ vagy műholdkép. Északkal felfelé vagy menetirány szerint forgatva. Koppint�
 
 ![Térkép oldal](screenshots/terkep.png)
 
-**Számítógépen** (egérrel, legalább 900 képpont széles böngészőablakban) az egész ablak térkép: a keresés, a mérés a térképen és a mentett elemek a bal oldali, összecsukható buborékban vannak, a Szelvény adatai a térkép alján széles lapon nyílik, a Térképrétegek gombbal pedig az átkelési szakaszok, hidak, buszmegállók, egyirányú szakaszok, kilométerszelvények, nullás szelvények és kerékpárutak kapcsolhatók. Az egérmutató mellett kis címke mutatja az utat és a szelvényt, jobb kattintásra menü nyílik.
+**Számítógépen** (egérrel, legalább 900 képpont széles böngészőablakban) az egész ablak térkép: a keresés, a mérés a térképen és a mentett elemek a bal oldali, összecsukható buborékban vannak, a Szelvény adatai a térkép alján széles lapon nyílik, a Mérés a térképen a térképgombok közül is indítható, a Térképrétegek gombbal pedig az átkelési szakaszok, hidak, buszmegállók, egyirányú szakaszok, kilométerszelvények, nullás szelvények és kerékpárutak kapcsolhatók. Az egérmutató mellett kis címke mutatja az utat és a szelvényt, jobb kattintásra menü nyílik.
 
 ![Számítógépen: a térkép, bal oldalt a Keresés és mérés buborék a mentett elemekkel](screenshots/szamitogep.png)
 
@@ -78,7 +78,6 @@ az Android alkalmazás teljes képernyőre vált és maximális fényerőre áll
 
 ### Beállítások
 Fülekre bontva (Általános, Pozíció, Térkép, Keresés, Mérés, Fotó, HUD, Névjegy); mindig az aktuális oldal fülén nyílik meg.
-Koordináták: WGS84 (alapértelmezett) vagy EOV.
 
 ![Beállítások](screenshots/beallitasok.png)
 
