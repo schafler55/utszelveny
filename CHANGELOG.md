@@ -13,6 +13,11 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.5.4.6] – 2026-12-16
+Kiadatlan.
+- **Osztott pályák nyilai:** a Beállítások → Térkép kapcsoló neve „Osztott pályák nyilainak megjelenítése” (a korábbi „… elrejtése” fordítva), alapból kikapcsolva – az autópályák és más osztott pályás utak nyilai továbbra is alapból rejtve vannak, a mentett beállítás nem változik.
+- **Beállítások számítógépen:** a Térkép lap Utak csoportjában az „Utak vonalvastagsága”, az Általános lap Útkiválasztás csoportjában a „Kerékpárutak kihagyása” fölött nincs már felesleges elválasztó vonal (a fölöttük lévő, számítógépen rejtett sorok hagyták ott).
+
 ## [1.5.4.5] – 2026-12-16
 Kiadatlan.
 - **Kis kijelzőn sem takarja az alsó buborék a saját pozíciót:** menetirányba forduló, követő térképen a saját pozíció a térkép magasságának 64%-ánál áll. Alacsony kijelzőn és nagy rendszer-betűmérettel (pl. OnePlus 5) az alsó buborék ennél magasabbra ért, és eltakarta a pozíciót. Mostantól a pozíció legalább 40 képponttal a buborék fölött marad.
