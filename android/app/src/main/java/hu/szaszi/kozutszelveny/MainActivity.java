@@ -558,6 +558,33 @@ public class MainActivity extends Activity {
         }
 
         /**
+         * Tap on the empty Névjegy → kézi pozíció field: the clipboard's text, so a copied coordinate can be pasted
+         * ("" when there is none). Read on the UI thread (the clipboard service may need a Looper); waits at most 1 s.
+         */
+        @JavascriptInterface
+        public String readText() {
+            final String[] out = {""};
+            final java.util.concurrent.CountDownLatch done = new java.util.concurrent.CountDownLatch(1);
+            runOnUiThread(() -> {
+                try {
+                    ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                    ClipData c = cm != null ? cm.getPrimaryClip() : null;
+                    if (c != null && c.getItemCount() > 0) {
+                        CharSequence t = c.getItemAt(0).coerceToText(MainActivity.this);
+                        if (t != null) out[0] = t.toString();
+                    }
+                } catch (Exception ignored) {
+                }
+                done.countDown();
+            });
+            try {
+                done.await(1, java.util.concurrent.TimeUnit.SECONDS);
+            } catch (InterruptedException ignored) {
+            }
+            return out[0];
+        }
+
+        /**
          * "Megosztás" of a road place: the system share sheet with plain text (the place, an ÚtSzelvény link and a
          * Google Maps link); title = the share sheet's title. No subject: some apps would put it in front of the text.
          */
