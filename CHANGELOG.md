@@ -13,6 +13,10 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.5.4.4] – 2026-12-16
+Kiadatlan.
+- **Nem rángatózik a menetirányba forduló térkép:** a GNSS által adott irány helymeghatározásonként néhány fokot ingadozik, és a térkép eddig minden új helyadatnál (kb. másodpercenként) gyorsan ráfordult, így egyenes úton is rángott. Mostantól a 8°-nál kisebb irányváltozásokat lassan, kb. 1,2 másodperc alatt követi, a valódi kanyarodást továbbra is gyorsan (a „Mozgás követéskor: Sima” beállítással).
+
 ## [1.5.4.3] – 2026-12-15
 Kiadatlan.
 - **A csempék töltődés közben is látszanak:** az 1.5.4.2 óta a csempe csak teljesen betöltve jelent meg. Mostantól a letöltése kezdetétől látszik, így a részben betöltött csempe is kirajzolódik, mint korábban. Rejtve csak a sorban még várakozó és az újrapróbálásra váró csempe marad, ezért a szürke rács továbbra sem látszik.
