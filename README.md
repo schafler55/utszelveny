@@ -36,11 +36,11 @@ vagy műholdkép. Északkal felfelé vagy menetirány szerint forgatva. Koppint�
 
 **Számítógépen** (egérrel, legalább 900 képpont széles böngészőablakban) az egész ablak térkép: a keresés, a mérés a térképen és a mentett elemek a bal oldali, összecsukható buborékban vannak, a Szelvény adatai a térkép alján széles lapon nyílik, a Mérés a térképen a térképgombok közül is indítható, a Térképrétegek gombbal pedig az átkelési szakaszok, hidak, buszmegállók, egyirányú szakaszok, kilométerszelvények, nullás szelvények és kerékpárutak kapcsolhatók. Az egérmutató mellett kis címke mutatja az utat és a szelvényt, jobb kattintásra menü nyílik.
 
-![Számítógépen: sötét térkép, bal oldalt a Keresés és mérés buborék a mentett elemekkel, alul a Szelvény adatai széles lapja](screenshots/szamitogep.png)
+![Számítógépen: műholdkép, bal oldalt a Keresés és mérés buborék a mentett elemekkel, jobb kattintásra megnyíló menü az M7-en](screenshots/szamitogep.png)
 
 **Úthálózat szűrése** (Beállítások → Térkép): csak a kiválasztott kezelő vállalat, megyei igazgatóság vagy mérnökség útjai látszanak teljes színnel, útszám-táblákkal és kilométerszelvényekkel – például csak az MKIF, az A-WAY vagy a Solti mérnökség útjai –, a többi út halványan marad, de továbbra is rá lehet koppintani. Több egység is kiválasztható, név szerint is kereshető; amíg szűrés van, a térkép tetején címke mutatja, onnan rá lehet közelíteni vagy ki lehet kapcsolni.
 
-![Úthálózat szűrése: csak a Pest Megyei Igazgatóság útjai műholdképen, a Térképrétegek buborékkal](screenshots/szures.png)
+![Úthálózat szűrése: csak az MKIF útjai teljes színnel, sötét alaptérképen](screenshots/szures.png)
 
 ### Keresés
 Útszám és kilométerszelvény (km+m) megadásával megkeresi a pontot a térképen, kezdő és záró szelvénnyel pedig
