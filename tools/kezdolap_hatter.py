@@ -10,6 +10,10 @@ at-grade crossings. Solid colours blended to the page background (#E5EBE4),
 so overlapping roads don't get darker.
 
     python3 tools/kezdolap_hatter.py            # writes site/hatter.svg
+
+Note (2026-12-17): site/hatter.svg is now the hand-edited v7 (Illustrator; rounded junction
+corners, roundabout, longer bridges, village changes). This script draws the older network,
+so running it without an output path overwrites v7 – give a path, e.g. /tmp/hatter.svg.
 """
 import math, os, sys
 
