@@ -13,6 +13,11 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.1.4] – 2026-12-17 · kiadatlan
+Kiadatlan.
+
+- **Kezdőlap (utszelveny.hu):** új képernyőképek a V1.6.0-ból, valódi térképcsempékkel: navigációs nézet az M7-en, Pozíció Bárándon, folyamatban lévő mérés két mentett méréssel, műholdkép Szentendrén; a megosztási előnézet (og.jpg) is ezekből készült. A README képei is frissültek (V1.6.0, valódi térképcsempékkel). Az alkalmazás nem változott.
+
 ## [1.6.1.3] – 2026-12-17 · kiadatlan
 Kiadatlan.
 
