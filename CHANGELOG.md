@@ -13,6 +13,11 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.1.6] – 2026-12-18 · kiadatlan
+Kiadatlan.
+
+- **Pozíció – JOBB / BAL:** osztott pályás úton a fő kártyán a pálya jelölése a szelvényszám után, azzal egy sorban áll (eddig a gombok sorában, alatta). Ha nem fér ki mellé (pl. háromjegyű km nagy betűmérettel), a szelvényszám alá kerül.
+
 ## [1.6.1.5] – 2026-12-18 · kiadatlan
 Kiadatlan.
 
