@@ -13,6 +13,12 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.1.8] – 2026-12-19 · kiadatlan
+Kiadatlan.
+
+- **Pozíció – JOBB / BAL:** a jelölés közelebb került a szelvényszámhoz, alatta kis térközzel.
+- **Térkép – alsó buborék:** osztott pályás úton (pl. autópályán) a saját pozíció szelvénye mellett is megjelenik a JOBB / BAL jelölés, mint a térképi koppintásnál.
+
 ## [1.6.1.7] – 2026-12-18 · kiadatlan
 Kiadatlan.
 
