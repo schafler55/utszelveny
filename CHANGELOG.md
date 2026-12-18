@@ -13,6 +13,11 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.1.7] – 2026-12-18 · kiadatlan
+Kiadatlan.
+
+- **Pozíció – JOBB / BAL:** a fő kártyán a pálya jelölése mindig a szelvényszám alatt, külön sorban áll (az 1.6.1.6-os egy sorba tétel visszavonva). A másik pályának nincs külön „⇄ M3 · BAL” gombja: ha a másik pálya közel van, a JOBB / BAL jelölésre koppintva arra vált a kártya (újabb koppintásra vissza), és megjelenik a „Kézi útválasztás kikapcsolása” gomb. A jelölésen ez nem látszik, rejtett funkció.
+
 ## [1.6.1.6] – 2026-12-18 · kiadatlan
 Kiadatlan.
 
