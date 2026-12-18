@@ -13,6 +13,12 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.1.5] – 2026-12-18 · kiadatlan
+Kiadatlan.
+
+- **Pozíció – kézi útválasztás:** javítva: ha a ⇄ gombok között 25 m-nél távolabbi (25–30 m-es) út is megjelent, és azt választottad, a fő kártya „Úthálózaton kívül” lett. A kézzel választott út most addig marad, amíg a ⇄ gombok elérésén belül van.
+- **Pozíció – a másik pálya:** osztott pályás úton a fő kártyán a saját út másik pályája is választható, ha közel van, ugyanúgy, mint a többi közeli út (pl. „⇄ M3 · BAL · 18 m”). Kiválasztva a kártya azt a pályát mutatja; a „Kézi útválasztás kikapcsolása” visszaállít az automatikusra.
+
 ## [1.6.1.4] – 2026-12-17 · kiadatlan
 Kiadatlan.
 
