@@ -13,6 +13,11 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.2.2] – 2026-12-19 · kiadatlan
+Kiadatlan.
+
+- **Fotó:** a kameraváltó gomb és a kódja törölve (a telefonok többsége csak egy hátsó kamerát mutat a böngészőnek / alkalmazásnak, így nem lehetett vele objektívet váltani). A csípéses nagyítás marad.
+
 ## [1.6.2.1] – 2026-12-19 · kiadatlan
 Kiadatlan.
 
