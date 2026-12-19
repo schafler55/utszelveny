@@ -13,6 +13,13 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.3.1] – 2026-12-19 · kiadatlan
+Kiadatlan.
+
+- **Mentett keresések és mérések:** a megjegyzés csak a kinyitott kártyán látszik (a bezárt kártyán nem).
+- **Megosztás:** a megosztott szövegben csak a mentett keresés neve szerepel, a megjegyzés csak a linkben (`&megj=`).
+- **Rövidebb gombfeliratok** a háromgombos sorokban, hogy jobban elférjenek: Térképen → Térkép, Szerkesztés → Szerkeszt, Törlés → Töröl, Elrejtés → Elrejt, valamint a fotónézegetőben Megosztás → Megoszt, Eltávolítás → Eltávolít, Elvetés → Elvet, a HUD-ban Kilépés → Kilép.
+
 ## [1.6.3.0] – 2026-12-19 · kiadatlan
 Kiadatlan.
 
