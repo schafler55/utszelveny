@@ -13,6 +13,12 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.3.2] – 2026-12-19 · kiadatlan
+Kiadatlan.
+
+- **Több mentett keresés megosztása egyszerre:** a „Mentett keresések” fejlécében új gomb kapcsolja be a kijelölést (legalább két megosztható pont vagy szakasz keresésnél látszik). Ilyenkor a kártyákra koppintva jelölhetők ki (legfeljebb 20), a lista alján „n kijelölve · Mégse · Megosztás” sáv. A megosztott szöveg: egy címsor, keresésenként egy sor (név – hely), majd egyetlen link, amely a helyeket, a neveket és a megjegyzéseket tartalmazza (`?p=…&n=…&m=…&s=…`); ha a megjegyzésekkel túl hosszú lenne (8000 karakter fölött), azok kimaradnak a linkből. Egyetlen kijelölt keresés a megszokott módon osztódik meg.
+- **Ilyen link megnyitása:** ablak sorolja fel a kereséseket (mind kijelölve, „Mind” kapcsoló); a „Mentés (n)” a kijelölteket a nevükkel és megjegyzésükkel együtt menti, a térkép mindet mutatja. A már elmentett (azonos hely és név) keresések nem kerülnek be újra. Az Android alkalmazás is továbbadja ezeket a linkeket.
+
 ## [1.6.3.1] – 2026-12-19 · kiadatlan
 Kiadatlan.
 

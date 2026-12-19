@@ -322,7 +322,47 @@ public class MainActivity extends Activity {
                 return q.toString();
             }
         }
-        return null;
+        return multiQuery(u);
+    }
+
+    /**
+     * Several shared searches in one link: ?p=…&n=…&m=…&s=…&n=… (p a point, s a section, n / m the name and note of
+     * the one before them). Only these keys go on, in their order, each value checked like above and encoded again;
+     * at most 20 searches. Nothing usable → null.
+     */
+    private static String multiQuery(Uri u) {
+        String raw = u.getEncodedQuery();
+        if (raw == null) return null;
+        StringBuilder q = new StringBuilder();
+        int n = 0;
+        boolean last = false;   // the p / s before an n / m was kept
+        for (String pair : raw.split("&")) {
+            int i = pair.indexOf('=');
+            if (i <= 0) continue;
+            String k = pair.substring(0, i), v;
+            try {
+                v = Uri.decode(pair.substring(i + 1));
+            } catch (Exception e) {
+                continue;
+            }
+            boolean ok;
+            if (k.equals("p") || k.equals("s")) {
+                if (n >= 20) break;
+                ok = v.length() <= 80 && v.matches("[0-9A-Za-z;,+. -]*");
+                if (ok) n++;
+                last = ok;
+            } else if (k.equals("n")) {
+                ok = last && v.length() <= 80;
+            } else if (k.equals("m")) {
+                ok = last && v.length() <= 500;
+            } else {
+                continue;
+            }
+            if (!ok) continue;
+            q.append(q.length() == 0 ? "?" : "&").append(k).append('=')
+                    .append(k.equals("p") || k.equals("s") ? Uri.encode(v, ";,+") : Uri.encode(v));
+        }
+        return n > 0 ? q.toString() : null;
     }
 
     /** A link while the app is already running (singleTask): the page shows the place (posLinkOpen with the link). */
