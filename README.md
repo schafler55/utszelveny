@@ -14,7 +14,7 @@ Fotóidra ráírja a helyet és az időt, a méréseidet pedig elnevezheted és 
 Böngészőben és Android-alkalmazásként is fut. Az úthálózati adatok a készüléken vannak, így a szelvényezés internet
 nélkül is működik. Csak a térkép alapréteghez kell internetkapcsolat.
 
-**Verzió:** V1.6.2.0 · [Változásnapló](CHANGELOG.md) · © 2026 Szászi Dániel · Licenc: GPL-3.0
+**Verzió:** V1.6.2.1 · [Változásnapló](CHANGELOG.md) · © 2026 Szászi Dániel · Licenc: GPL-3.0
 
 ## Funkciók
 
@@ -63,7 +63,7 @@ A keresések elmenthetők és elnevezhetők, egyenként kapcsolóval jeleníthet
 Fénykép a helyszínről útszámmal, szelvénnyel, dátummal és idővel a kép tetején (koordináta és tájolás égtájjal és fokban is kérhető),
 a pozíció a kép adatai közé (EXIF) is bekerül. Az Android alkalmazás alapból a DCIM / ÚtSzelvény mappába ment (a kamera mappája mellett);
 a beállításokban a Képek / ÚtSzelvény vagy bármely választott mappa is megadható.
-A kamera képe két ujjal nagyítható, és ha a készülék több kamerát is elérhetővé tesz, az exponáló gomb melletti gombbal válthatsz közöttük.
+A kamera képe két ujjal nagyítható, és ha a készülék több hátsó kamerát is elérhetővé tesz, az exponáló gomb melletti gombbal válthatsz közöttük.
 Az Android alkalmazásban a hangerőgombokkal (vagy Bluetooth-os távkioldóval) is lehet exponálni.
 
 ![Fotó funkció – valódi fotók](screenshots/foto.jpg)
