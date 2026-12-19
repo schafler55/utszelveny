@@ -13,6 +13,12 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.2.0] – 2026-12-19 · kiadatlan
+Kiadatlan.
+
+- **Fotó – nagyítás:** a kamera képe két ujjal nagyítható (csípéssel). Ahol a kamera maga tud nagyítani (pl. Chrome Androidon), a fotó is nagyítva készül; ahol nem, a kép kivágott, középső része készül el teljes méretben (digitális nagyítás, legfeljebb 4×). A kép alján a nagyítás mértéke látszik (pl. „2,5×”), rákoppintva visszaáll 1×-re.
+- **Fotó – kameraváltás:** az exponáló gomb jobb oldalán megjelent a kameraváltó gomb (ha a készülék egynél több kamerát mutat a böngészőnek / alkalmazásnak). Koppintásonként a következő kamerára vált: előbb a hátsó kamerák, aztán az előlapi; rövid felirat mutatja, melyik van használatban (pl. „Hátsó kamera 2”), kettőnél több kameránál a gombon a sorszáma is. Az alkalmazás mindig a fő hátsó kamerával indul. Előlapi kamerával a bélyegző iránya a telefon hátával ellentétes irány.
+
 ## [1.6.1.8] – 2026-12-19 · kiadatlan
 Kiadatlan.
 
