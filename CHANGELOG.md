@@ -13,6 +13,11 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.3.3] – 2026-12-19 · kiadatlan
+Kiadatlan.
+
+- **Kijelölés a mentett kereséseknél – törlés is:** a sáv új gombja, a „Töröl” a kijelölt kereséseket törli (második koppintásra, „Törlöd?”). A sáv: × (kilépés), a kijelöltek száma (keskeny kijelzőn csak a szám), Töröl, Megoszt. Bármelyik mentett keresés kijelölhető (a gomb két mentett keresésnél jelenik meg); a 20-as korlát csak a megosztásra vonatkozik, az útvonal-keresések (több úton át) kimaradnak a megosztásból.
+
 ## [1.6.3.2] – 2026-12-19 · kiadatlan
 Kiadatlan.
 
