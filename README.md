@@ -14,7 +14,7 @@ Fotóidra ráírja a helyet és az időt, a méréseidet pedig elnevezheted és 
 Böngészőben és Android-alkalmazásként is fut. Az úthálózati adatok a készüléken vannak, így a szelvényezés internet
 nélkül is működik. Csak a térkép alapréteghez kell internetkapcsolat.
 
-**Verzió:** V1.6.2.2 · [Változásnapló](CHANGELOG.md) · © 2026 Szászi Dániel · Licenc: GPL-3.0
+**Verzió:** V1.6.3.0 · [Változásnapló](CHANGELOG.md) · © 2026 Szászi Dániel · Licenc: GPL-3.0
 
 ## Funkciók
 
@@ -48,14 +48,14 @@ a teljes útszakaszt (úton mért és szelvény szerinti hosszal, megyével, kez
 Koordináta módban WGS84 vagy EOV koordinátát (beírva vagy beillesztve, a saját GNSS-pozíció egy gombbal) a legközelebbi országos út szelvényéhez köt – pontként vagy két ponttal szakaszként; ezek a keresések limezöld színűek.
 A keresések elmenthetők és elnevezhetők, egyenként kapcsolóval jeleníthetők meg a térképen. Az alkalmazás minden koordinátája hosszú nyomással vágólapra másolható.
 
-**Megosztható link:** a keresés eredményénél a „Megosztás” gomb, a Szelvény adatai oldalon a cím sorában, a mentett pont és szakasz kereséseknél a térkép-kapcsoló mellett, a Pozíció főcsempe jobb alsó sarkában, a térképen pedig az alsó buborék jobb felső sarkában (útra koppintva vagy keresést kiválasztva) lévő kerek megosztás gomb egy ilyen linket ad: pont `https://utszelveny.hu/app/?pont=M5;1;18;109` (útszám; pálya: 0 osztatlan, 1 jobb, 2 bal; km; m), szakasz `https://utszelveny.hu/app/?szakasz=M7;1;20;0;24;500` (útszám; pálya; kezdet km; m; vég km; m). A szakasz megosztott szövegében a hossza is benne van. Megnyitva az ÚtSzelvény a térképen mutatja a helyet vagy a szakaszt, ahonnan keresésként elmenthető. A mentett pont kereséseknél és a térkép buborékában a megosztás gomb mellett egy kerek „i” gomb a pont Szelvény adatai oldalát nyitja meg. Az útra koppintás buborékában, a pont keresés buborékában és a Szelvény adatai oldalon egy kerek útvonal gomb a Google Térképet nyitja meg az odavezető autós útvonallal (a megnyitó helyéről). Böngészőben a címsor is követi a térképen kiválasztott helyet (koppintás egy útra, egy pont vagy szakasz keresés kiválasztása), így a cím is kimásolható. Telefonon (Android alkalmazás, Chrome, Samsung Internet, iPhone Safari) a megosztás menü nyílik meg, számítógépen és ahol nincs megosztás menü, a szöveg a vágólapra kerül. Ha a telefonon telepítve van az Android alkalmazás, a megosztott link azt nyitja meg (Android App Links; az ÚtSzelvény a `utszelveny.hu/app/`, az ÚtSzelvény DEV a `utszelveny.hu/dev/` linkeket), egyébként a böngészőben a webalkalmazás indul.
+**Megosztható link:** a keresés eredményénél a „Megosztás” gomb, a Szelvény adatai oldalon a cím sorában, a mentett pont és szakasz kereséseknél a térkép-kapcsoló mellett, a Pozíció főcsempe jobb alsó sarkában, a térképen pedig az alsó buborék jobb felső sarkában (útra koppintva vagy keresést kiválasztva) lévő kerek megosztás gomb egy ilyen linket ad: pont `https://utszelveny.hu/app/?pont=M5;1;18;109` (útszám; pálya: 0 osztatlan, 1 jobb, 2 bal; km; m), szakasz `https://utszelveny.hu/app/?szakasz=M7;1;20;0;24;500` (útszám; pálya; kezdet km; m; vég km; m). A szakasz megosztott szövegében a hossza is benne van. Megnyitva az ÚtSzelvény a térképen mutatja a helyet vagy a szakaszt, ahonnan keresésként elmenthető. A mentett pont kereséseknél és a térkép buborékában a megosztás gomb mellett egy kerek „i” gomb a pont Szelvény adatai oldalát nyitja meg. Az útra koppintás buborékában, a pont keresés buborékában és a Szelvény adatai oldalon egy kerek útvonal gomb a Google Térképet nyitja meg az odavezető autós útvonallal (a megnyitó helyéről). Böngészőben a címsor is követi a térképen kiválasztott helyet (koppintás egy útra, egy pont vagy szakasz keresés kiválasztása), így a cím is kimásolható. Telefonon (Android alkalmazás, Chrome, Samsung Internet, iPhone Safari) a megosztás menü nyílik meg, számítógépen és ahol nincs megosztás menü, a szöveg a vágólapra kerül. Ha a telefonon telepítve van az Android alkalmazás, a megosztott link azt nyitja meg (Android App Links; az ÚtSzelvény a `utszelveny.hu/app/`, az ÚtSzelvény DEV a `utszelveny.hu/dev/` linkeket), egyébként a böngészőben a webalkalmazás indul. Mentett keresés megosztásakor a link a saját nevét (`&nev=`) és a megjegyzését (`&megj=`) is viszi, így a megnyitója ezekkel együtt mentheti el.
 
 ![Keresés](screenshots/kereses.png)
 
 ### Mérés
 - **GNSS mérés:** indítás és leállítás között méri a megtett utat és a szelvény szerinti hosszt; több úton át szakaszokra bont, közbenső pontokat rögzít.
 - **Mérés a térképen:** lerakott pontok között légvonal, úton mért (legrövidebb útvonal az országos hálózaton) és szelvény szerinti távolság. A Beállításokban bekapcsolható, hogy az útvonal az egyirányú szakaszokon és az osztott pályákon csak a forgalom irányában haladjon.
-- **Mentett mérések:** elnevezhetők, térképen megjeleníthetők, CSV-be exportálhatók a Beállításokból (a kezelő vállalattal, megyei igazgatósággal és mérnökséggel együtt).
+- **Mentett mérések:** elnevezhetők, megjegyzés írható hozzájuk, térképen megjeleníthetők, CSV-be exportálhatók a Beállításokból (a kezelő vállalattal, megyei igazgatósággal és mérnökséggel együtt).
 
 ![Mérés oldal](screenshots/meres.png)
 
@@ -63,7 +63,7 @@ A keresések elmenthetők és elnevezhetők, egyenként kapcsolóval jeleníthet
 Fénykép a helyszínről útszámmal, szelvénnyel, dátummal és idővel a kép tetején (koordináta és tájolás égtájjal és fokban is kérhető),
 a pozíció a kép adatai közé (EXIF) is bekerül. Az Android alkalmazás alapból a DCIM / ÚtSzelvény mappába ment (a kamera mappája mellett);
 a beállításokban a Képek / ÚtSzelvény vagy bármely választott mappa is megadható.
-A kamera képe két ujjal nagyítható.
+A kamera képe két ujjal nagyítható. Az exponáló gomb melletti gombbal megjegyzés írható a fotókra: a bélyegző alá kerül (és a fájl adataiba), minden következő fotóra, amíg ki nem törlöd – az alkalmazás bezárása után is megmarad.
 Az Android alkalmazásban a hangerőgombokkal (vagy Bluetooth-os távkioldóval) is lehet exponálni.
 
 ![Fotó funkció – valódi fotók](screenshots/foto.jpg)

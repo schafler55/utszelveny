@@ -13,6 +13,14 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.3.0] – 2026-12-19 · kiadatlan
+Kiadatlan.
+
+- **Fotó – megjegyzés:** az exponáló gomb jobb oldalán új gomb: megjegyzés a fotókra (legfeljebb 200 karakter). A bélyegző alatt egy sötét dobozban, bal oldalán zöld csíkkal kerül a fotóra (legfeljebb 3 sorban), az élőképen is látszik, és a fájl adataiba (EXIF UserComment, ékezetekkel) is bekerül. Minden következő fotóra rákerül, amíg ki nem törlöd; az alkalmazás bezárása után is megmarad. Amíg van megjegyzés, a gomb zöld, sarkában ponttal.
+- **Mentett keresések és mérések – megjegyzés:** az „Átnevezés” helyett „Szerkesztés”: a név és a megjegyzés (legfeljebb 500 karakter) együtt szerkeszthető, Mégse / Mentés. A bezárt kártyán a megjegyzés első két sora, a kinyitotton az egész látszik; megjegyzés nélkül semmi. A térképi buborék továbbra is csak a nevet mutatja.
+- **Megosztás:** egy mentett pont vagy szakasz keresés megosztásakor a szöveg és a link a saját nevét (`&nev=`) és a megjegyzését (`&megj=`) is tartalmazza; a linket megnyitva a keresés eredménye a megjegyzést is mutatja, és Mentéskor a névvel és a megjegyzéssel együtt kerül a mentett keresések közé (az Android alkalmazásban is).
+- **CSV:** a mentett keresések és mérések CSV-jében új, második oszlop: Megjegyzés; a keresések eddigi „Megjegyzés” oszlopának új neve „Tudnivalók”.
+
 ## [1.6.2.2] – 2026-12-19 · kiadatlan
 Kiadatlan.
 

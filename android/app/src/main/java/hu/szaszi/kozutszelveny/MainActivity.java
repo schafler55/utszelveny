@@ -295,8 +295,9 @@ public class MainActivity extends Activity {
     /**
      * A shared link that opened the app (Android App Links): https://utszelveny.hu/app/?pont=road;pálya;km;m or
      * ?szakasz=… (the old test form ?pos= too). Only that one parameter goes on, as "?pont=…", and only with the
-     * characters such a value has; the page checks the value itself. Anything else (the launcher, another link) →
-     * null: the app just starts / stays as it is.
+     * characters such a value has; the page checks the value itself. A shared saved search's name (&nev=) and note
+     * (&megj=) go with it, encoded again, when they are not too long; the page cleans them. Anything else (the
+     * launcher, another link) → null: the app just starts / stays as it is.
      */
     private static String linkQuery(Intent in) {
         if (in == null || !Intent.ACTION_VIEW.equals(in.getAction())) return null;
@@ -309,7 +310,17 @@ public class MainActivity extends Activity {
             } catch (Exception e) {
                 return null;
             }
-            if (v != null && v.length() <= 80 && v.matches("[0-9A-Za-z;,+. -]*")) return "?" + k + "=" + Uri.encode(v, ";,+");
+            if (v != null && v.length() <= 80 && v.matches("[0-9A-Za-z;,+. -]*")) {
+                StringBuilder q = new StringBuilder("?" + k + "=" + Uri.encode(v, ";,+"));
+                try {
+                    String nev = u.getQueryParameter("nev"), megj = u.getQueryParameter("megj");
+                    if (nev != null && nev.length() <= 80) q.append("&nev=").append(Uri.encode(nev));
+                    if (megj != null && megj.length() <= 500) q.append("&megj=").append(Uri.encode(megj));
+                } catch (Exception e) {
+                    // the place alone
+                }
+                return q.toString();
+            }
         }
         return null;
     }
