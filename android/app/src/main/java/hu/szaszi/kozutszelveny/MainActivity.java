@@ -326,9 +326,9 @@ public class MainActivity extends Activity {
     }
 
     /**
-     * Several shared searches in one link: ?p=…&n=…&m=…&s=…&n=… (p a point, s a section, n / m the name and note of
-     * the one before them). Only these keys go on, in their order, each value checked like above and encoded again;
-     * at most 20 searches. Nothing usable → null.
+     * Several shared items in one link: ?p=…&n=…&m=…&s=…&mm=…&n=… (p a point, s a section, mm the points of a map
+     * measurement "E,N[,road,pálya];…", n / m the name and note of the one before them). Only these keys go on, in
+     * their order, each value checked like above and encoded again; at most 20 items. Nothing usable → null.
      */
     private static String multiQuery(Uri u) {
         String raw = u.getEncodedQuery();
@@ -346,9 +346,10 @@ public class MainActivity extends Activity {
                 continue;
             }
             boolean ok;
-            if (k.equals("p") || k.equals("s")) {
+            if (k.equals("p") || k.equals("s") || k.equals("mm")) {
                 if (n >= 20) break;
-                ok = v.length() <= 80 && v.matches("[0-9A-Za-z;,+. -]*");
+                ok = k.equals("mm") ? v.length() <= 2600 && v.matches("[0-9A-Za-z;,]*")
+                        : v.length() <= 80 && v.matches("[0-9A-Za-z;,+. -]*");
                 if (ok) n++;
                 last = ok;
             } else if (k.equals("n")) {
@@ -360,7 +361,7 @@ public class MainActivity extends Activity {
             }
             if (!ok) continue;
             q.append(q.length() == 0 ? "?" : "&").append(k).append('=')
-                    .append(k.equals("p") || k.equals("s") ? Uri.encode(v, ";,+") : Uri.encode(v));
+                    .append(k.equals("p") || k.equals("s") || k.equals("mm") ? Uri.encode(v, ";,+") : Uri.encode(v));
         }
         return n > 0 ? q.toString() : null;
     }

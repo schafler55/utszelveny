@@ -13,6 +13,13 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.3.4] – 2026-12-19 · kiadatlan
+Kiadatlan.
+
+- **Térképi mérések megosztása:** a kinyitott mentett térképi mérés kártyáján új „Megoszt” gomb. A szöveg: a mérés neve, kezdete és vége (út · szelvény) és a hossza, majd egy link, amely a mérés pontjait (`?mm=E,N,út,pálya;…`), a nevét és a megjegyzését viszi (legfeljebb 100 pont).
+- **Kijelölés a mentett méréseknél:** a „Mentett mérések” fejlécében is van kijelölés gomb; a sávban Töröl (több mérés törlése egyszerre) és Megoszt (legfeljebb 20, egy linkben). A GNSS mérések kimaradnak a megosztásból, mert a megtett út nem fér el egy linkben.
+- **Ilyen link megnyitása:** a mérést a megnyitó készülék újra kiszámolja a pontokból (minden pontot ugyanarra az útra és pályára illeszt, mint a küldőnél), így a hossz és a szelvények ugyanazok. A közös ablak kereséseket és méréseket is felsorol, a mentés mindkét listába ment; a már elmentett mérések (azonos pontok és név) nem kerülnek be újra. A név nélkül megosztott mérés a mentéskor kap automatikus nevet. Az Android alkalmazás is továbbadja ezeket a linkeket.
+
 ## [1.6.3.3] – 2026-12-19 · kiadatlan
 Kiadatlan.
 
