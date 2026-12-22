@@ -229,6 +229,22 @@ async def main_flow(b, url):
         await pg.click("#nPos")
     await step("photo with the fake camera, viewer", photo())
 
+    async def backup():
+        # saves a coordinate search over several roads too; the file comes back unchanged, and a doctored file brings in
+        # neither HTML nor an item that can't be shown (security audit 2026-12-22, S1–S3)
+        r = await pg.evaluate("""(()=>{
+          const at=(road,v)=>{const h=srchPoint(roadFind(road),v,0).hits[0];return h.lat.toFixed(6)+' '+h.lon.toFixed(6)};
+          srchSrc='coord';srchMode='sec';$('sC2').value=at('54',100123);$('sC3').value=at('53',200345);srchRun();srchSaveCur();
+          srchSrc='road';srchMode='pt';srchModeUI();
+          const t=bkHTML({}),D=bkParse(t),m=measList[0],P='<img src=x>';
+          const file=(L)=>t.replace(/(id="utszelveny-mentes">)[^]*?(<\\/script>)/,(_,a,z)=>a+JSON.stringify({app:'ÚtSzelvény',format:1,measurements:L}).replace(/</g,'\\u003c')+z);
+          const X=bkParse(file([{...m,accMax:P},{...m,note:{length:P}},{...m,pts:[null]},{...m,start:{}}])).measurements;
+          return {multi:!!srchList[0].multi,same:JSON.stringify([D.searches,D.measurements])===JSON.stringify([srchList,measList]),kept:X.length,html:JSON.stringify(X).includes('<img')}})()""")
+        await expect(r["multi"] and r["same"], f"the backup file should hold every saved item unchanged: {r}")
+        await expect(r["kept"] == 2 and not r["html"], f"a doctored backup file got through: {r}")
+        await pg.click("#nPos")
+    await step("backup file: route search saved, read back unchanged, doctored file refused", backup())
+
     async def gnss_off_kept():
         await pg.click("#gearBtn")
         await pg.click('#stabs button[data-t="gen"]')

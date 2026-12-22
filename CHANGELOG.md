@@ -13,6 +13,17 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.4.1] – 2026-12-22 · kiadatlan
+Kiadatlan.
+
+- **Biztonsági mentés, javítások** (a 2026. december 22-i biztonsági átvizsgálás után):
+  - A „Mentés fájlba” akkor is működik, ha van több úton át vezető (koordinátás) mentett szakasz; eddig ilyenkor az egész mentés hibával leállt.
+  - A visszaállítás csak rendben lévő kereséseket és méréseket enged be: egy sérült vagy szándékosan átírt fájl nem tud programkódot futtatni az alkalmazásban, és nem akaszthatja meg az indulását.
+  - Újabb verzióval készült mentésnél az alkalmazás szól, hogy előbb frissíteni kell.
+  - A mentés leírása jelzi, hogy a fájlban minden mentett hely olvasható.
+- **Adatvédelmi tájékoztató:** frissítve (a frissítések keresése nem kapcsolható ki; biztonsági mentés, megosztott linkek, Útvonal gomb).
+- **Webes változat:** az első megnyitáskor az internet nélküli példány biztosan az alkalmazás oldala, nem a kezdőlapé.
+
 ## [1.6.4.0] – 2026-12-22 · kiadatlan
 Kiadatlan.
 

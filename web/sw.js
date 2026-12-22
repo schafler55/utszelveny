@@ -1,4 +1,4 @@
-const C="utszelveny-v1.6.4.0";
+const C="utszelveny-v1.6.4.1";
 const FILES=["./manifest.webmanifest","./icon-192.png","./icon-512.png","./icon-maskable-512.png"];
 // A new version installs in the background and then waits: the app asks the user, and "Frissítés" sends "skip".
 // Otherwise it takes over once every ÚtSzelvény tab is closed. Saved data (localStorage) is not part of this cache,
@@ -10,7 +10,7 @@ const FILES=["./manifest.webmanifest","./icon-192.png","./icon-512.png","./icon-
 self.addEventListener("install",e=>{e.waitUntil((async()=>{
   const first=!(await caches.keys()).some(k=>k.startsWith("utszelveny-")),mode=first?"default":"reload";
   let url="./";
-  if(first){const w=(await self.clients.matchAll({type:"window",includeUncontrolled:true}))[0];if(w)url=w.url}
+  if(first){const w=(await self.clients.matchAll({type:"window",includeUncontrolled:true})).find(w=>w.url.startsWith(self.registration.scope));if(w)url=w.url}
   const r=await fetch(new Request(url,{cache:mode}));
   if(!r.ok)throw new Error("index.html: "+r.status);
   const c=await caches.open(C);
