@@ -34,6 +34,7 @@ import android.view.WindowManager;
 import android.webkit.GeolocationPermissions;
 import android.webkit.JavascriptInterface;
 import android.webkit.PermissionRequest;
+import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -82,6 +83,9 @@ public class MainActivity extends Activity {
     private static final int REQ_STORAGE = 3;
     private static final int REQ_TREE = 4;
     private static final int REQ_PRECISE = 5;
+    private static final int REQ_FILE = 6;
+    /** The page's file picker (Beállítások → Biztonsági mentés → Visszaállítás fájlból) waiting for a file. */
+    private ValueCallback<Uri[]> fileCb = null;
 
     private WebView web;
     private FrameLayout root;             // holds the WebView; its padding keeps the page clear of the keyboard / side bars
@@ -280,6 +284,24 @@ public class MainActivity extends Activity {
             @Override
             public void onPermissionRequestCanceled(PermissionRequest request) {
                 if (request == pendingCamera) pendingCamera = null;
+            }
+
+            // <input type="file"> of the page (Visszaállítás fájlból): the system picker, any file type – the page
+            // checks the content itself
+            @Override
+            public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams params) {
+                if (fileCb != null) fileCb.onReceiveValue(null);
+                fileCb = cb;
+                Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+                i.addCategory(Intent.CATEGORY_OPENABLE);
+                i.setType("*/*");
+                try {
+                    startActivityForResult(i, REQ_FILE);
+                } catch (ActivityNotFoundException e) {
+                    fileCb = null;
+                    cb.onReceiveValue(null);
+                }
+                return true;
             }
         });
 
@@ -821,6 +843,12 @@ public class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQ_FILE) {
+            Uri u = resultCode == RESULT_OK && data != null ? data.getData() : null;
+            if (fileCb != null) fileCb.onReceiveValue(u != null ? new Uri[]{u} : null);
+            fileCb = null;
+            return;
+        }
         if (requestCode != REQ_TREE) return;
         String id = pendingTreeId;
         pendingTreeId = null;

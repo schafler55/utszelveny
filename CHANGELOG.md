@@ -13,6 +13,14 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.4.0] – 2026-12-22 · kiadatlan
+Kiadatlan.
+
+- **Biztonsági mentés:** Beállítások → Általános → új „Biztonsági mentés” csoport.
+  - **Mentés fájlba:** a beállítások, a mentett keresések és a mentett mérések (a GNSS nyomvonalakkal, nevekkel, megjegyzésekkel) egyetlen fájlba: „ÚtSzelvény biztonsági mentés ÉÉÉÉ-HH-NN.html” (Android: Letöltések mappa; böngészőben letöltés). A fájl bármelyik böngészőben, internet nélkül is olvasható: minden mentett keresés és mérés egy kártya kis térképpel (az alkalmazás saját térképéből, mentéskor készül), útszámtáblával, szelvénnyel, hosszal, dátummal, megjegyzéssel, a mérések pontjaival, „Megnyitás az ÚtSzelvényben” és „Google Térkép” gombbal; alatta a beállítások a Beállítások füleinek csoportjaiban, a csúszkák értékeivel együtt; fent szűrőmező. Világos vagy sötét a rendszer szerint.
+  - **Visszaállítás fájlból:** egy ilyen fájl kiválasztása után ablak mutatja, mi van benne; a keresések, a mérések és a beállítások külön jelölhetők (a beállítások alapból nincsenek bejelölve), és választható, hogy a meglévő mentettek megmaradjanak (a már meglévők kimaradnak) vagy törlődjenek. Visszaállítás után az alkalmazás újraindul.
+  - Az Android alkalmazás most fájlt is tud választani a weboldal számára (a visszaállításhoz).
+
 ## [1.6.3.7] – 2026-12-22 · kiadatlan
 Kiadatlan.
 
