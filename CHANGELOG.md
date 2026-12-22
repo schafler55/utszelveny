@@ -13,6 +13,12 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.3.6] – 2026-12-22 · kiadatlan
+Kiadatlan.
+
+- **GNSS mérések megosztása:** a GNSS mérés kártyáján is van „Megoszt” gomb, és a „Mentett mérések” kijelölésével is megosztható. A teljes nyomvonal nem fér el egy linkben, ezért térképi mérésként osztódik meg, a lehető legkevesebb ponttal: kezdet, vég, a rögzített pontok (P) és minden útváltás; további pont csak ott kerül bele, ahol az úthálózaton számolt útvonal nem követné a megtett utat (pl. oda-vissza mérésnél a fordulópont). A link a GNSS szerinti hosszt, a kezdés idejét, az időtartamot és a legrosszabb pontosságot is viszi (`&g=`). A megosztott szövegben: „(1,111 km, GNSS mérés)”.
+- **A fogadó telefonon** térképi mérésként kerül a mentettek közé, a mérés eredeti időpontjával. A kinyitott kártya tetején „GNSS mérésből átalakítva” doboz; a részleteknél „Mérve”, „Eredetileg” (GNSS mérés · hossz · időtartam) és „Legrosszabb pontosság” sor. Az Android alkalmazás ezeket a linkeket is továbbadja.
+
 ## [1.6.3.5] – 2026-12-19 · kiadatlan
 Kiadatlan.
 

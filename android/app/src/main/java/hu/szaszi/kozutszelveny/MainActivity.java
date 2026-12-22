@@ -327,7 +327,8 @@ public class MainActivity extends Activity {
 
     /**
      * Several shared items in one link: ?p=…&n=…&m=…&s=…&mm=…&n=… (p a point, s a section, mm the points of a map
-     * measurement "E,N[,road,pálya];…", n / m the name and note of the one before them). Only these keys go on, in
+     * measurement "E,N[,road,pálya];…", n / m the name and note of the one before them, g the GNSS data of a shared
+     * GNSS measurement "length,start,duration[,accuracy]" after its mm). Only these keys go on, in
      * their order, each value checked like above and encoded again; at most 20 items. Nothing usable → null.
      */
     private static String multiQuery(Uri u) {
@@ -335,7 +336,8 @@ public class MainActivity extends Activity {
         if (raw == null) return null;
         StringBuilder q = new StringBuilder();
         int n = 0;
-        boolean last = false;   // the p / s before an n / m was kept
+        boolean last = false;   // the p / s / mm before an n / m was kept
+        boolean lastMm = false; // … and it was an mm (g belongs only to that)
         for (String pair : raw.split("&")) {
             int i = pair.indexOf('=');
             if (i <= 0) continue;
@@ -352,16 +354,19 @@ public class MainActivity extends Activity {
                         : v.length() <= 80 && v.matches("[0-9A-Za-z;,+. -]*");
                 if (ok) n++;
                 last = ok;
+                lastMm = ok && k.equals("mm");
             } else if (k.equals("n")) {
                 ok = last && v.length() <= 80;
             } else if (k.equals("m")) {
                 ok = last && v.length() <= 500;
+            } else if (k.equals("g")) {
+                ok = lastMm && v.length() <= 40 && v.matches("[0-9,]*");
             } else {
                 continue;
             }
             if (!ok) continue;
             q.append(q.length() == 0 ? "?" : "&").append(k).append('=')
-                    .append(k.equals("p") || k.equals("s") || k.equals("mm") ? Uri.encode(v, ";,+") : Uri.encode(v));
+                    .append(k.equals("p") || k.equals("s") || k.equals("mm") || k.equals("g") ? Uri.encode(v, ";,+") : Uri.encode(v));
         }
         return n > 0 ? q.toString() : null;
     }
