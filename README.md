@@ -14,7 +14,7 @@ Fotóidra ráírja a helyet és az időt, a méréseidet pedig elnevezheted és 
 Böngészőben és Android-alkalmazásként is fut. Az úthálózati adatok a készüléken vannak, így a szelvényezés internet
 nélkül is működik. Csak a térkép alapréteghez kell internetkapcsolat.
 
-**Verzió:** V1.6.4.1 · [Változásnapló](CHANGELOG.md) · © 2026 Szászi Dániel · Licenc: GPL-3.0
+**Verzió:** V1.6.5.0 · [Változásnapló](CHANGELOG.md) · © 2026 Szászi Dániel · Licenc: GPL-3.0
 
 ## Funkciók
 
@@ -66,6 +66,9 @@ a pozíció a kép adatai közé (EXIF) is bekerül. Az Android alkalmazás alap
 a beállításokban a Képek / ÚtSzelvény vagy bármely választott mappa is megadható.
 A kamera képe két ujjal nagyítható. Az exponáló gomb melletti gombbal megjegyzés írható a fotókra: a bélyegző alá kerül (és a fájl adataiba), minden következő fotóra, amíg ki nem törlöd – az alkalmazás bezárása után is megmarad.
 Az Android alkalmazásban a hangerőgombokkal (vagy Bluetooth-os távkioldóval) is lehet exponálni.
+
+A Fotó / Videó kapcsolóval videó is felvehető ugyanezzel a bélyegzővel, amely felvétel közben végig frissül (1080p, hang nélkül, percenként kb. 75 MB).
+Az Android alkalmazás a felvételt folyamatosan menti a fotók mappájába, böngészőben a videó a leállításkor töltődik le. A felvétel csak addig fut, amíg a Fotó oldal látszik.
 
 ![Fotó funkció – valódi fotók](screenshots/foto.jpg)
 
@@ -155,7 +158,7 @@ Az alkalmazás Claude Opus 5.5 segítségével készült.
 
 ## Adatvédelem
 
-<b>Az alkalmazás nem gyűjt és nem továbbít személyes adatokat:</b> nincs fiók, reklám vagy analitika. A helyadataid, méréseid, kereséseid és beállításaid csak helyben tárolódnak, a fotók pedig közvetlenül a készülékedre mentődnek.
+<b>Az alkalmazás nem gyűjt és nem továbbít személyes adatokat:</b> nincs fiók, reklám vagy analitika. A helyadataid, méréseid, kereséseid és beállításaid csak helyben tárolódnak, a fotók és a videók pedig közvetlenül a készülékedre mentődnek.
 Az alaptérkép az OpenStreetMap és az Esri szervereiről töltődik le, így ezek a szolgáltatók – mint bármely weboldal esetében – látják az IP-címedet és a betöltött térképrészletet. Az Utcakép és az Útvonal gomb a Google Térképet, a Névjegy Támogatás gombja a Revolut fizetési oldalát nyitja meg.
 A frissítések keresése a GitHub szerveréről kérdezi le a legújabb verzió számát, így a GitHub látja az IP-címedet.
 A teljes tájékoztató: [Adatvédelmi tájékoztató](https://utszelveny.hu/adatvedelem.html).
@@ -204,6 +207,7 @@ Ha olyan hibát találsz, ami itt nem szerepel, jelezd [issue-ként](https://git
 - **Alkalmazásokba épített böngészők** (Facebook, Messenger stb.): gyakran nem adják át a helyadatot, ezért érdemes az oldalt Chrome-ban megnyitni.
 - **Linkek az Android alkalmazásban:** néhány alkalmazás (pl. Facebook, Messenger) a saját böngészőjében nyitja meg a megosztott linket, ilyenkor a webalkalmazás indul. Az Android a telepítéskor ellenőrzi, hogy az alkalmazás megnyithatja-e a utszelveny.hu linkeket; ha ez egy telefonon nem sikerült, az alkalmazás Android beállításaiban (alapértelmezett megnyitás, támogatott linkek) kézzel is bekapcsolható.
 - **iPhone:** kevésbé tesztelt. A Safari alsó sávja eltakarja a térkép alját; a főképernyőre tett webalkalmazásban nincs böngészősáv.
+- **Videó:** a képernyő kikapcsolásakor vagy másik alkalmazás megnyitásakor a felvétel leáll. Böngészőben legfeljebb kb. 8 perces lehet, az Android alkalmazásban Android 10 kell hozzá.
 - **Csak az Android alkalmazásban:** a műholdak listája, az exponálás a hangerőgombokkal, a maximális fényerő HUD módban és a fotók mappájának választása.
 - **Internet:** csak a térkép alapréteghez kell, az utak és minden adat internet nélkül is működik.
 - **Android Auto:** nem támogatott, mert az ÚtSzelvény nincs a Google Play Áruházban.
@@ -222,7 +226,6 @@ Időpont nélkül:
 
 ### Jelenleg nem tervezett
 - **iPhone alkalmazás:** a webalkalmazás iPhone-on is működik, a főképernyőre téve böngészősáv nélkül, teljes képernyőn fut. Egy App Store-os alkalmazáshoz éves díjas Apple fejlesztői tagság és App Store-jóváhagyás kellene, és külön kellene karbantartani.
-- **Videó:** a cél a hellyel és szelvénnyel bélyegzett fotó; a bélyegzett videó sok munka lenne, és nagyon nagy fájlokat adna.
 - **Önkormányzati és egyéb helyi utak:** nincs hozzájuk nyílt, szelvényezett adatforrás, a NAP csak az országos közutakat tartalmazza.
 - **Android Auto:** Google Play kiadás nélkül nem megoldható.
 - **Google Play kiadás:** talán egy későbbi főverzióban.

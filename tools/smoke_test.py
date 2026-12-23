@@ -229,6 +229,35 @@ async def main_flow(b, url):
         await pg.click("#nPos")
     await step("photo with the fake camera, viewer", photo())
 
+    async def video():
+        # Fotó → Videó: a short recording, stopped by leaving the page; the file must have an index (moov at the end),
+        # play in the viewer, and photos must work again afterwards
+        await pg.click("#nFoto")
+        await wait_js(pg, "!document.getElementById('camShut').disabled", 10000)
+        await pg.click("#camModeSeg button[data-v=video]")
+        await wait_js(pg, "camVid&&!!camStream&&$('camV').videoWidth>0", 10000)
+        n = await pg.evaluate("camShots.length")
+        await pg.click("#camShut")
+        await wait_js(pg, "!!vid&&vid.size>0", 10000)
+        await pg.wait_for_timeout(2200)
+        await pg.click("#nPos")
+        await wait_js(pg, f"!vid&&camShots.length==={n + 1}", 10000)
+        boxes = await pg.evaluate("""(async()=>{const b=new Uint8Array(await camShots[camShots.length-1].blob.arrayBuffer()),L=[];
+            const end=mp4Each(b,(name)=>L.push(name));return [L.join(' '),end===b.length]})()""")
+        await expect(boxes[1] and boxes[0].startswith("ftyp free") and boxes[0].endswith("mdat moov") and "moof" not in boxes[0],
+                     f"the video has no proper index: {boxes}")
+        await pg.click("#nFoto")
+        await pg.click("#camThumb")
+        await pg.click("#cvPlay")
+        await wait_js(pg, "$('cvVid').currentTime>.3&&isFinite($('cvVid').duration)", 10000)
+        await pg.click("#cvClose")
+        await pg.click("#camModeSeg button[data-v=photo]")
+        await wait_js(pg, "!camVid&&!!camStream&&$('camV').videoWidth>0", 10000)
+        await pg.click("#camShut")
+        await wait_js(pg, f"camShots.length==={n + 2}", 10000)
+        await pg.click("#nPos")
+    await step("video: record, index, play, back to photos", video())
+
     async def backup():
         # saves a coordinate search over several roads too; the file comes back unchanged, and a doctored file brings in
         # neither HTML nor an item that can't be shown (security audit 2026-12-22, S1–S3)
