@@ -13,6 +13,11 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.5.3] – 2026-12-24 · kiadatlan
+Kiadatlan.
+
+- **Mentett keresések és mérések:** a lista fejlécében lévő három gomb bekapcsolt színe ugyanaz a halvány zöld, mint a választóké (pl. Pont / Szakasz), és a gombok nem érnek össze.
+
 ## [1.6.5.2] – 2026-12-24 · kiadatlan
 Kiadatlan.
 
