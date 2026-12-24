@@ -274,6 +274,33 @@ async def main_flow(b, url):
         await pg.click("#nPos")
     await step("backup file: route search saved, read back unchanged, doctored file refused", backup())
 
+    async def saved_filter():
+        # the three buttons of a saved list's header (user, 2026-12-24): Szűrés, compact view, selection
+        await pg.evaluate("""(()=>{for(const [q,n,m] of [['26;0;31;417','Kidőlt fa','Tűzoltóság értesítve'],['84;0;41;158','Vízelvezetés','Árok a 26-os kútnál']]){
+          const r=linkItem(q,false,n,m);r.it.id=r.it.t=Date.now()+srchList.length;srchList.unshift(r.it)}srchSave();srchOpen=null;showView('srch')})()""")
+        n = await pg.evaluate("srchList.length")
+        names = "[...document.querySelectorAll('#srchList .mitem')].map(e=>e.querySelector('.t,.mname,.crn').textContent.trim()).join('|')"
+        await pg.click("#srchViewBtn")
+        await expect(await pg.evaluate("S.svCmp===true&&document.querySelectorAll('#srchList .cr').length") == n, "compact view: every closed item should be a row")
+        await pg.click("#srchFindBtn")
+        await pg.keyboard.type("26")
+        r = await pg.evaluate(names)
+        await expect(r.startswith("Kidőlt fa|") and "Vízelvezetés" in r, f"„26” should find road 26 first, then the note: {r}")
+        await expect(await pg.evaluate("getComputedStyle(document.querySelector('.sctl')).display==='none'&&!!document.querySelector('#srchList .shield.hit')&&!!document.querySelector('#srchList .fnote mark')"),
+                     "Szűrés: the form should fold away, the sign and the note's word be marked")
+        await pg.fill("#srchQi", "KIDOLT 31+4")
+        await expect(await pg.evaluate(names) == "Kidőlt fa", "Szűrés should ignore accents and capitals and need every word")
+        await pg.click("#srchList .crt")
+        await pg.wait_for_selector("#srchList .mitem.open:not(.cr) .mbtns")
+        await pg.fill("#srchQi", "<b>nincs")
+        await expect(await pg.is_visible("#srchNone") and not await pg.locator("#srchList .mitem").count(), "Nincs találat did not show")
+        await pg.click("#srchNone button")
+        await expect(await pg.evaluate("SS.q===null&&$('srchQ').hidden&&document.querySelectorAll('#srchList .mitem').length") == n, "Szűrés törlése should bring every item back")
+        await pg.click("#srchViewBtn")
+        await expect(not await pg.locator("#srchList .cr").count(), "the button should switch back to the cards")
+        await pg.evaluate("showView('pos')")
+    await step("saved items: Szűrés (road first, note, accents, none), compact view, opened card", saved_filter())
+
     async def gnss_off_kept():
         await pg.click("#gearBtn")
         await pg.click('#stabs button[data-t="gen"]')

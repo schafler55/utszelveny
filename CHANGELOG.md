@@ -13,6 +13,13 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.5.2] – 2026-12-24 · kiadatlan
+Kiadatlan.
+
+- **Szűrés a mentett keresések és mérések között:** a lista fejlécében új nagyító gomb. Az útszámban, a szelvényben, a névben, a típusban és a megjegyzésben is keres; az ékezet és a kis- vagy nagybetű nem számít, több szónál mindnek szerepelnie kell. Elöl az az út áll, amelynek pontosan ez a száma; ha a szó csak a megjegyzésben van, a megjegyzés sora is megjelenik. Szűrés közben a fölötte lévő űrlap eltűnik, hogy a találatok a billentyűzet fölött maradjanak.
+- **Tömör nézet:** a mellette lévő gombbal a mentett elemek kétsoros sorokra válthatók, így kb. kétszer annyi fér a képernyőre. Koppintásra az elem a megszokott kártyaként nyílik ki; a térképi megjelenítést a szem ikon kapcsolja. A választás a két listára együtt érvényes, és megmarad.
+- **Javítás:** a kijelölő sáv „Megoszt” gombja kb. 400–430 képpont széles telefonokon kilógott a sávból.
+
 ## [1.6.5.1] – 2026-12-24 · kiadatlan
 Kiadatlan.
 
