@@ -13,6 +13,12 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.5.4] – 2026-12-24 · kiadatlan
+Kiadatlan.
+
+- **Az út megnevezése a hivatalos szóhasználat szerint:** a főutak (1–3 számjegy) neve „55. számú másodrendű főút”, a mellékutaké (4–5 számjegy) „5301. jelű összekötő út”, a gyorsforgalmi utaké „M3 autópálya”. Eddig minden út „sz.” volt. A Pozíció oldalon, a méréseknél, a hidak kártyáján és a fotók EXIF-leírásában változott.
+- **Pozíció:** keskeny kijelzőn vagy nagyobb betűméretnél az út megnevezésének sora nem csúszik a megosztás gomb alá.
+
 ## [1.6.5.3] – 2026-12-24 · kiadatlan
 Kiadatlan.
 

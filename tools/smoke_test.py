@@ -17,6 +17,7 @@ blocked, so the test never loads OpenStreetMap tiles.
 import asyncio
 import http.server
 import os
+import re
 import socketserver
 import sys
 import threading
@@ -103,6 +104,15 @@ async def main_flow(b, url):
     async def on_road():
         await wait_js(pg, "(()=>{const e=document.querySelector('#hero .ch');return !!e&&/^46\\+2\\d\\d$/.test(e.textContent)})()", 8000)
     await step("Pozíció shows road 7 at 46+2xx", on_road())
+
+    async def road_words():
+        # main roads "számú", minor roads "jelű", motorways neither; the small line of the main card uses it
+        got = await pg.evaluate("[roadRef('55',KUT[4]),roadNo('7'),roadNo('354',4),roadRef('5301',KUT[5]),roadNo('10605',8),roadRef('M3',KUT[1]),roadNo('M3',1),roadNo('M3'),TX('bridges.type_road',{road:roadNo('M1')})]")
+        await expect(got == ["55. számú másodrendű főút", "7. számú út", "354. számú út", "5301. jelű összekötő út", "10605. jelű út",
+                             "M3 autópálya", "M3 autópálya", "M3", "M1 hídja"], f"road names in words: {got}")
+        line = await pg.evaluate("document.querySelector('#hero .rsub').textContent")
+        await expect(re.fullmatch(r"7\. számú (első|másod)rendű főút · tengelytől \d+ m", line), f"the line under the chainage: {line}")
+    await step("road names in words: számú / jelű / autópálya", road_words())
 
     async def pages():
         for n in ["nMap", "nSrch", "nMeas", "nFoto", "nPos"]:
