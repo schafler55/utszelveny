@@ -632,6 +632,18 @@ async def town_sign(b, url):
         await expect(await pg.evaluate("parseFloat(document.querySelector('#spdCard .sec-t').style.paddingRight)>=$('spdKmh').offsetWidth"),
                      "the speed card title should keep clear of the GNSS speed bubble")
     await step("town sign fits the speed card (narrow phone, 110 %)", run())
+
+    async def road_line():
+        # the position arrives while Térkép is open, then Pozíció: the road line in two rows, not under the share button
+        await pg.click("#nMap")
+        await pg.evaluate("""(()=>{const h=srchPoint(roadFind('5301'),450970,0).hits[0],q=pointAt(h.s,h.along),ll=EOV.inv(q.E,q.N);
+          for(let i=0;i<4;i++)onFix({coords:{latitude:ll.lat,longitude:ll.lon,accuracy:4,speed:0,heading:null},timestamp:Date.now()})})()""")
+        await pg.click("#nPos")
+        got = await pg.evaluate("""(()=>{const e=document.querySelector('#hero .rline'),b=document.querySelector('#hero .hshr').getBoundingClientRect(),c=$('hero').getBoundingClientRect(),
+          P=[...e.querySelectorAll('b')].map(x=>x.getBoundingClientRect()),r=Math.max(...P.map(p=>p.right));
+          return [e.textContent.startsWith('5301. jelű összekötő út'),e.classList.contains('two'),r<b.left,Math.abs((P[0].left+P[0].right)-(c.left+c.right))<4]})()""")
+        await expect(got == [True, True, True, True], f"the road line of the main card (text, two rows, clear of the share button, centred): {got}")
+    await step("road line of the main card clear of the share button (narrow phone, 110 %)", road_line())
     await ctx.close()
 
 

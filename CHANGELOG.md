@@ -13,6 +13,11 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.5.5] – 2026-12-24 · kiadatlan
+Kiadatlan.
+
+- **Pozíció:** az út megnevezésének sora akkor is jól törik két sorba, ha a pozíció nem frissül (kézi pozíció), vagy a kijelző mérete változik.
+
 ## [1.6.5.4] – 2026-12-24 · kiadatlan
 Kiadatlan.
 
