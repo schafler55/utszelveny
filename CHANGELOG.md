@@ -14,7 +14,7 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 jelzi, mely változatokat tartalmazza.
 
 ## [1.6.5.0] – 2026-12-23 · kiadatlan
-Kiadatlan, a `video` ágon.
+Kiadatlan.
 
 - **Fotó oldal, Fotó / Videó kapcsoló:** a kamera képe videóként is felvehető, az útszám, a szelvény, a dátum, az idő és a megjegyzés végig a képen van, és felvétel közben is frissül.
   - 1080p, hang nélkül, percenként kb. 75 MB. A piros gomb indítja és leállítja, az Android alkalmazásban a hangerőgombok is.
