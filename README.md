@@ -14,7 +14,7 @@ Fotóidra ráírja a helyet és az időt, a méréseidet pedig elnevezheted és 
 Böngészőben és Android-alkalmazásként is fut. Az úthálózati adatok a készüléken vannak, így a szelvényezés internet
 nélkül is működik. Csak a térkép alapréteghez kell internetkapcsolat.
 
-**Verzió:** V1.6.5.0 · [Változásnapló](CHANGELOG.md) · © 2026 Szászi Dániel · Licenc: GPL-3.0
+**Verzió:** V1.6.5.1 · [Változásnapló](CHANGELOG.md) · © 2026 Szászi Dániel · Licenc: GPL-3.0
 
 ## Funkciók
 
@@ -55,7 +55,7 @@ A keresések elmenthetők és elnevezhetők, egyenként kapcsolóval jeleníthet
 ### Mérés
 - **GNSS mérés:** indítás és leállítás között méri a megtett utat és a szelvény szerinti hosszt; több úton át szakaszokra bont, közbenső pontokat rögzít.
 - **Mérés a térképen:** lerakott pontok között légvonal, úton mért (legrövidebb útvonal az országos hálózaton) és szelvény szerinti távolság. A Beállításokban bekapcsolható, hogy az útvonal az egyirányú szakaszokon és az osztott pályákon csak a forgalom irányában haladjon.
-- **Biztonsági mentés:** a beállítások, a mentett keresések és mérések egyetlen .html fájlba menthetők (Beállítások → Általános). A fájl böngészőben is olvasható (kártyák kis térképpel, a beállítások értékeivel), és ebből visszaállítható, akár másik telefonon is.
+- **Biztonsági mentés:** a beállítások, a mentett keresések és mérések egyetlen .html fájlba menthetők (Beállítások → Általános). A fájl böngészőben is olvasható (kártyák kis térképpel, a beállítások értékeivel), és ebből visszaállítható, akár másik telefonon is. Az Android alkalmazásnál ugyanezek az adatok a telefon Google biztonsági mentésébe is bekerülnek, ha az be van kapcsolva.
 - **Mentett mérések:** elnevezhetők, megjegyzés írható hozzájuk, térképen megjeleníthetők, CSV-be exportálhatók a Beállításokból (a kezelő vállalattal, megyei igazgatósággal és mérnökséggel együtt).
 
 ![Mérés oldal](screenshots/meres.png)
@@ -117,7 +117,7 @@ A térkép északkal felfelé vagy menetirány szerint elforgatva is használhat
 | `web/` | A webalkalmazás; a legutóbbi stabil kiadásé a https://utszelveny.hu/app/, a `main` ágé a https://utszelveny.hu/dev/ címre kerül |
 | `web/index.html` | A teljes alkalmazás (kód + beépített úthálózati adatok), egyetlen fájl; a fejlécben lévő Content Security Policy sorolja fel, mely szerverekhez fordulhat (új térképréteg vagy szolgáltatás esetén bővíteni kell) |
 | `web/sw.js`, `web/manifest.webmanifest`, `web/icon-*.png` | Telepíthető webalkalmazás (PWA) offline gyorsítótárral |
-| `android/` | Android keret (WebView), amely a `web/index.html`-t futtatja, külső könyvtár nélkül; a mentett adatok nem kerülnek a telefon Google biztonsági mentésébe (`allowBackup="false"`, `res/xml/data_extraction_rules.xml`) |
+| `android/` | Android keret (WebView), amely a `web/index.html`-t futtatja, külső könyvtár nélkül; a telefon Google biztonsági mentésébe csak a mentett keresések, mérések és beállítások kerülnek (`allowBackup="true"`, `res/xml/data_extraction_rules.xml`, `backup_rules.xml`) |
 | `.github/workflows/android.yml` | Megépíti az APK-t aláírás nélkül, majd külön lépésben aláírja: a stabil kiadást (`V*` címke) a kiadási kulccsal a védett `release` környezetből, a `main` ágat (`apk-latest`) és a teszt ágakat a fejlesztői kulccsal „ÚtSzelvény DEV” néven; a kész APK-t a GitHub saját `gh` eszköze teszi ki a kiadás oldalára |
 | `.github/scripts/sign-apk.sh` | Az APK aláírása (zipalign + apksigner); a kulcsfájl csak az aláírás idejére jön létre |
 | `.github/dependabot.yml` | A GitHub Actions lépések commit SHA-ra rögzítettek; a Dependabot havonta javasolja a frissítésüket, és az Android buildét (Android Gradle plugin) is |
@@ -158,7 +158,7 @@ Az alkalmazás Claude Opus 5.5 segítségével készült.
 
 ## Adatvédelem
 
-<b>Az alkalmazás nem gyűjt és nem továbbít személyes adatokat:</b> nincs fiók, reklám vagy analitika. A helyadataid, méréseid, kereséseid és beállításaid csak helyben tárolódnak, a fotók és a videók pedig közvetlenül a készülékedre mentődnek.
+<b>Az alkalmazás nem gyűjt és nem továbbít személyes adatokat:</b> nincs fiók, reklám vagy analitika. A helyadataid, méréseid, kereséseid és beállításaid a készülékeden tárolódnak, a fotók és a videók pedig közvetlenül oda mentődnek. Az Android alkalmazásnál a mérések, a keresések, a beállítások és az utolsó ismert hely a telefon Google biztonsági mentésébe is bekerülnek, ha az be van kapcsolva.
 Az alaptérkép az OpenStreetMap és az Esri szervereiről töltődik le, így ezek a szolgáltatók – mint bármely weboldal esetében – látják az IP-címedet és a betöltött térképrészletet. Az Utcakép és az Útvonal gomb a Google Térképet, a Névjegy Támogatás gombja a Revolut fizetési oldalát nyitja meg.
 A frissítések keresése a GitHub szerveréről kérdezi le a legújabb verzió számát, így a GitHub látja az IP-címedet.
 A teljes tájékoztató: [Adatvédelmi tájékoztató](https://utszelveny.hu/adatvedelem.html).
@@ -206,7 +206,7 @@ Ha olyan hibát találsz, ami itt nem szerepel, jelezd [issue-ként](https://git
 - **Hozzávetőleges helyadat (Android 12-től):** ha az Android alkalmazás csak a hozzávetőleges helyet kapja meg, nem tudja megállapítani az utat; ilyenkor a Pozíció oldal tetején figyelmeztetés jelenik meg „Pontos hely engedélyezése” gombbal.
 - **Alkalmazásokba épített böngészők** (Facebook, Messenger stb.): gyakran nem adják át a helyadatot, ezért érdemes az oldalt Chrome-ban megnyitni.
 - **Linkek az Android alkalmazásban:** néhány alkalmazás (pl. Facebook, Messenger) a saját böngészőjében nyitja meg a megosztott linket, ilyenkor a webalkalmazás indul. Az Android a telepítéskor ellenőrzi, hogy az alkalmazás megnyithatja-e a utszelveny.hu linkeket; ha ez egy telefonon nem sikerült, az alkalmazás Android beállításaiban (alapértelmezett megnyitás, támogatott linkek) kézzel is bekapcsolható.
-- **iPhone:** kevésbé tesztelt. A Safari alsó sávja eltakarja a térkép alját; a főképernyőre tett webalkalmazásban nincs böngészősáv.
+- **iPhone:** kevésbé tesztelt. Böngészőlapon az iPhone törölheti a mentett kereséseket és méréseket, ha kb. egy hétig nem nyitod meg az ÚtSzelvényt; a főképernyőre tett webalkalmazásban megmaradnak ([útmutató](https://utszelveny.hu/iphone)). A Safari alsó sávja eltakarja a térkép alját; a főképernyőre tett webalkalmazásban nincs böngészősáv.
 - **Videó:** a képernyő kikapcsolásakor vagy másik alkalmazás megnyitásakor a felvétel leáll. Böngészőben legfeljebb kb. 8 perces lehet, az Android alkalmazásban Android 10 kell hozzá.
 - **Csak az Android alkalmazásban:** a műholdak listája, az exponálás a hangerőgombokkal, a maximális fényerő HUD módban és a fotók mappájának választása.
 - **Internet:** csak a térkép alapréteghez kell, az utak és minden adat internet nélkül is működik.

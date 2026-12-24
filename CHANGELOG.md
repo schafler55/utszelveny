@@ -13,6 +13,12 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.5.1] – 2026-12-24 · kiadatlan
+Kiadatlan.
+
+- **Android, Google biztonsági mentés:** a mentett keresések, mérések és a beállítások bekerülnek a telefon Google biztonsági mentésébe, ha az be van kapcsolva a telefonon, így újratelepítés után vagy új telefonon visszaállhatnak. A fotók, a videók és a gyorsítótár nem kerülnek bele. Az indítási tájékoztató, a Névjegy és az adatvédelmi tájékoztató szövege ehhez igazodik.
+- **iPhone, figyelmeztetés adatvesztésre:** a böngészőben megjelenő tipp és az iPhone útmutató külön kiemeli, hogy böngészőlapon az iPhone kb. egy hét kihagyás után törölheti a mentett kereséseket és méréseket, a főképernyőre kitett appban viszont megmaradnak.
+
 ## [1.6.5.0] – 2026-12-23 · kiadatlan
 Kiadatlan.
 
