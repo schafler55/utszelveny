@@ -22,6 +22,7 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.ParcelFileDescriptor;
 import android.provider.DocumentsContract;
 import android.provider.MediaStore;
 import android.util.Base64;
@@ -53,8 +54,12 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.net.URLConnection;
+import java.nio.ByteBuffer;
+import java.nio.channels.FileChannel;
 import java.util.Collections;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -62,7 +67,8 @@ import java.util.concurrent.TimeUnit;
  * The whole app is assets/index.html (the same file as the web app); this class only shows it,
  * asks for the location (GNSS) and camera permissions, passes the satellite status to the page, keeps the screen on,
  * and through the "AndroidBridge" JS bridge saves files (photo → the folder chosen in the Fotó settings, by default
- * DCIM/ÚtSzelvény; CSV → Download), shares them and copies text to the clipboard.
+ * DCIM/ÚtSzelvény; CSV → Download), shares them and copies text to the clipboard. A video of the Fotó page arrives in
+ * pieces while it is being recorded and goes into the same folder (vidOpen, vidWrite, vidClose).
  * Texts: this class shows no Hungarian text of its own. Failures go to the page as codes ("write", "scan:<path>"),
  * whose texts are in the "native" group of the page's texts block; the share sheet title comes from the page.
  * HUD mode: full screen, maximum brightness and a locked orientation (setHud).
@@ -792,6 +798,66 @@ public class MainActivity extends Activity {
             });
         }
 
+        /* Videó: the page opens a file, sends a piece every second and closes it (one worker thread keeps the order) */
+
+        /** Whether video can be saved: Android 10+ (before that the shared folders work in another way). */
+        @JavascriptInterface
+        public boolean hasVideo() {
+            return Build.VERSION.SDK_INT >= 29;
+        }
+
+        @JavascriptInterface
+        public void vidOpen(final String name, final String id) {
+            vidJob(id, () -> {
+                vidShut();
+                vidUri = createVideo(safeName(name));
+                vidOut = getContentResolver().openOutputStream(vidUri);
+                if (vidOut == null) throw new IOException("write");
+            });
+        }
+
+        @JavascriptInterface
+        public void vidWrite(final String b64, final String id) {
+            vidJob(id, () -> {
+                if (vidOut == null) throw new IOException("write");
+                try {
+                    vidOut.write(Base64.decode(b64, Base64.DEFAULT));
+                } catch (IOException e) {
+                    throw new IOException("write");   // e.g. the storage is full
+                }
+            });
+        }
+
+        /** Closes the video. free: places (comma-separated) of the boxes that the index at the end replaces, "" = none. */
+        @JavascriptInterface
+        public void vidClose(final String free, final String id) {
+            vidJob(id, () -> {
+                vidShut();
+                if (free.isEmpty()) return;
+                try (ParcelFileDescriptor fd = getContentResolver().openFileDescriptor(vidUri, "rw");
+                     FileOutputStream os = new FileOutputStream(fd.getFileDescriptor());
+                     FileChannel ch = os.getChannel()) {
+                    for (String at : free.split(",")) {
+                        ch.write(ByteBuffer.wrap(new byte[]{'f', 'r', 'e', 'e'}), Long.parseLong(at) + 4);
+                    }
+                }
+            });
+        }
+
+        /** Plays a saved video in the phone's own player. */
+        @JavascriptInterface
+        public void openFile(final String uri, final String mime, final String id) {
+            runOnUiThread(() -> {
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW).setDataAndType(Uri.parse(uri), mime)
+                            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));
+                    done(id, true, "", uri);
+                } catch (Exception e) {
+                    done(id, false, String.valueOf(e.getMessage()), "");
+                }
+            });
+        }
+
         /** Opens the Android share sheet for a file saved before (content:// uri from saveFile); title from the page. */
         @JavascriptInterface
         public void shareFile(final String uri, final String mime, final String title, final String id) {
@@ -810,6 +876,52 @@ public class MainActivity extends Activity {
                 }
             });
         }
+    }
+
+    /* ---------- video file ---------- */
+    private interface VidStep {
+        void run() throws IOException;
+    }
+
+    private final ExecutorService vidThread = Executors.newSingleThreadExecutor();
+    private OutputStream vidOut;
+    private Uri vidUri;
+
+    private void vidJob(String id, VidStep step) {
+        vidThread.execute(() -> {
+            try {
+                step.run();
+                done(id, true, "", String.valueOf(vidUri));
+            } catch (Exception e) {
+                done(id, false, String.valueOf(e.getMessage()), "");
+            }
+        });
+    }
+
+    private void vidShut() throws IOException {
+        OutputStream os = vidOut;
+        vidOut = null;
+        if (os != null) os.close();
+    }
+
+    /** An empty video in the photo folder. Not marked as pending: it stays in the gallery if the app dies while recording. */
+    private Uri createVideo(String name) throws IOException {
+        String key = prefs().getString("photoDir", "dcim");
+        Uri tree = "custom".equals(key) ? photoTree() : null;
+        Uri u;
+        if (tree != null) {
+            u = DocumentsContract.createDocument(getContentResolver(), DocumentsContract.buildDocumentUriUsingTree(tree,
+                    DocumentsContract.getTreeDocumentId(tree)), "video/mp4", name);
+        } else {
+            ContentValues v = new ContentValues();
+            v.put(MediaStore.MediaColumns.DISPLAY_NAME, name);
+            v.put(MediaStore.MediaColumns.MIME_TYPE, "video/mp4");
+            v.put(MediaStore.MediaColumns.RELATIVE_PATH, ("pictures".equals(key) ? Environment.DIRECTORY_PICTURES
+                    : Environment.DIRECTORY_DCIM) + "/" + FOLDER);
+            u = getContentResolver().insert(MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), v);
+        }
+        if (u == null) throw new IOException("create");
+        return u;
     }
 
     /* ---------- photo folder ---------- */

@@ -13,6 +13,17 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.5.0] – 2026-12-23 · kiadatlan
+Kiadatlan.
+
+- **Fotó oldal, Fotó / Videó kapcsoló:** a kamera képe videóként is felvehető, az útszám, a szelvény, a dátum, az idő és a megjegyzés végig a képen van, és felvétel közben is frissül.
+  - 1080p, hang nélkül, percenként kb. 75 MB. A piros gomb indítja és leállítja, az Android alkalmazásban a hangerőgombok is.
+  - Az Android alkalmazás felvétel közben folyamatosan ment a fotók mappájába, így egy megszakadt felvétel eleje is megmarad (Android 10-től). Böngészőben a videó a leállításkor töltődik le, és legfeljebb kb. 8 perces lehet.
+  - A felvétel leáll és mentődik, ha elhagyod az oldalt, kikapcsol a képernyő vagy másik alkalmazás kerül előtérbe.
+  - Lejátszás és megosztás a bélyegképre koppintva; az Android alkalmazásban a telefon saját lejátszója nyílik meg.
+- **Fotó oldal, fekvő elrendezés:** elfordított telefonon a kép kitölti a magasságot, a gombok jobbra, a menü balra kerül.
+- **Képminőség (Legjobb / Gyors):** a Fotó oldalról a Beállítások → Fotó lapra került, a helyén a Fotó / Videó kapcsoló van.
+
 ## [1.6.4.1] – 2026-12-22 · kiadatlan
 Kiadatlan.
 
