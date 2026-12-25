@@ -16,6 +16,7 @@ blocked, so the test never loads OpenStreetMap tiles.
 """
 import asyncio
 import http.server
+import math
 import os
 import re
 import socketserver
@@ -550,6 +551,34 @@ async def mouse_map(b, url):
         await expect(not await pg.evaluate("deskOn()"), "a touch phone counts as a computer browser")
         await expect(await pg.evaluate("document.getElementById('posView').classList.contains('on')&&!mapOn"), "a phone should start on Pozíció")
     await step("mouse: not on a touch phone (starts on Pozíció)", touch())
+
+    async def two_fingers():
+        # two fingers on the map: zooming with a little twist must not turn it, a real turn does; the compass puts north up again
+        await pg.click("#nMap")
+        await pg.wait_for_timeout(300)
+        await pg.evaluate("setFollow(false);setRot('north');mS=zToS(12);drawMap()")
+        cdp = await ctx.new_cdp_session(pg)
+        box = await pg.locator("#map").bounding_box()
+        cx, cy = box["x"] + box["width"] / 2 - 32, box["y"] + box["height"] * .42
+
+        async def fingers(d0, d1, a0, a1):
+            def at(t):
+                d, a = (d0 + (d1 - d0) * t) / 2, math.radians(a0 + (a1 - a0) * t)
+                return [{"x": cx - d * math.cos(a), "y": cy - d * math.sin(a), "id": 0}, {"x": cx + d * math.cos(a), "y": cy + d * math.sin(a), "id": 1}]
+            await cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": at(0)})
+            for i in range(1, 17):
+                await cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": at(i / 16)})
+            await cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+            await pg.wait_for_timeout(500)
+            return await pg.evaluate("[rot,mapZoom()]")
+        r, z = await fingers(100, 260, 20, 36)
+        await expect(r == 0 and z > 13, f"zooming with a 16° twist: the map should zoom and not turn (rot {r}, zoom {z})")
+        r, z = await fingers(220, 220, 0, 70)
+        await expect(-62 < r < -48, f"a 70° turn should turn the map by a little less (rot {r})")
+        await expect(await pg.evaluate("parseFloat(tileDiv.style.width)>Math.hypot(cv.clientWidth,cv.clientHeight)"), "the tile layer does not cover the turned map")
+        await pg.click("#rotBtn")
+        await wait_js(pg, "rot===0&&S.rot==='north'")
+    await step("map: two fingers turn it only after a real turn, the compass puts north up", two_fingers())
     await ctx.close()
 
 

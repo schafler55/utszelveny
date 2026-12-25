@@ -13,6 +13,14 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.5.6] – 2026-12-25 · kiadatlan
+Kiadatlan.
+
+- **Térkép forgatása két ujjal:** a térkép két ujjal bármilyen irányba elforgatható. Csak egyértelmű elfordítás után indul (kb. 12°-tól, közel tartott ujjaknál és nagyítás közben később), így nagyításkor vagy mozgatáskor nem fordul el magától; észak közelében elengedve északra áll vissza. Az iránytű gombra koppintva újra észak van felül. Követés közben a térkép a saját pozíció körül fordul; menetirány szerinti nézetben a forgatás kikapcsolja a követést, a követés gomb visszaállítja. Az asztali nézet továbbra is északra néz.
+- **Térkép:** ha nagyítás után a két ujj nem egyszerre emelkedik fel, a követés nem kapcsol ki.
+- **Fotó (javítás):** ha az exponáló gombot a kamera megnyitása után azonnal, az első kép előtt nyomtad meg, a fotó nem készült el („A fotó nem sikerült”). Most megvárja az első képet; a hely és az idő a gombnyomásé.
+- **Mérés (javítás):** keskeny kijelzőn vagy nagyobb kezelőfelületnél a Kezdete / Vége mezőben a szelvény vége nem látszott.
+
 ## [1.6.5.5] – 2026-12-24 · kiadatlan
 Kiadatlan.
 
