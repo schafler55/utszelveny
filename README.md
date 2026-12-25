@@ -14,7 +14,7 @@ Fotóidra ráírja a helyet és az időt, a méréseidet pedig elnevezheted és 
 Böngészőben és Android-alkalmazásként is fut. Az úthálózati adatok a készüléken vannak, így a szelvényezés internet
 nélkül is működik. Csak a térkép alapréteghez kell internetkapcsolat.
 
-**Verzió:** V1.6.5.7 · [Változásnapló](CHANGELOG.md) · © 2026 Szászi Dániel · Licenc: GPL-3.0
+**Verzió:** V1.6.6.0 · [Változásnapló](CHANGELOG.md) · © 2026 Szászi Dániel · Licenc: GPL-3.0
 
 ## Funkciók
 
@@ -54,7 +54,7 @@ A keresések elmenthetők és elnevezhetők, egyenként kapcsolóval jeleníthet
 
 ### Mérés
 - **GNSS mérés:** indítás és leállítás között méri a megtett utat és a szelvény szerinti hosszt; több úton át szakaszokra bont, közbenső pontokat rögzít.
-- **Mérés a térképen:** lerakott pontok között légvonal, úton mért (legrövidebb útvonal az országos hálózaton) és szelvény szerinti távolság. A Beállításokban bekapcsolható, hogy az útvonal az egyirányú szakaszokon és az osztott pályákon csak a forgalom irányában haladjon.
+- **Mérés a térképen:** lerakott pontok között légvonal, úton mért (legrövidebb útvonal az országos hálózaton) és szelvény szerinti távolság. A mentett térképi mérés pontjai a térképen utólag is áthelyezhetők: hosszan nyomva (számítógépen egérrel) húzhatók. A Beállításokban bekapcsolható, hogy az útvonal az egyirányú szakaszokon és az osztott pályákon csak a forgalom irányában haladjon.
 - **Biztonsági mentés:** a beállítások, a mentett keresések és mérések egyetlen .html fájlba menthetők (Beállítások → Általános). A fájl böngészőben is olvasható (kártyák kis térképpel, a beállítások értékeivel), és ebből visszaállítható, akár másik telefonon is. Az Android alkalmazásnál ugyanezek az adatok a telefon Google biztonsági mentésébe is bekerülnek, ha az be van kapcsolva.
 - **Mentett mérések:** elnevezhetők, megjegyzés írható hozzájuk, térképen megjeleníthetők, CSV-be exportálhatók a Beállításokból (a kezelő vállalattal, megyei igazgatósággal és mérnökséggel együtt).
 

@@ -582,6 +582,34 @@ async def mouse_map(b, url):
         await pg.click("#rotBtn")
         await wait_js(pg, "rot===0&&S.rot==='north'")
     await step("map: two fingers turn it only after a real turn, the compass puts north up", two_fingers())
+
+    async def move_point():
+        # a selected map measurement: a long press picks up its start, dragging moves it, "Visszavonás" brings it back;
+        # a quick drag from the same place only moves the map
+        await pg.evaluate("""()=>{const P=(n,v)=>{const h=srchPoint(roadFind(n),v,0).hits[0];return `${Math.round(h.E)},${Math.round(h.N)},${n},0`};
+          const r=linkMeas([P('54',310287),P('54',330614),P('54',350941)].join(';'),'Pontmozgatás','').rec;r.id=1700000000123;r.show=true;measList.unshift(r);measSaveList();showMeasOnMap(r);mS*=.5;drawMap()}""")
+        cdp = await ctx.new_cdp_session(pg)
+
+        async def drag(hold):
+            x, y = await pg.evaluate("(()=>{const p=mapMeas.start,m=eovToM(p.E,p.N),r=cv.getBoundingClientRect();return [m2sx(m.x,m.y)+r.left,m2sy(m.x,m.y)+r.top]})()")
+            await cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]})
+            await pg.wait_for_timeout(hold)
+            for i in range(1, 13):
+                await cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x + 2 * i, "y": y - 3 * i}]})
+                await pg.wait_for_timeout(15)
+            await cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+            await pg.wait_for_timeout(200)
+            return await pg.evaluate("(()=>{const r=mapMeas;return [r.start.ch,r.pts[0].ch,r.end.ch,r.dist,r.name,!!MV,JSON.parse(localStorage.getItem('ksz_meas'))[0].start.ch,measList.includes(r)]})()")
+        old = await pg.evaluate("JSON.stringify(mapMeas)")
+        await drag(60)
+        await expect(await pg.evaluate("JSON.stringify(mapMeas)") == old, "a quick drag must not move a measuring point")
+        r = await drag(600)
+        km = int(r[0].split("+")[0]) * 1000 + int(r[0].split("+")[1])
+        await expect(km < 31100 and r[1:3] == ["33+613", "35+941"] and abs(r[3] - (35945 - km)) < 40 and r[4:] == ["Pontmozgatás", False, r[0], True], f"moving the start of a map measurement: {r}")
+        await pg.click("#mapInfo [data-b=undo]")
+        await expect(await pg.evaluate("JSON.stringify(mapMeas)") == old, "Visszavonás should bring back the measurement as it was")
+        await pg.evaluate("measList.shift();measSaveList();miClose();renderMeas()")
+    await step("map measurement: a point moved with a long press, undone", move_point())
     await ctx.close()
 
 

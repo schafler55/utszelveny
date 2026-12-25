@@ -13,6 +13,12 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.6.0] – 2026-12-25 · kiadatlan
+Kiadatlan.
+
+- **Térképi mérés pontjainak áthelyezése:** a térképen kiválasztott mentett térképi mérés kezdő-, közbenső és végpontja hosszan nyomva felemelhető, és máshova húzható (számítógépen egérrel egyszerűen húzható). A pont az útra illeszkedik, felette látszik az út és a szelvény, az útvonal és a hossz húzás közben is frissül; a térkép szélénél a térkép továbbgördül. Elengedéskor a mérés mentődik, a „Visszavonás” gombbal visszaállítható. A név, a megjegyzés és a dátum megmarad. A GNSS mérések pontjai nem mozgathatók.
+- **Mérés mutatása a térképen (javítás):** a teljes mérés a buborék fölötti szabad részbe kerül; eddig a vége a buborék alá csúszott.
+
 ## [1.6.5.7] – 2026-12-25 · kiadatlan
 Kiadatlan.
 
