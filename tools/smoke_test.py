@@ -279,8 +279,11 @@ async def main_flow(b, url):
           const t=bkHTML({}),D=bkParse(t),m=measList[0],P='<img src=x>';
           const file=(L)=>t.replace(/(id="utszelveny-mentes">)[^]*?(<\\/script>)/,(_,a,z)=>a+JSON.stringify({app:'ÚtSzelvény',format:1,measurements:L}).replace(/</g,'\\u003c')+z);
           const X=bkParse(file([{...m,accMax:P},{...m,note:{length:P}},{...m,pts:[null]},{...m,start:{}}])).measurements;
-          return {multi:!!srchList[0].multi,same:JSON.stringify([D.searches,D.measurements])===JSON.stringify([srchList,measList]),kept:X.length,html:JSON.stringify(X).includes('<img')}})()""")
+          const G=[...new DOMParser().parseFromString(t,'text/html').querySelectorAll('.it')].map(e=>!!e.querySelector('a[href*="google.com/maps"]'));
+          const want=[...srchList.map(it=>it.kind==='pt'),...measList.map(()=>false)];
+          return {gm:want.includes(true)&&want.length>srchList.length&&JSON.stringify(G)===JSON.stringify(want),multi:!!srchList[0].multi,same:JSON.stringify([D.searches,D.measurements])===JSON.stringify([srchList,measList]),kept:X.length,html:JSON.stringify(X).includes('<img')}})()""")
         await expect(r["multi"] and r["same"], f"the backup file should hold every saved item unchanged: {r}")
+        await expect(r["gm"], "in the backup file only point searches should have a Google Térkép button")
         await expect(r["kept"] == 2 and not r["html"], f"a doctored backup file got through: {r}")
         await pg.click("#nPos")
     await step("backup file: route search saved, read back unchanged, doctored file refused", backup())
