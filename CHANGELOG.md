@@ -13,6 +13,15 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.6.2] – 2026-12-25 · kiadatlan
+Kiadatlan.
+
+- **Pontok áthelyezése mérés közben:** a „Mérés a térképen” közben lerakott pontok is áthelyezhetők hosszan nyomva és húzva (számítógépen egérrel), nem kell törölni és újra lerakni őket. A „Vissza” gomb az utolsó lépést vonja vissza: az áthelyezést vagy a lerakott pontot.
+- **Pont keresés áthelyezése:** a térképen kiválasztott útszámos pont keresés jelölője ugyanígy húzható, bármelyik országos útra; az út, a szelvény és az automatikus név követi, a saját név, a megjegyzés és a dátum megmarad.
+- **Szakasz keresés áthelyezése:** a kiválasztott szakasz kezdete (K) és vége (V) a saját útján csúsztatható, a hossz húzás közben is frissül. Ha az egyik vég túlkerül a másikon, a kettő helyet cserél.
+- **Osztott pályás utak:** kicsinyített térképen a húzott pont a saját oldalán (jobb / bal pálya) marad, amíg a másik pálya nincs egyértelműen közelebb.
+- A nem mentett keresés is áthelyezhető. A buborékban a „Visszavonás” itt is visszateszi a pontot. A koordinátából készült keresések, a több utas szakaszok és a GNSS mérések pontjai nem mozgathatók.
+
 ## [1.6.6.1] – 2026-12-25 · kiadatlan
 Kiadatlan.
 

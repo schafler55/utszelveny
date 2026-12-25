@@ -610,6 +610,53 @@ async def mouse_map(b, url):
         await expect(await pg.evaluate("JSON.stringify(mapMeas)") == old, "Visszavonás should bring back the measurement as it was")
         await pg.evaluate("measList.shift();measSaveList();miClose();renderMeas()")
     await step("map measurement: a point moved with a long press, undone", move_point())
+
+    async def move_others():
+        # the same for the points while measuring (Vissza takes the move back), a road point search (the pin, its name and
+        # the address follow; undo) and a section search (its end stays on its road)
+        cdp = await ctx.new_cdp_session(pg)
+
+        async def drag(road, v, dx, dy):
+            x, y = await pg.evaluate("([n,v])=>{const h=srchPoint(roadFind(n),v,0).hits[0],m=eovToM(h.E,h.N),r=cv.getBoundingClientRect();return [m2sx(m.x,m.y)+r.left,m2sy(m.x,m.y)+r.top]}", [road, v])
+            await cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]})
+            await pg.wait_for_timeout(600)
+            for i in range(1, 13):
+                await cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x + dx * i / 12, "y": y + dy * i / 12}]})
+                await pg.wait_for_timeout(15)
+            await cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+            await pg.wait_for_timeout(200)
+
+        at = "([v,z])=>{const h=srchPoint(roadFind('54'),v,0).hits[0],m=eovToM(h.E,h.N);setFollow(false);mS=zToS(z);mX=m.x;mY=m.y-90/mS;drawMap()}"
+        await pg.evaluate("setMM(true)")
+        await pg.evaluate(at, [330614, 13])
+        for v in (320687, 330614):
+            await pg.evaluate("v=>{const h=srchPoint(roadFind('54'),v,0).hits[0];mmAdd(eovToM(h.E,h.N))}", v)
+            await pg.wait_for_timeout(120)
+        old = await pg.evaluate("JSON.stringify([mmPts,mmPairs.map(q=>q.air)])")
+        await drag("54", 330614, -60, 60)
+        r = await pg.evaluate("[mmPts.length,mmPts[0].snap.v,mmPts[1].snap.v,Math.round(mmPairs[0].air),Math.round(mmPair(...mmPts).air)]")
+        await expect(r[0] == 2 and r[1] in (320686, 320687) and r[2] > 330700 and r[3] == r[4], f"moving a point while measuring: {r}")
+        await pg.click("#mmUndo")
+        await expect(await pg.evaluate("JSON.stringify([mmPts,mmPairs.map(q=>q.air)])") == old, "Vissza should take back the move, not the point")
+        await pg.evaluate("setMM(false);mmPts=[];mmPairs=[];0")
+
+        show = "([q,s,n])=>{const r=linkItem(q,s,n,'');r.it.id=1700000000200+srchList.length;r.it.show=true;srchList.unshift(r.it);srchSave();renderSrch();srchShowOnMap(r.it)}"
+        await pg.evaluate(show, ["54;0;33;614", False, ""])
+        await pg.evaluate(at, [330614, 14])
+        old = await pg.evaluate("JSON.stringify(miItem.srch)")
+        await drag("54", 330614, -60, 150)
+        r = await pg.evaluate("(()=>{const i=miItem.srch;return [i.road,i.a,i.name===srchAutoName(i),srchList[0]===i,JSON.parse(localStorage.getItem('ksz_srch'))[0].a===i.a,location.search.replace(/%3B/g,';')===`?pont=54;0;${Math.floor(i.a/10000)};${i.a%10000}`]})()")
+        await expect(r[0] == "54" and r[1] > 330700 and all(r[2:]), f"moving a point search: {r}")
+        await pg.click("#mapInfo [data-b=undo]")
+        await expect(await pg.evaluate("JSON.stringify(miItem.srch)") == old, "Visszavonás should bring back the point search")
+
+        await pg.evaluate(show, ["54;0;32;687;33;614", True, "Saját név"])
+        await pg.evaluate(at, [330614, 13])
+        await drag("54", 330614, 100, 60)   # beside the road: it stays on 54
+        r = await pg.evaluate("(()=>{const i=miItem.srch,e=srchEval(i);return [i.road,i.a,i.b,i.name,!e.err&&e.len>0]})()")
+        await expect(r[0] == "54" and r[1] == 320687 and r[2] != 330614 and r[3:] == ["Saját név", True], f"moving the end of a section search: {r}")
+        await pg.evaluate("srchList.splice(0,2);srchFocus=null;srchSave();miClose();renderSrch()")
+    await step("map: points while measuring, a point search and a section end moved with a long press", move_others())
     await ctx.close()
 
 
