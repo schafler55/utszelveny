@@ -13,6 +13,12 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.6.3] – 2026-12-25 · kiadatlan
+Kiadatlan.
+
+- **Mentett keresés áthelyezése (javítás):** bekapcsolt GNSS mellett az áthelyezés után az alsó buborék magától bezárult, így a „Visszavonás” gomb is eltűnt. A buborék most nyitva marad.
+- **Pont húzása (javítás):** ha a húzott pontot egy helyben tartottad, a következő GNSS pozíciónál a buborék visszaváltott a régi értékekre (keresésnél és mérésnél is). Most végig az új helyet mutatja.
+
 ## [1.6.6.2] – 2026-12-25 · kiadatlan
 Kiadatlan.
 

@@ -647,6 +647,8 @@ async def mouse_map(b, url):
         await drag("54", 330614, -60, 150)
         r = await pg.evaluate("(()=>{const i=miItem.srch;return [i.road,i.a,i.name===srchAutoName(i),srchList[0]===i,JSON.parse(localStorage.getItem('ksz_srch'))[0].a===i.a,location.search.replace(/%3B/g,';')===`?pont=54;0;${Math.floor(i.a/10000)};${i.a%10000}`]})()")
         await expect(r[0] == "54" and r[1] > 330700 and all(r[2:]), f"moving a point search: {r}")
+        await pg.evaluate("render()")   # what a GNSS fix does: the bubble must stay open
+        await expect(await pg.evaluate("!miIdle&&!!miItem&&miItem.srch===srchList[0]"), "the bubble closed after a saved search was moved")
         await pg.click("#mapInfo [data-b=undo]")
         await expect(await pg.evaluate("JSON.stringify(miItem.srch)") == old, "Visszavonás should bring back the point search")
 
