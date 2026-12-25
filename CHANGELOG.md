@@ -13,6 +13,11 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.6.1] – 2026-12-25 · kiadatlan
+Kiadatlan.
+
+- **iPhone, pontatlan helyadat (szövegjavítás):** a figyelmeztetés az iPhone beállításának pontos nevét írja: „Pontos helyzet” (eddig „Pontos hely”).
+
 ## [1.6.6.0] – 2026-12-25 · kiadatlan
 Kiadatlan.
 
