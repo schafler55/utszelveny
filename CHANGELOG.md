@@ -13,6 +13,12 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.6.5] – 2026-12-29 · kiadatlan
+Kiadatlan.
+
+- **NAP adatfrissítés:** a NAP mind a 13 adatcsomagja 2026. december 29-én újra letöltve, az utolsó frissítés (december 11.) óta mindegyik változott. Új út az 50580 (M5–M44 csomópont, gyűjtő-elosztó pálya), megszűnt a 74181 (Orfalu bekötő út); módosult többek között sebességkorlátozás, forgalmi sáv, burkolat, híd, tehergépjármű-korlátozás és autóbusz-megálló is.
+- **Mérnökségek:** az új adatban már minden szakasznak egyetlen mérnöksége van (eddig 9 szakaszon két név látszott).
+
 ## [1.6.6.4] – 2026-12-29 · kiadatlan
 Kiadatlan.
 

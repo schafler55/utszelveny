@@ -182,6 +182,13 @@ def build(folder, osm_path, date=None, jn_path=None):
         bad = sorted({str(p.get(field)) for p in P[k] if p.get(field) not in allowed})
         if bad:
             raise DataError(f"{M[k]['name']}: unknown {field} value(s): {', '.join(bad[:10])}")
+    # a few bridges have no hhely (is the bridge on the road or over it?): a "Közúti híd" counts as on the road, as nearly
+    # all of them are; named in the report, to be checked by hand. Any other empty hhely still stops the build
+    for f in F["hid"]:
+        p = f["properties"]
+        if p["hhely"] is None and p["hnem"] == "Közúti híd":
+            p["hhely"] = "közúti híd"
+            warn.append(f"bridge {p['hnev']!r} on {p['kszam']} {p['kszelv']}: empty hhely, taken as a bridge on the road")
     for k, spec in M.items():
         for field, allowed in (spec.get("codes") or {}).items():
             if field in ("hkorlt", "sulyk_kod"):      # checked where they are used
