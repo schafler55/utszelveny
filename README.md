@@ -70,7 +70,7 @@ Az Android alkalmazásban a hangerőgombokkal (vagy Bluetooth-os távkioldóval)
 A Fotó / Videó kapcsolóval videó is felvehető ugyanezzel a bélyegzővel, amely felvétel közben végig frissül (1080p, hang nélkül, percenként kb. 75 MB).
 Az Android alkalmazás a felvételt folyamatosan menti a fotók mappájába, böngészőben a videó a leállításkor töltődik le. A felvétel csak addig fut, amíg a Fotó oldal látszik.
 
-![Fotó funkció – valódi fotók](screenshots/foto.jpg)
+![Fotó és videó – valódi fotók a mostani bélyegzővel](screenshots/foto.jpg)
 
 <sub>Valódi, az alkalmazással készült fotók (Pixel 7 Pro, 2026. 11. 19.), a bélyegzővel együtt, ahogy az alkalmazás elmentette; kettő a Fotó oldal képernyőképébe illesztve, ahogy exponálás előtt látszik.</sub>
 

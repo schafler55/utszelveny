@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÚtSzelvény – Útszám és kilométerszelvény kijelzése és keresése</title>
+<meta name="description" content="Útszámkereső és szelvénykereső térképpel: melyik úton, melyik kilométerszelvényben állsz, és hol van egy adott szelvény. Internet nélkül is, ingyenes.">
+<link rel="canonical" href="https://utszelveny.hu/">
+<!-- The landing page of V1.7.0, as a preview at utszelveny.hu/uj: the front page (index.html) starts the latest stable
+     release, which doesn't have these features yet. When V1.7.0 is released, this file replaces index.html (then the robots
+     line is "index, follow, max-image-preview:large" again, and kepek/foto.webp can go) -->
+<meta name="robots" content="noindex">
+<meta name="author" content="Szászi Dániel">
+<meta name="theme-color" content="#E5EBE4">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+
+<!-- link previews (Facebook, Messenger, WhatsApp, Viber, Telegram, Slack, X …) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ÚtSzelvény">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:url" content="https://utszelveny.hu/">
+<meta property="og:title" content="ÚtSzelvény – Kilométerkő minden méteren, a zsebedben">
+<meta property="og:description" content="Útszám, km+m szelvény, sebességkorlát, hidak és korlátozások az országos közúthálózaton – internet nélkül is. Ingyenes, nyílt forráskódú.">
+<meta property="og:image" content="https://utszelveny.hu/kepek/og.jpg">
+<meta property="og:image:secure_url" content="https://utszelveny.hu/kepek/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Az ÚtSzelvény három képernyője: térkép, a 42-es főút 13+002 szelvénye és egy mérés">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ÚtSzelvény – Kilométerkő minden méteren, a zsebedben">
+<meta name="twitter:description" content="Útszám, km+m szelvény, sebességkorlát, hidak és korlátozások az országos közúthálózaton – internet nélkül is.">
+<meta name="twitter:image" content="https://utszelveny.hu/kepek/og.jpg">
+<meta name="twitter:image:alt" content="Az ÚtSzelvény három képernyője: térkép, a 42-es főút 13+002 szelvénye és egy mérés">
+
+<!-- structured data for search engines -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://utszelveny.hu/#website",
+      "name": "ÚtSzelvény",
+      "alternateName": "Utszelveny",
+      "url": "https://utszelveny.hu/",
+      "inLanguage": "hu"
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://utszelveny.hu/#app",
+      "name": "ÚtSzelvény",
+      "url": "https://utszelveny.hu/app/",
+      "description": "Útszám és kilométerszelvény kijelzése és keresése az országos közúthálózaton. Megmutatja, melyik úton és melyik kilométerszelvényben (km+m) állsz, internet nélkül is; útszámkereső és szelvénykereső térképpel: pont vagy szakasz útszám és szelvény alapján, koordinátából a legközelebbi szelvény. Sebességkorlát, hidak, tehergépjármű-korlátozások, mérés, szelvénybélyegzős fotó és videó.",
+      "keywords": "útszám, útszámkereső, kilométerszelvény, szelvény, szelvénykereső, km+m, kilométerkő, országos közút, közúthálózat, térkép",
+      "inLanguage": "hu",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "Android, iOS (böngészőben), Android alkalmazás",
+      "browserRequirements": "Androidon Chrome, iOS-en Safari",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "HUF" },
+      "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "image": "https://utszelveny.hu/icon-512.png",
+      "screenshot": "https://utszelveny.hu/kepek/og.jpg",
+      "author": { "@type": "Person", "name": "Szászi Dániel" },
+      "sameAs": ["https://github.com/schafler55/utszelveny", "https://www.facebook.com/utszelveny/"],
+      "isPartOf": { "@id": "https://utszelveny.hu/#website" }
+    }
+  ]
+}
+</script>
+<script>
+  // opened from a home-screen icon saved before the app moved to app/: go straight to the app
+  if (matchMedia("(display-mode: standalone)").matches) location.replace("app/");
+</script>
+<style>
+  :root {
+    --bg: #E5EBE4; --card: #FFFFFF; --on: #0F140F; --onv: #2E352F; --dim: #4A524B;
+    --pri: #2B6A46; --pri-c: #B0F1C3; --on-pri-c: #002111;
+    --shot-shadow: drop-shadow(0 4px 8px rgba(15,20,15,.18)) drop-shadow(0 18px 36px rgba(15,20,15,.22));
+    --tile-shadow: 0 1px 3px rgba(15,20,15,.08), 0 8px 24px rgba(15,20,15,.10);
+    --font: Roboto, "Roboto Flex", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--on); font-family: var(--font); line-height: 1.5; }
+  a { color: var(--pri); }
+  a:hover { color: #12452B; }
+  img { max-width: 100%; height: auto; }
+
+  /* road network background: repeats downwards, moves slower than the page (parallax) */
+  .page { position: relative; overflow: hidden; min-height: 100vh; }
+  .bg {
+    position: absolute; top: 0; left: 0; right: 0; height: 100%; z-index: 0; pointer-events: none;
+    background: url("hatter.svg") center top / 1440px auto repeat-y;
+    will-change: transform;
+  }
+  .page > :not(.bg) { position: relative; z-index: 1; }
+
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 20px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 500; color: var(--on); text-decoration: none; }
+  .brand img { width: 34px; height: 34px; }
+  /* header: round GitHub and Facebook icons */
+  .social { display: flex; align-items: center; gap: 10px; }
+  .social a { width: 40px; height: 40px; border-radius: 999px; background: var(--card); box-shadow: var(--tile-shadow); display: flex; align-items: center; justify-content: center; color: var(--on); transition: transform .15s; }
+  .social a:hover { transform: translateY(-1px); color: var(--on); }
+  .social a:focus-visible { outline: 3px solid #12452B; outline-offset: 3px; }
+  .social svg { width: 22px; height: 22px; }
+  .social a.fb, .follow .fbic { color: #0866FF; }
+
+  .hero { max-width: 900px; margin: 0 auto; padding: 32px 24px 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; }
+  .title { display: flex; align-items: center; justify-content: center; gap: clamp(12px, 2.6vw, 22px); }
+  .hero .logo { width: clamp(56px, 13vw, 104px); height: auto; flex: none; }
+  h1 { margin: 0; font-size: clamp(38px, 9vw, 72px); line-height: 1; font-weight: 700; letter-spacing: -0.015em; }
+  .tagline { margin: 0; font-size: clamp(20px, 4.4vw, 26px); font-weight: 500; color: var(--pri); }
+  .lead { margin: 0; font-size: 18px; color: var(--onv); max-width: 36em; }
+  .cta { margin-top: 8px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .cta-g { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .start {
+    display: inline-flex; align-items: center; justify-content: center; gap: 14px;
+    background: var(--pri); color: #FFFFFF; text-decoration: none; font-size: 24px; font-weight: 700;
+    padding: 16px 44px; border-radius: 999px; box-shadow: 0 10px 30px rgba(43,106,70,.3);
+    min-width: min(100%, 360px); transition: transform .15s, box-shadow .15s;
+  }
+  .start:hover { color: #FFFFFF; transform: translateY(-2px); box-shadow: 0 14px 34px rgba(43,106,70,.36); }
+  .start:focus-visible { outline: 3px solid #12452B; outline-offset: 4px; }
+  .start svg { width: 28px; height: 28px; }
+  .apkbtn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    background: var(--card); color: var(--pri); text-decoration: none; font-size: 17px; font-weight: 500;
+    padding: 13px 24px; border-radius: 999px; box-shadow: var(--tile-shadow); transition: transform .15s, box-shadow .15s;
+  }
+  .apkbtn:hover { color: #12452B; transform: translateY(-1px); }
+  .apkbtn:focus-visible { outline: 3px solid #12452B; outline-offset: 3px; }
+  .apkbtn svg { width: 22px; height: 22px; flex: none; }
+  /* iPhone guide link under the start button (iphone.html) */
+  .iosbtn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--card); color: var(--pri); text-decoration: none; font-size: 16px; font-weight: 600;
+    padding: 10px 20px; border-radius: 999px; box-shadow: inset 0 0 0 2px var(--pri);
+  }
+  .iosbtn:hover { color: #12452B; }
+  .iosbtn svg { width: 20px; height: 20px; flex: none; }
+  .apkbtn .tag { font-size: 13px; color: var(--onv); background: var(--bg); padding: 2px 8px; border-radius: 999px; }
+  /* button label with a small second line (Android version, "runs in the browser") */
+  .bl { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; text-align: left; }
+  .bl small { font-size: 13px; font-weight: 400; color: var(--dim); margin-top: 2px; }
+  .start .bl small { font-size: 15px; color: rgba(255,255,255,.85); margin-top: 3px; }
+
+  .phones { display: flex; justify-content: center; align-items: flex-end; gap: 2%; padding-top: 56px; padding-bottom: 24px; }
+  .phones img, .shots img { filter: var(--shot-shadow); }
+  .phones .side { width: 28%; max-width: 270px; margin-bottom: 40px; }
+  .phones .mid { width: 33%; max-width: 320px; }
+
+  section.block { padding-top: 88px; }
+  section.block.tight { padding-top: 24px; }   /* open-source card right after the Facebook card */
+  h2 { margin: 0; font-size: 36px; line-height: 1.2; }
+  .center { text-align: center; }
+  .grid { margin-top: 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .card { background: var(--card); box-shadow: var(--tile-shadow); border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 10px; }
+  .card .ic { width: 48px; height: 48px; border-radius: 14px; background: var(--pri-c); color: var(--on-pri-c); display: flex; align-items: center; justify-content: center; }
+  .card .ic svg { width: 26px; height: 26px; }
+  .card .ch { display: flex; align-items: center; gap: 14px; }
+  .card h3 { margin: 0; font-size: 20px; }
+  .card p { margin: 0; font-size: 16px; color: var(--onv); }
+
+  /* new features: three cards, a phone on a green field and a short list under it */
+  .newh { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; }
+  .newh span { background: var(--pri); color: #FFFFFF; font-size: 16px; font-weight: 700; padding: 5px 14px; border-radius: 999px; }
+  .new { margin-top: 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .ncard { background: var(--card); box-shadow: var(--tile-shadow); border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; }
+  .ncard .stage { overflow: hidden; background: linear-gradient(#D3F3DD, #B0F1C3); display: flex; justify-content: center; padding: 30px 20px 26px; }
+  .ncard .stage img { width: min(64%, 224px); filter: var(--shot-shadow); }
+  .ncard .nt { padding: 24px 26px 28px; }
+  .ncard h3 { margin: 0 0 12px; font-size: 22px; line-height: 1.25; }
+  .ncard ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .ncard li { position: relative; padding-left: 28px; font-size: 16px; color: var(--onv); }
+  .ncard li::before { content: ""; position: absolute; left: 0; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--pri-c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23002111' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.2 9.3l2.6 2.6 5-5.400'/%3E%3C/svg%3E") center/18px; }
+  .ncard li b { color: var(--on); }
+
+  .steps { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; }
+  .steps > div { flex: 1 1 400px; min-width: 0; }
+  .steplist { display: flex; flex-direction: column; gap: 22px; }
+  .step { display: flex; gap: 16px; align-items: flex-start; }
+  .step .n { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 999px; background: var(--pri); color: #FFFFFF; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .step h3 { margin: 0; font-size: 19px; }
+  .step p { margin: 2px 0 0; font-size: 16px; color: var(--onv); }
+  .shots { display: flex; justify-content: center; align-items: center; gap: 16px; }
+  .shots .p { width: 46%; max-width: 230px; }
+  .shots .f { width: 50%; max-width: 260px; }
+
+  .oss { background: var(--card); box-shadow: var(--tile-shadow); border-radius: 28px; padding: 44px 36px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+  .oss h2 { font-size: 30px; }
+  .oss p { margin: 0; font-size: 17px; color: var(--onv); max-width: 40em; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 16px; font-weight: 500; padding: 14px 22px; border-radius: 999px; }
+  .btn svg { width: 20px; height: 20px; }
+  .btn.ton { background: var(--bg); color: var(--on); }
+  .btn.ton:hover { background: #D9E1D8; color: var(--on); }
+  .btn.pc { background: var(--pri-c); color: var(--on-pri-c); }
+  .btn.pc:hover { background: #95DDAB; color: var(--on-pri-c); }
+
+  /* "follow us on Facebook" strip between the three steps and the open-source card */
+  .follow { background: var(--card); box-shadow: var(--tile-shadow); border-radius: 28px; padding: 32px 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px 28px; }
+  .follow .fbic { width: 72px; height: 72px; border-radius: 22px; background: var(--bg); display: flex; align-items: center; justify-content: center; flex: none; }
+  .follow .fbic svg { width: 40px; height: 40px; }
+  .follow .txt { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .follow h2 { font-size: 26px; line-height: 1.25; }
+  .follow p { margin: 0; font-size: 17px; color: var(--onv); }
+  .btn.pri { background: var(--pri); color: #FFFFFF; font-size: 17px; padding: 15px 26px; flex: none; }
+  .btn.pri:hover { background: #12452B; color: #FFFFFF; }
+
+  footer.wrap { padding-top: 40px; padding-bottom: 44px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; font-size: 14px; color: var(--dim); }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* tablet: phone beside its list */
+    .new { grid-template-columns: minmax(0, 1fr); }
+    .ncard { flex-direction: row; }
+    .ncard .stage { flex: 0 0 38%; align-items: center; }
+    .ncard .stage img { width: min(82%, 224px); }
+    .ncard .nt { align-self: center; }
+  }
+  @media (max-width: 420px) {
+    .apkbtn .tag { display: none; }
+  }
+  @media (max-width: 380px) {
+    .start .bl small { font-size: 13px; }
+    .iosbtn { font-size: 15px; padding: 10px 16px; }
+  }
+  @media (max-width: 620px) {
+    .bg { background-size: 1000px auto; }
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .ncard { flex-direction: column; }
+    .ncard .stage { flex: none; padding: 26px 20px 22px; }
+    .ncard .stage img { width: min(60%, 210px); }
+    .ncard .nt { align-self: stretch; padding: 22px 22px 26px; }
+    .start { font-size: 21px; padding: 15px 24px; width: 100%; }
+    .start .bl small { font-size: 14px; }
+    .apkbtn { font-size: 16px; padding: 13px 20px; }
+    .phones { padding-top: 40px; }
+    .phones .side { margin-bottom: 24px; }
+    section.block { padding-top: 64px; }
+    section.block.tight { padding-top: 20px; }
+    h2 { font-size: 30px; }
+    .oss { padding: 32px 22px; }
+    .follow { padding: 28px 22px; justify-content: center; text-align: center; }
+    .follow .btn.pri { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bg" id="bg" aria-hidden="true"></div>
+
+  <header class="top wrap">
+    <a class="brand" href="./"><img src="icon-192.png" alt="" width="34" height="34">ÚtSzelvény</a>
+    <nav class="social" aria-label="Közösségi oldalak">
+      <a href="https://github.com/schafler55/utszelveny" aria-label="ÚtSzelvény a GitHubon" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.82-.26.82-.57v-2.04c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg></a>
+      <a class="fb" href="https://www.facebook.com/utszelveny/" aria-label="ÚtSzelvény a Facebookon" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="title">
+        <img class="logo" src="icon-512.png" alt="ÚtSzelvény ikon" width="104" height="104">
+        <h1>ÚtSzelvény</h1>
+      </div>
+      <p class="tagline">Kilométerkő minden méteren – a zsebedben.</p>
+      <p class="lead">Melyik országos közúton, melyik kilométerszelvényben állsz?<br>Az <b>ÚtSzelvény</b> megmutatja internet nélkül is, ingyen, reklám nélkül.</p>
+      <div class="cta">
+        <div class="cta-g and">
+          <a class="apkbtn" data-apk href="https://github.com/schafler55/utszelveny/releases/latest">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10.5 18h3"/></svg>
+            Android alkalmazás letöltése
+            <span class="tag">APK</span>
+          </a>
+        </div>
+        <div class="cta-g">
+          <a class="start" href="app/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <span class="bl">ÚtSzelvény indítása<small>Böngészőben fut, telepítés nélkül</small></span>
+          </a>
+          <a class="iosbtn" href="iphone">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18h3"/></svg>
+            iPhone-od van? Így állítsd be
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="phones wrap">
+      <img class="side" src="kepek/terkep.webp" alt="Térkép: navigációs nézet az M7 autópályán, 58+316, világos alapréteggel" width="540" height="1170">
+      <img class="mid" src="kepek/pozicio.webp" alt="Pozíció: 42-es főút, 13+002, Báránd, 50 km/h – túllépésnél narancs kártya" width="540" height="1170">
+      <img class="side" src="kepek/meres.webp" alt="Mérés folyamatban: 8,564 km a 42-es főúton, alatta két mentett mérés" width="540" height="1170">
+    </div>
+
+    <section class="block wrap" id="funkciok">
+      <h2 class="center">Mit tud?</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg></div><h3>Pozíció</h3></div>
+          <p>Útszám, szelvény, útpálya, sebességkorlát a település nevével, hidak és tehergépjármű-korlátozások a következő 3 km-en.</p>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></div><h3>Térkép</h3></div>
+          <p>Az országos közúthálózat útszámokkal, kezelő, igazgatóság vagy mérnökség szerint is szűrhetően. Koppintásra a pont szelvénye és a szakasz adatai: sávok, burkolat, forgalom.</p>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></div><h3>Keresés</h3></div>
+          <p>Útszámkereső és szelvénykereső: pont vagy szakasz útszám és szelvény alapján, vagy koordinátából a legközelebbi szelvény. Menthető, linkben elküldhető.</p>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 16 4l4 4L8 20z"/><path d="M8 12l2 2M11 9l2 2M14 6l2 2"/></svg></div><h3>Mérés</h3></div>
+          <p>Szelvénytől szelvényig GPS-szel vagy a térképen, akár több úton át. Elnevezhető, linkben elküldhető, CSV-be menthető.</p>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div><h3>Fotó és videó</h3></div>
+          <p>Útszám, szelvény, dátum és idő a kép tetején, videón is. Jelzi a belterületeket, és a fotóra megjegyzést is írhatsz.</p>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/></svg></div><h3>HUD mód</h3></div>
+          <p>A műszerfalra tett telefon tükrözött képe a szélvédőn, így egy pillanatra sem kell lepillantanod az útról.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block wrap" id="ujdonsagok">
+      <div class="newh"><h2>Újdonságok</h2><span>V1.7.0</span></div>
+      <div class="new">
+        <article class="ncard">
+          <div class="stage"><img src="kepek/video.webp" alt="Fotó oldal videófelvétel közben: a 42-es főút 1+002 szelvénye a kép tetején, az út szélén az 1-es kilométertábla" width="540" height="1170" loading="lazy"></div>
+          <div class="nt">
+            <h3>Fotó és videó</h3>
+            <ul>
+              <li><b>Videófelvétel:</b> az útszám, a szelvény és az idő felvétel közben is frissül a képen.</li>
+              <li><b>Megjegyzés a fotón:</b> írd be, amit látsz, és rákerül a képre, a szelvény alá.</li>
+              <li><b>Nagyítás:</b> két ujjal közelebb hozhatod a távoli táblát.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="ncard">
+          <div class="stage"><img src="kepek/mentett.webp" alt="Mentett keresések: három kijelölt hely, alul a Megoszt gomb" width="540" height="1170" loading="lazy"></div>
+          <div class="nt">
+            <h3>Mentett helyek</h3>
+            <ul>
+              <li><b>Több hely, egy link:</b> jelöld ki és küldd el, a másik telefonon egy koppintással menthető.</li>
+              <li><b>Szűrés:</b> útszámra, névre vagy megjegyzésre, sok mentéshez tömör nézettel.</li>
+              <li><b>Biztonsági mentés:</b> minden egy fájlban, amelyből új telefonon is visszaállíthatod.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="ncard">
+          <div class="stage"><img src="kepek/pont.webp" alt="Mérés végpontjának áthelyezése műholdképen: 55-ös főút, 104+186, a bajai Duna-hídnál" width="540" height="1170" loading="lazy"></div>
+          <div class="nt">
+            <h3>Térkép és mérés</h3>
+            <ul>
+              <li><b>Pont áthelyezése:</b> tartsd nyomva, húzd arrébb, és a hossz azonnal követi.</li>
+              <li><b>Forgatás két ujjal:</b> az iránytűre koppintva újra észak van felül.</li>
+              <li><b>Mérések megosztása:</b> linkben, a pontjaikkal együtt.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="block wrap">
+      <div class="steps">
+        <div class="steplist">
+          <h2>Három lépés</h2>
+          <div class="step">
+            <span class="n">1</span>
+            <div><h3>Nyisd meg</h3><p>Androidon Chrome-ban, iPhone-on Safariban, Chrome-ban vagy más böngészőben (<a href="iphone">iPhone útmutató</a>). Az első betöltés után internet nélkül is működik.</p></div>
+          </div>
+          <div class="step">
+            <span class="n">2</span>
+            <div><h3>Engedélyezd a helyadatot</h3><p>Az alkalmazás nem gyűjt adatot, és a pozíciódat sem küldi el senkinek.</p></div>
+          </div>
+          <div class="step">
+            <span class="n">3</span>
+            <div><h3>Tedd ki a kezdőképernyőre</h3><p>A böngésző menüjében „Hozzáadás a kezdőképernyőhöz” – így egy koppintással indul, mint egy alkalmazás.</p></div>
+          </div>
+        </div>
+        <div class="shots">
+          <img class="p" src="kepek/terkep-muhold.webp" alt="Térkép műholdképpel: a 11-es főút Szentendrén, a koppintott pont szelvénye (21+263)" width="540" height="1170" loading="lazy">
+          <img class="f" src="kepek/belyegzo.webp" alt="Valódi fotó a 4-es főúton, 165+990 szelvénybélyegzővel" width="700" height="933" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="block wrap">
+      <div class="follow">
+        <div class="fbic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg></div>
+        <div class="txt">
+          <h2>Kövesd az ÚtSzelvényt a Facebookon</h2>
+          <p>Új verziók, újdonságok, tippek, érdekességek.</p>
+        </div>
+        <a class="btn pri" href="https://www.facebook.com/utszelveny/">
+          Facebook-oldal megnyitása
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="block tight wrap">
+      <div class="oss">
+        <h2>Ingyenes és nyílt forráskódú</h2>
+        <p>Nincs fiók, reklám vagy adatgyűjtés. Ha hasznosnak találod az alkalmazást, egy kávé árával támogathatod a további fejlesztését.</p>
+        <div class="btns">
+          <a class="btn ton" href="https://github.com/schafler55/utszelveny">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></svg>
+            Forráskód a GitHubon
+          </a>
+          <a class="btn ton" href="mailto:visszajelzes@utszelveny.hu?subject=%C3%9AtSzelv%C3%A9ny%20hibajelent%C3%A9s">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            Hibajelentés
+          </a>
+          <a class="btn pc" href="https://revolut.me/schafler55">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+            Támogatás
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>Úthálózati adatok: NAP · Térkép: © OpenStreetMap közreműködők · Műholdkép: Powered by Esri</span>
+    <span>Az adatok tájékoztató jellegűek, csak saját felelősségre használható.</span>
+    <span>© 2026 Szászi Dániel · GPL-3.0 · <a href="adatvedelem.html">Adatvédelem</a></span>
+  </footer>
+</div>
+<script>
+  // parallax: the road network moves at 60 % of the scroll speed (it lags behind the page)
+  (() => {
+    const bg = document.getElementById("bg");
+    if (!bg || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let busy = false;
+    const move = () => { bg.style.transform = `translate3d(0, ${(scrollY * 0.4).toFixed(1)}px, 0)`; busy = false; };
+    addEventListener("scroll", () => { if (!busy) { busy = true; requestAnimationFrame(move); } }, {passive: true});
+    move();
+  })();
+</script>
+</body>
+</html>
