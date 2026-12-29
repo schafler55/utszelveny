@@ -132,6 +132,7 @@ A térkép északkal felfelé vagy menetirány szerint elforgatva is használhat
 | `tools/kezdolap_hatter.py` | Megrajzolja a kezdőlap úthálózat-hátterét (`site/hatter.svg`) |
 | `tools/kezdolap_og.py` | Elkészíti a link-előnézet képét (`site/kepek/og.jpg`): logó, név, szlogen, három képernyő |
 | `screenshots/` | A README képei |
+| `logo/` | Az alkalmazás logója vektorosan (SVG): `utszelveny-logo.svg` kerek, átlátszó háttérrel (= `web/icon-512.png`), `utszelveny-logo-square.svg` négyzetes, sötét háttérrel (= `web/icon-maskable-512.png`) |
 
 A webalkalmazás és az APK is ugyanabból a `web/index.html`-ből épül, ezért új verzióhoz elég azt cserélni.
 
