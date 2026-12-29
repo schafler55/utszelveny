@@ -13,6 +13,13 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.6.4] – 2026-12-29 · kiadatlan
+Kiadatlan.
+
+- **Visszaállítás biztonsági mentésből (javítás):** keskeny kijelzőn vagy nagy betűmérettel a „Törlődnek (csere)” gomb már nem lóg ki az ablakból, a hosszú gombfeliratok két sorba törnek.
+- **Mérés a térképen (javítás):** keskeny telefonon, nagy betűmérettel a harmadik hossz (Szelvény szerint) széle le volt vágva; a három érték most együtt kisebb lesz, amíg elfér.
+- **Tájékoztató az első indításkor:** rövidebb, általánosabb mondat arról, hol tárolódnak az adatok. A részletek a Névjegyben és az adatvédelmi tájékoztatóban vannak.
+
 ## [1.6.6.3] – 2026-12-25 · kiadatlan
 Kiadatlan.
 

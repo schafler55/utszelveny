@@ -3,7 +3,8 @@
      decision; until then nothing did). Only the WebView's Local Storage: the saved searches, measurements and settings
      (ksz_ keys). Everything else stays out: WebView caches, and the photo folder choice (its permission is not carried
      over to another phone). Android 8–11 follow backup_rules.xml: keep the two lists the same. The privacy texts name
-     this backup (about.privacy, start.location, site/adatvedelem.html, README).
+     this backup (about.privacy, site/adatvedelem.html, README; start.location
+     in general words).
      The second path is where older WebViews keep Local Storage; a path that does not exist is skipped. -->
 <data-extraction-rules>
     <cloud-backup>
