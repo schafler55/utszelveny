@@ -13,6 +13,13 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.6.6] – 2026-12-30 · kiadatlan
+Kiadatlan.
+
+- **Számítógépen, nagyítás érintőpadon:** a térkép már nem ugrik több szintet egy rövid görgetéstől; a nagyítás a mozdulat hosszához igazodik, két ujjat összehúzva vagy széthúzva pedig az ujjakat követi. Az egérgörgő egy kattanása ugyanannyit nagyít, mint eddig. Az oldalirányú görgetés nem kicsinyít.
+- **Számítógépen, szűrés:** a „Mind” nézetben egyetlen szűrőmező keres a mentett keresésekben és a mentett mérésekben (eddig csak a keresésekben). A „Nincs találat” csak akkor jelenik meg, ha egyikben sincs.
+- **Számítógépen, mentett elem mutatása:** a listában egy mentett keresésre vagy mérésre kattintva a térkép rögtön odaugrik, nem kell hozzá a „Térkép” gomb is. Ha az elem a térképen ki van kapcsolva, vagy éppen mérsz a térképen, a kattintás csak a kártyát nyitja ki.
+
 ## [1.6.6.5] – 2026-12-29 · kiadatlan
 Kiadatlan.
 

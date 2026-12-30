@@ -523,6 +523,26 @@ async def mouse_map(b, url):
         await wait_js(pg, "document.documentElement.classList.contains('dsc')&&localStorage.getItem('ksz_dsc')==='1'&&getComputedStyle($('measCtl')).display==='none'")
         await pg.click("#dCol")
         await wait_js(pg, "!document.documentElement.classList.contains('dsc')&&getComputedStyle($('sRoad').closest('.sfl')).display!=='none'")
+        # a mouse wheel click zooms as before, the many small steps of a trackpad count by their size, a sideways swipe not
+        z = await pg.evaluate("[[1,-100],[1,100],[25,-4],[20,0]].map(([n,d])=>{mS=zToS(12);const a=mS;for(let i=0;i<n;i++)cv.dispatchEvent(new WheelEvent('wheel',{deltaY:d,deltaX:9,clientX:900,clientY:400,cancelable:true}));return +Math.log2(mS/a).toFixed(2)})")
+        await expect(z == [0.32, -0.32, 0.54, 0], f"wheel zoom: {z}")
+        # one Szűrés field for both saved lists; a click on a saved item takes the map there
+        await pg.evaluate("window.__l=[srchList,measList];srchList=[];measList=[];for(const [q,s,n] of [['54;0;33;614',false,'Egyik'],['62;0;18;213;20;486',true,'Másik']]){const r=linkItem(q,s,n,'');r.it.id=1700000000300+srchList.length;r.it.show=true;srchList.push(r.it)}"
+                          "{const at=(v)=>{const p=srchPoint(roadFind('81'),v,0).hits[0];return mmLinkPt(p.E,p.N,'81',0)},P=[at(610733),at(620091)],Q=[];buildRoadGraph();mmPairsAt(P,Q,1);const r=mmRecord(P,Q,'Harmadik');r.show=true;measList=[r]}renderSrch();renderMeas()")
+        shown = "[...document.querySelectorAll('#srchList .mitem,#measList .mitem')].filter(e=>e.offsetParent).map(e=>e.querySelector('.mname').textContent).join()"
+        await expect(await pg.evaluate("$('srchFindBtn').offsetParent!==null&&$('measFindBtn').offsetParent===null"), "Mind should have one Szűrés button")
+        await pg.click("#srchFindBtn")
+        await pg.fill("#srchQi", "harmadik")
+        await expect(await pg.evaluate(shown + "+$('srchNone').hidden") == "Harmadiktrue", "the filter of Mind should find a saved measurement")
+        await pg.evaluate("mapHungary()")
+        await pg.click("#measList .mitem", position={"x": 60, "y": 14})
+        await wait_js(pg, "miItem&&miItem.meas===measList[0]&&mS>zToS(12)")
+        await pg.keyboard.press("Escape")
+        await pg.evaluate("svFind(SEL.s,null);measOpen=null;renderMeas();mapHungary()")
+        await expect(await pg.evaluate("SS.q===null&&MS.q===null&&" + shown) == "Egyik,Másik,Harmadik", "closing the filter should show both lists")
+        await pg.click("#srchList .mitem", position={"x": 60, "y": 14})
+        await wait_js(pg, "miItem&&miItem.srch===srchList[0]&&srchOpen===srchList[0].id&&mS>zToS(14)")
+        await pg.evaluate("miClose();[srchList,measList]=__l;srchOpen=null;srchSave();measSaveList();renderSrch();renderMeas()")
         # fold and unfold, remembered
         await pg.click("#dFold")
         await wait_js(pg, "document.documentElement.classList.contains('dfold')&&localStorage.getItem('ksz_dfold')==='1'")
