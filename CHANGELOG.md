@@ -13,6 +13,13 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.6.7] – 2026-12-30 · kiadatlan
+Kiadatlan.
+
+- **Távolságmérés kártya:** a két mérési mód egymás mellett, két csempén látszik: „Menet közben” (azonnal indul, és méri a megtett utat) és „Térképen” (pontokat teszel le, és méri a távolságukat). Keskeny kijelzőn vagy nagy betűméretnél, ha nem férnek el, egymás alá kerülnek.
+- **Új mérés ikonok:** a megtett út és a két pont a térképen; ugyanez az ikon jelöli a mentett méréseket is a listában, a térkép buborékában és a biztonsági mentés fájljában.
+- **Összecsukható kártyák:** a Keresés és a Távolságmérés kártya a címére koppintva összecsukható, így több mentett elem látszik; az alkalmazás megjegyzi. Alapból mindkettő nyitva van. Futó mérés közben a mérés kártyája nem csukható össze.
+
 ## [1.6.6.6] – 2026-12-30 · kiadatlan
 Kiadatlan.
 

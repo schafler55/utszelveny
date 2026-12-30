@@ -168,6 +168,11 @@ async def main_flow(b, url):
 
     async def measurement():
         await pg.click("#nMeas")
+        # the card folds up with a tap on its title and opens again
+        await pg.click("#mCol")
+        await pg.wait_for_selector("#mStart", state="hidden")
+        await pg.click("#measCtl .mtitle")
+        await pg.wait_for_selector("#mStart", state="visible")
         await pg.click("#mStart")
         # a phone sends a fix every second; the fake position only when it changes: move it a little
         await ctx.set_geolocation({"latitude": ll[0] + 0.00001, "longitude": ll[1], "accuracy": 5})
