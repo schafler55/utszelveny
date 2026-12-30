@@ -13,6 +13,11 @@ szakaszba olvadnak össze, amely a kiadás összes változását felsorolja. A t
 (pl. 0.16.1–0.16.10) változásai a következő nagyobb verzió (pl. 0.17) szakaszában szerepelnek; a szakasz első sora
 jelzi, mely változatokat tartalmazza.
 
+## [1.6.6.9] – 2026-12-31 · kiadatlan
+Kiadatlan.
+
+- **Számítógépen, egérmutató melletti buborék a térképen:** nagyobb az útszámtábla és a szelvény; a 4–5 számjegyű utak száma majdnem kétszer akkora, mint eddig. A jobb kattintásra nyíló menü útszámtáblája is nagyobb lett. Telefonon ugyanez a buborék látszik egy pont áthelyezésekor.
+
 ## [1.6.6.8] – 2026-12-30 · kiadatlan
 Kiadatlan.
 
